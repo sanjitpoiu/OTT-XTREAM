@@ -1,0 +1,66 @@
+{
+  "adult": false,
+  "backdrop_path": "/zqLWsOw9RaVjtI1ke8rQocv3ODJ.jpg",
+  "belongs_to_collection": null,
+  "budget": 20000000,
+  "genres": [
+    {
+      "id": 18,
+      "name": "Drama"
+    }
+  ],
+  "homepage": "",
+  "id": 668340,
+  "imdb_id": "tt10869778",
+  "origin_country": [
+    "IN"
+  ],
+  "original_language": "hi",
+  "original_title": "मैदान",
+  "overview": "Inspired by the Indian national football team coach and manager Syed Abdul Rahim, who is regarded as the architect of Indian football, encapsulating the golden era from 1952 to 1962.",
+  "popularity": 0.8931,
+  "poster_path": "/eKbAVKQf6choCfasNWuYoSTOPBP.jpg",
+  "production_companies": [
+    {
+      "id": 86347,
+      "logo_path": "/ir79iQBhrXk9PJ5Pr9vlLjM4viO.png",
+      "name": "Zee Studios",
+      "origin_country": "IN"
+    },
+    {
+      "id": 131148,
+      "logo_path": null,
+      "name": "Bayview Projects",
+      "origin_country": "IN"
+    },
+    {
+      "id": 147874,
+      "logo_path": null,
+      "name": "FreshLime Films",
+      "origin_country": ""
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "IN",
+      "name": "India"
+    }
+  ],
+  "release_date": "2024-04-10",
+  "revenue": 0,
+  "runtime": 181,
+  "softcore": false,
+  "spoken_languages": [
+    {
+      "english_name": "Hindi",
+      "iso_639_1": "hi",
+      "name": "हिन्दी"
+    }
+  ],
+  "status": "Released",
+  "tagline": "One Man. One Belief. One Spirit. One Nation.",
+  "title": "Maidaan",
+  "video": false,
+  "vote_average": 7.841,
+  "vote_count": 22
+}
