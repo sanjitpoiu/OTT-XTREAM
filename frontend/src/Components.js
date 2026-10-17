@@ -91,8 +91,10 @@ const ModernHomeIcon = ({ active, className = "w-4 h-4" }) => (
 // Enhanced Navbar Component
 const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSection, setCurrentSection, onSoundtracksClick, onActorsClick }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
   const [showProfile, setShowProfile] = useState(false);
   const [activeNav, setActiveNav] = useState('home');
+  const lastScrollY = useRef(0);
   const { theme, toggleTheme } = useTheme();
   const { userData, userRole, setUserRole, currentUser, logout, selectedProfile } = useUser();
 
@@ -108,14 +110,32 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 60);
+      const currentScrollY = window.scrollY;
+
+      // Visual styling threshold (glass effect, borders)
+      setScrolled(currentScrollY > 60);
+
+      // Always keep navbar visible near top of page
+      if (currentScrollY <= 50) {
+        setNavVisible(true);
+      } else if (currentScrollY > lastScrollY.current + 8) {
+        // Scrolling DOWN -> Hide navbar
+        setNavVisible(false);
+      } else if (currentScrollY < lastScrollY.current - 8) {
+        // Scrolling UP -> Reveal navbar immediately
+        setNavVisible(true);
+      }
+
+      lastScrollY.current = currentScrollY;
     };
-    window.addEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (id, navId) => {
     if (navId) setActiveNav(navId);
+    setNavVisible(true);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -125,14 +145,14 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
   return (
     <>
       <motion.nav 
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-[background-color,padding,border-color,box-shadow] duration-300 ${
           scrolled 
             ? 'bg-[#06050b]/85 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.7)] py-3' 
             : 'bg-gradient-to-b from-[#050409]/95 via-[#050409]/60 to-transparent py-4 md:py-5 backdrop-blur-[2px]'
         }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6 }}
+        initial={{ y: 0 }}
+        animate={{ y: navVisible ? 0 : -120 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="max-w-[1720px] mx-auto flex items-center justify-between px-4 md:px-12">
           {/* Left: DCPLAYAR Brand Logo */}
