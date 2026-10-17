@@ -55,9 +55,69 @@
       "favorites": [],
       "reviews": [],
       "createdAt": "2026-10-17T10:39:33.854Z"
+    },
+    {
+      "username": "alex@dcplayar.in",
+      "name": "Alex Rivers",
+      "password": "Password@123",
+      "role": "viewer",
+      "canUpload": false,
+      "subscription": "Free Plan",
+      "tokens": 10,
+      "freeViewsUsed": 0,
+      "watchHistory": [],
+      "favorites": [],
+      "reviews": [],
+      "kidsMode": false,
+      "preferredLanguages": [
+        "English",
+        "Hindi"
+      ],
+      "preferences": {
+        "genres": [
+          "Action",
+          "Comedy",
+          "Drama"
+        ],
+        "actors": [
+          "Ryan Reynolds",
+          "Emma Stone"
+        ]
+      },
+      "notifications": [
+        {
+          "id": 1792238208493,
+          "type": "new_release",
+          "title": "Welcome to DCPLAYAR",
+          "message": "Welcome alex@dcplayar.in! You have 10 coins for 1 ad-free view.",
+          "time": "Just now",
+          "read": false
+        }
+      ],
+      "createdAt": "2026-10-17T11:56:48.494Z"
     }
   ],
   "movies": [
+    {
+      "id": 1792238480400,
+      "title": "Cyberpunk Odyssey",
+      "genre_ids": [
+        28
+      ],
+      "genreName": "Action",
+      "overview": "A gripping cyberpunk adventure in a neon-lit dystopian future.",
+      "video_id": "dQw4w9WgXcQ",
+      "poster_path": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23",
+      "backdrop_path": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23",
+      "vote_average": 8,
+      "release_date": "2026-10-17",
+      "popularity": 10,
+      "views": 165,
+      "likes": 7,
+      "status": "approved",
+      "creator": "admin@dcplayar.in",
+      "createdAt": "2026-10-17T12:01:20.449Z"
+    },
     {
       "id": 1001,
       "title": "The Creator's Spark",
