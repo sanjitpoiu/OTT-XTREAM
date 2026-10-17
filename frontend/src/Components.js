@@ -69,24 +69,53 @@ import AdPlayer from "./components/ui/AdPlayer";
 
 import { useTheme, useUser } from './contexts';
 
+// Modern sleek Home Icon with doorway cutout
+const ModernHomeIcon = ({ active, className = "w-4 h-4" }) => (
+  <svg 
+    className={`${className} transition-transform duration-200 group-hover:scale-110`} 
+    viewBox="0 0 24 24" 
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path 
+      d="M3 10.2L12 3l9 7.2V20a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10.2z" 
+      fill={active ? 'currentColor' : 'none'} 
+      stroke="currentColor" 
+      strokeWidth={active ? "1.5" : "2"}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 // Enhanced Navbar Component
 const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSection, setCurrentSection, onSoundtracksClick, onActorsClick }) => {
   const [scrolled, setScrolled] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [activeNav, setActiveNav] = useState('home');
   const { theme, toggleTheme } = useTheme();
   const { userData, userRole, setUserRole, currentUser, logout, selectedProfile } = useUser();
 
   const unreadCount = userData?.notifications?.filter(n => !n.read).length || 0;
 
+  const navLinks = [
+    { id: 'shows', label: 'Shows', targetId: 'movies-section' },
+    { id: 'movies', label: 'Movies', targetId: 'movies-section' },
+    { id: 'vdesi', label: 'VDesi', targetId: 'creator-showcase-section' },
+    { id: 'new', label: 'New On DCPLAYAR', targetId: 'smart-categories-section' },
+    { id: 'trailers', label: 'Trailers', targetId: 'home-section' },
+  ];
+
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 100);
+      setScrolled(window.scrollY > 60);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (id, navId) => {
+    if (navId) setActiveNav(navId);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -96,97 +125,95 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
   return (
     <>
       <motion.nav 
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
           scrolled 
-            ? 'bg-black/90 backdrop-blur-xl border-b border-gray-800/50' 
-            : 'bg-gradient-to-b from-black/80 to-transparent'
+            ? 'bg-[#06050b]/85 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.7)] py-3' 
+            : 'bg-gradient-to-b from-[#050409]/95 via-[#050409]/60 to-transparent py-4 md:py-5 backdrop-blur-[2px]'
         }`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <div className="flex items-center justify-between px-4 md:px-16 py-4">
+        <div className="max-w-[1720px] mx-auto flex items-center justify-between px-4 md:px-12">
           {/* Left: DCPLAYAR Brand Logo */}
-          <div className="flex items-center space-x-3 select-none">
-            <div className="flex items-center space-x-2">
-              {/* Blue circle and DCPLAYAR text */}
-              <div className="flex items-center space-x-2">
-                <div className="w-7 h-7 bg-[#0080ff] rounded-full flex items-center justify-center shadow-lg shadow-blue-500/20">
-                  <Play className="h-3.5 w-3.5 text-white fill-white translate-x-[0.5px]" />
-                </div>
-                <span className="text-white text-xl font-bold tracking-wider font-outfit uppercase">
-                  DCPLAYAR
-                </span>
-                {userData?.kidsMode && (
-                  <span className="bg-blue-500/25 border border-blue-500/30 text-blue-400 text-[10px] font-black tracking-wider px-2.5 py-0.5 rounded-full uppercase ml-2 animate-pulse flex items-center gap-1 select-none">
-                    <span className="w-1 h-1 bg-blue-400 rounded-full animate-ping" />
-                    Kids Mode
-                  </span>
-                )}
+          <div 
+            onClick={() => scrollToSection('home-section', 'home')}
+            className="flex items-center space-x-3 cursor-pointer group select-none"
+          >
+            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 p-[1.5px] shadow-[0_0_20px_rgba(0,128,255,0.4)] group-hover:shadow-[0_0_28px_rgba(0,210,255,0.65)] group-hover:scale-105 transition-all duration-300">
+              <div className="w-full h-full bg-[#080711]/90 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                <Play className="h-4 w-4 text-cyan-400 fill-cyan-400 translate-x-[0.5px] transition-transform duration-300 group-hover:scale-110" />
               </div>
             </div>
+            <div className="flex items-center space-x-1">
+              <span className="text-white text-xl font-black tracking-wider uppercase font-outfit">
+                DC
+              </span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 text-xl font-black tracking-wider uppercase font-outfit">
+                PLAYAR
+              </span>
+            </div>
+            {userData?.kidsMode && (
+              <span className="bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-black tracking-wider px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 shadow-[0_0_12px_rgba(16,185,129,0.25)]">
+                <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping" />
+                Kids Mode
+              </span>
+            )}
           </div>
           
-          {/* Center Links matching the screenshot */}
-          <div className="hidden md:flex items-center space-x-8 text-sm font-bold tracking-wide select-none">
-            {/* Home Icon in Blue */}
+          {/* Center Floating Glass Pill Navigation */}
+          <div className="hidden md:flex items-center space-x-1 bg-white/[0.06] hover:bg-white/[0.09] backdrop-blur-2xl border border-white/[0.12] p-1.5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-300">
+            {/* Modern Home Icon Pill */}
             <button 
-              onClick={() => scrollToSection('home-section')}
-              className="text-[#0080ff] hover:text-[#0080ff]/80 transition-colors p-1"
+              onClick={() => scrollToSection('home-section', 'home')}
+              className={`group relative flex items-center justify-center px-3.5 py-1.5 rounded-full transition-all duration-300 ${
+                activeNav === 'home'
+                  ? 'bg-gradient-to-r from-[#0066ff] to-[#00d2ff] text-white shadow-[0_0_18px_rgba(0,140,255,0.55)]'
+                  : 'text-gray-300 hover:text-white hover:bg-white/10'
+              }`}
               aria-label="Home"
+              title="Home"
             >
-              <Home size={22} className="fill-[#0080ff]" />
+              <ModernHomeIcon active={activeNav === 'home'} className="w-4 h-4" />
             </button>
-            <button 
-              onClick={() => scrollToSection('movies-section')}
-              className="text-white/80 hover:text-white transition-all py-1"
-            >
-              Shows
-            </button>
-            <button 
-              onClick={() => scrollToSection('movies-section')}
-              className="text-white/80 hover:text-white transition-all py-1"
-            >
-              Movies
-            </button>
-            <button 
-              onClick={() => scrollToSection('creator-showcase-section')}
-              className="text-white/80 hover:text-white transition-all py-1"
-            >
-              VDesi
-            </button>
-            <button 
-              onClick={() => scrollToSection('smart-categories-section')}
-              className="text-white/80 hover:text-white transition-all py-1"
-            >
-              New On DCPLAYAR
-            </button>
-            <button 
-              onClick={() => scrollToSection('home-section')}
-              className="text-white/80 hover:text-white transition-all py-1"
-            >
-              Trailers
-            </button>
+
+            {navLinks.map((link) => {
+              const isActive = activeNav === link.id;
+              return (
+                <button
+                  key={link.id}
+                  onClick={() => scrollToSection(link.targetId, link.id)}
+                  className={`relative px-3.5 md:px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold tracking-wide transition-all duration-300 ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#0066ff] to-[#00d2ff] text-white font-bold shadow-[0_0_18px_rgba(0,140,255,0.55)]'
+                      : 'text-gray-300 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Right: Search, Login, Hamburger menu */}
-          <div className="flex items-center space-x-6">
+          {/* Right: Search, Login / User, Hamburger menu */}
+          <div className="flex items-center space-x-3 md:space-x-4">
             <button 
               onClick={onSearchClick}
-              className="text-white hover:text-[#0080ff] transition-all p-1"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-cyan-400/40 text-gray-300 hover:text-cyan-300 flex items-center justify-center transition-all duration-200 hover:shadow-[0_0_15px_rgba(0,180,255,0.3)] hover:scale-105 active:scale-95"
               aria-label="Search"
+              title="Search"
             >
-              <Search size={22} />
+              <Search size={18} />
             </button>
             
             {currentUser && !currentUser.isGuest ? (
-              <div className="flex items-center space-x-3.5">
+              <div className="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-full pl-3 pr-1 py-1 backdrop-blur-md">
                 <div className="flex items-center space-x-2">
-                  <span className="text-sm font-bold text-white max-w-[100px] truncate">
+                  <span className="text-xs md:text-sm font-bold text-white max-w-[90px] truncate">
                     {currentUser.username}
                   </span>
                   {currentUser.role === 'viewer' && (
-                    <span className="text-xs bg-yellow-500/10 border border-yellow-500/20 text-yellow-500 px-2.5 py-0.5 rounded-full font-black flex items-center space-x-1 shadow-inner shadow-yellow-500/10">
+                    <span className="text-[11px] bg-yellow-500/15 border border-yellow-500/30 text-yellow-400 px-2 py-0.5 rounded-full font-bold flex items-center space-x-1 shadow-inner">
                       <span>🪙</span>
                       <span>{currentUser.tokens !== undefined ? currentUser.tokens : 0}</span>
                     </span>
@@ -194,14 +221,14 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
                 </div>
                 <button 
                   onClick={() => setShowProfile(true)}
-                  className="w-8 h-8 rounded-full overflow-hidden border border-white/20 hover:border-white transition-colors"
+                  className="w-7 h-7 rounded-full overflow-hidden border border-cyan-400/50 hover:border-cyan-400 hover:shadow-[0_0_12px_rgba(0,210,255,0.5)] transition-all"
                 >
                   {currentUser.photoUrl ? (
                     <img src={currentUser.photoUrl} alt={currentUser.name || "Profile"} className="w-full h-full object-cover" />
                   ) : selectedProfile?.img ? (
                     <img src={selectedProfile.img} alt={selectedProfile?.name || "Profile"} className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full bg-[#0080ff] flex items-center justify-center text-white font-bold text-sm">
+                    <div className="w-full h-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white font-black text-xs">
                       {currentUser.username[0].toUpperCase()}
                     </div>
                   )}
@@ -210,18 +237,19 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
             ) : (
               <button 
                 onClick={logout}
-                className="text-white hover:text-[#0080ff] transition-all text-base font-bold tracking-wide py-1"
+                className="relative px-4 md:px-5 py-1.5 rounded-full text-xs md:text-sm font-extrabold tracking-wide text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-[0_0_20px_rgba(0,128,255,0.4)] hover:shadow-[0_0_28px_rgba(0,210,255,0.6)] hover:scale-105 active:scale-95 transition-all duration-200 border border-white/20"
               >
-                Login
+                Sign In
               </button>
             )}
             
             <button 
               onClick={onMenuClick}
-              className="text-white hover:text-[#0080ff] transition-all p-1"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-white/25 text-gray-300 hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95"
               aria-label="Menu"
+              title="Menu"
             >
-              <Menu size={24} />
+              <Menu size={19} />
             </button>
           </div>
         </div>
