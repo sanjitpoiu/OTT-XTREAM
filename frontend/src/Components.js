@@ -60,7 +60,8 @@ import {
   Coins,
   UserCog,
   Megaphone,
-  RefreshCw
+  RefreshCw,
+  Lock
 } from 'lucide-react';
 import YouTube from 'react-youtube';
 import ProfileModal from "./components/ui/ProfileModal";
