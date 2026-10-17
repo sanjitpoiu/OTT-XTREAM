@@ -635,54 +635,53 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
       </div>
 
       {/* U/A 13+ Rating Badge (Top Left) */}
-      <div className="absolute top-28 left-4 md:left-16 z-20 border-l-4 border-[#0080ff] bg-black/60 backdrop-blur-sm px-4 py-1.5 text-white font-bold text-xs tracking-wider">
-        U/A 13+
+      <div className="absolute top-24 left-4 md:left-16 z-20 flex items-center space-x-2 bg-black/50 backdrop-blur-xl border border-white/15 px-3.5 py-1.5 rounded-full text-white font-bold text-xs tracking-wider shadow-xl">
+        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+        <span>U/A 13+</span>
+        <span className="text-white/30">•</span>
+        <span className="text-gray-300 font-semibold text-[11px]">4K ULTRA HD</span>
       </div>
 
-      {/* Watch Devices availability banner (Top Right) */}
-      <div className="absolute top-28 right-4 md:right-16 z-20 flex items-center space-x-1 text-xs md:text-sm font-semibold text-gray-300">
-        <span>Watch DC Player on</span>
-        <span onClick={onDevicesClick} className="text-white hover:text-[#0080ff] transition-colors cursor-pointer pl-1">androidtv</span>
-        <span className="text-gray-600">|</span>
-        <span onClick={onDevicesClick} className="text-white hover:text-[#0080ff] transition-colors cursor-pointer">firetv</span>
-        <span className="text-gray-600">|</span>
-        <span onClick={onDevicesClick} className="text-white hover:text-[#0080ff] transition-colors cursor-pointer">SAMSUNG</span>
-        <span className="text-gray-600">|</span>
-        <span onClick={onDevicesClick} className="text-white hover:text-[#0080ff] transition-colors cursor-pointer">LG</span>
-        <span className="text-gray-600">|</span>
-        <span onClick={onDevicesClick} className="text-white hover:text-[#0080ff] transition-colors cursor-pointer">CLOUDTV</span>
-        <span className="text-gray-600">|</span>
-        <span onClick={onDevicesClick} className="text-[#0080ff] font-bold hover:underline transition-colors cursor-pointer">more</span>
+      {/* Watch Devices availability chip (Top Right) */}
+      <div 
+        onClick={onDevicesClick}
+        className="absolute top-24 right-4 md:right-16 z-20 hidden sm:flex items-center space-x-2.5 bg-black/50 hover:bg-black/70 backdrop-blur-xl border border-white/10 hover:border-cyan-400/30 px-4 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white cursor-pointer shadow-xl transition-all duration-300 group"
+      >
+        <span className="text-gray-400 group-hover:text-cyan-300 transition-colors">Available on</span>
+        <div className="flex items-center space-x-1.5 text-white font-bold">
+          <span className="bg-white/10 px-2 py-0.5 rounded text-[10px] tracking-wide">Android TV</span>
+          <span className="bg-white/10 px-2 py-0.5 rounded text-[10px] tracking-wide">Fire TV</span>
+          <span className="bg-white/10 px-2 py-0.5 rounded text-[10px] tracking-wide">Samsung</span>
+          <span className="bg-white/10 px-2 py-0.5 rounded text-[10px] tracking-wide">LG</span>
+        </div>
+        <span className="text-cyan-400 font-extrabold text-xs group-hover:translate-x-0.5 transition-transform">+more</span>
       </div>
 
-      {/* Chatbot Mascot (Right Middle Border) */}
+      {/* AI Concierge Floating Trigger (Right Middle Border) */}
       <div className="absolute right-0 top-1/2 transform -translate-y-1/2 z-30">
         <div 
           onClick={handleMascotClick}
-          className="w-12 h-10 bg-[#0080ff] rounded-l-full flex items-center justify-center shadow-lg shadow-blue-500/30 border border-r-0 border-white/10 hover:bg-[#0066cc] cursor-pointer transition-colors pl-1"
+          className="group flex items-center space-x-2.5 bg-gradient-to-l from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 pl-3.5 pr-2 py-2.5 rounded-l-2xl shadow-[0_4px_24px_rgba(0,140,255,0.45)] border border-r-0 border-white/20 hover:scale-105 cursor-pointer transition-all duration-300"
+          title="DC AI Concierge"
         >
-          {/* Smiling face mascot */}
-          <div className="w-7 h-7 bg-white rounded-full flex flex-col items-center justify-center p-1 relative">
-            <div className="absolute -top-1.5 w-1 h-1.5 bg-[#0080ff] rounded-full" />
-            <div className="flex space-x-1.5 mt-0.5">
-              <span className="w-1.5 h-1.5 bg-[#0080ff] rounded-full" />
-              <span className="w-1.5 h-1.5 bg-[#0080ff] rounded-full" />
-            </div>
-            <div className="w-3.5 h-1.5 border-b-2 border-[#0080ff] rounded-b-full mt-0.5" />
+          <div className="flex flex-col items-end">
+            <span className="text-[10px] font-black uppercase tracking-wider text-cyan-200">DC AI</span>
+            <span className="text-[9px] text-white/80 font-semibold -mt-0.5">Assistant</span>
+          </div>
+          <div className="w-8 h-8 rounded-xl bg-[#080712] border border-cyan-400/40 flex items-center justify-center text-cyan-400 shadow-inner group-hover:rotate-12 transition-transform duration-300">
+            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M12 2L14.4 7.2L20 8.4L16 12.4L17 18L12 15.2L7 18L8 12.4L4 8.4L9.6 7.2L12 2Z" />
+            </svg>
           </div>
         </div>
       </div>
 
       {/* Left Area: Content details */}
       <div className="relative z-10 px-4 md:px-16 max-w-3xl mt-12">
-        {/* Main bold title: Distressed Stencil Typography for MAIDAAN */}
+        {/* Main bold title: Cinematic Display Typography */}
         <motion.h1 
           key={`title-${currentIndex}`}
-          className="text-6xl md:text-8xl font-black tracking-widest uppercase mb-4 text-white drop-shadow-2xl font-sans leading-none"
-          style={{ 
-            fontFamily: '"Impact", "Arial Black", "Helvetica Neue", sans-serif',
-            letterSpacing: '0.08em' 
-          }}
+          className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight uppercase mb-4 text-white drop-shadow-[0_8px_30px_rgba(0,0,0,0.9)] font-outfit leading-none"
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -690,21 +689,30 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
           {title}
         </motion.h1>
         
-        {/* Subtitle in Gold/Yellow */}
+        {/* Subtitle & Metadata pills */}
         <motion.div
           key={`sub-${currentIndex}`}
-          className="text-yellow-500 font-bold text-sm md:text-base tracking-wide mb-4 flex items-center flex-wrap gap-2"
+          className="flex items-center flex-wrap gap-2.5 mb-4 text-xs md:text-sm font-semibold text-gray-200"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span>{subtitleText}</span>
+          <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-bold text-xs flex items-center space-x-1 shadow-sm">
+            <Star size={12} className="fill-amber-400 text-amber-400 inline mr-1" />
+            <span>{currentMovie?.vote_average ? currentMovie.vote_average.toFixed(1) : '8.6'}</span>
+          </span>
+          <span className="bg-white/10 backdrop-blur-md border border-white/15 px-2.5 py-0.5 rounded-full text-xs font-medium text-gray-200">
+            {subtitleText}
+          </span>
+          <span className="bg-white/5 border border-white/10 px-2 py-0.5 rounded text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+            HDR
+          </span>
         </motion.div>
         
         {/* Movie Overview Description */}
         <motion.p 
           key={`desc-${currentIndex}`}
-          className="text-white/95 text-sm md:text-base mb-8 leading-relaxed max-w-xl font-medium drop-shadow-md line-clamp-3"
+          className="text-gray-200 text-sm md:text-base mb-8 leading-relaxed max-w-2xl font-normal drop-shadow-md line-clamp-3"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
@@ -714,86 +722,86 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
 
         {/* Buttons Row */}
         <motion.div 
-          className="flex flex-wrap items-center gap-6"
+          className="flex flex-wrap items-center gap-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Play Button - Blue rounded pill */}
+          {/* Primary Play Button (High-Contrast White Pill like Netflix / Apple TV) */}
           <button 
             onClick={() => onPlayClick && onPlayClick(currentMovie)}
-            className="flex items-center space-x-2.5 bg-[#0066ff] hover:bg-[#0052cc] text-white px-7 py-3 rounded-full font-bold text-base transition-all transform hover:scale-105 shadow-lg shadow-blue-500/20"
+            className="flex items-center space-x-3 bg-white hover:bg-white/90 text-black px-8 py-3.5 rounded-full font-black text-base shadow-[0_4px_24px_rgba(255,255,255,0.3)] hover:shadow-[0_8px_32px_rgba(255,255,255,0.45)] hover:scale-105 active:scale-95 transition-all duration-200"
           >
-            <Play size={18} className="fill-white text-white translate-x-[0.5px]" />
+            <Play size={18} className="fill-black text-black translate-x-[0.5px]" />
             <span>Play</span>
           </button>
           
-          {/* More Info Button - Semi-translucent pill */}
+          {/* More Info Button (Frosted glass) */}
           <button 
             onClick={() => onPlayClick && onPlayClick(currentMovie)}
-            className="flex items-center bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-7 py-3 rounded-full font-bold text-base transition-all transform hover:scale-105 border border-white/10"
+            className="flex items-center space-x-2 bg-white/15 hover:bg-white/25 text-white px-7 py-3.5 rounded-full font-bold text-base backdrop-blur-xl border border-white/20 hover:border-white/40 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
           >
+            <Info size={18} />
             <span>More Info</span>
           </button>
           
-          {/* Add to My List Button - Transparent with plus circle */}
+          {/* Add to My List Button */}
           <button 
             onClick={handleAddToList}
-            className="flex items-center space-x-2 text-white hover:text-[#0080ff] transition-colors font-bold text-base py-2"
+            className="w-12 h-12 rounded-full bg-black/40 hover:bg-white/20 border border-white/20 hover:border-white/40 backdrop-blur-xl flex items-center justify-center text-white hover:text-cyan-300 transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
+            title="Add to My List"
+            aria-label="Add to My List"
           >
-            <span className="w-6 h-6 rounded-full border-2 border-white flex items-center justify-center">
-              <Plus size={14} className="stroke-[3]" />
-            </span>
-            <span>Add to My List</span>
+            <Plus size={20} className="stroke-[2.5]" />
           </button>
         </motion.div>
       </div>
 
       {/* Center Bottom Page Indicators */}
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex items-center space-x-1.5 z-20">
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex items-center space-x-2 z-20 bg-black/40 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/10 shadow-lg">
         {activeMovies.map((_, idx) => (
           <div 
             key={idx}
             onClick={() => setCurrentIndex(idx)}
-            className={`h-2 rounded-full cursor-pointer transition-all duration-300 ${
-              idx === currentIndex ? 'w-5 bg-white' : 'w-2 bg-gray-500/60'
+            className={`h-1.5 rounded-full cursor-pointer transition-all duration-300 ${
+              idx === currentIndex ? 'w-7 bg-gradient-to-r from-blue-500 to-cyan-400 shadow-[0_0_8px_rgba(0,180,255,0.6)]' : 'w-2 bg-white/30 hover:bg-white/60'
             }`}
           />
         ))}
       </div>
 
       {/* Right Bottom Carousel navigation & settings controls */}
-      <div className="absolute bottom-8 right-4 md:right-16 flex items-center space-x-3.5 z-20">
-        {/* Left Chevron */}
+      <div className="absolute bottom-8 right-4 md:right-16 flex items-center space-x-2.5 z-20">
         <button 
           onClick={handlePrev}
-          className="w-11 h-11 rounded-lg bg-black/45 hover:bg-black/60 border border-white/10 flex items-center justify-center text-white transition-colors"
+          className="w-10 h-10 rounded-full bg-black/50 hover:bg-white/20 border border-white/15 hover:border-white/30 backdrop-blur-xl flex items-center justify-center text-white transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
+          aria-label="Previous billboard"
         >
-          <ChevronLeft size={22} className="text-white/80" />
+          <ChevronLeft size={20} className="text-white" />
         </button>
         
-        {/* Right Chevron */}
         <button 
           onClick={handleNext}
-          className="w-11 h-11 rounded-lg bg-black/45 hover:bg-black/60 border border-white/10 flex items-center justify-center text-white transition-colors"
+          className="w-10 h-10 rounded-full bg-black/50 hover:bg-white/20 border border-white/15 hover:border-white/30 backdrop-blur-xl flex items-center justify-center text-white transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
+          aria-label="Next billboard"
         >
-          <ChevronRight size={22} className="text-white/80" />
+          <ChevronRight size={20} className="text-white" />
         </button>
-        
-        {/* Floating play action bubble */}
+
         <button 
           onClick={() => onPlayClick && onPlayClick(currentMovie)}
-          className="w-11 h-11 rounded-full bg-[#0080ff] hover:bg-[#0066cc] flex items-center justify-center text-white shadow-lg shadow-blue-500/30 transition-transform hover:scale-105"
+          className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white flex items-center justify-center shadow-[0_0_15px_rgba(0,140,255,0.4)] hover:scale-105 active:scale-95 transition-all duration-200"
+          aria-label="Play trailer"
         >
-          <Play size={18} className="fill-white text-white translate-x-[1px]" />
+          <Play size={15} className="fill-white text-white translate-x-[0.5px]" />
         </button>
-        
-        {/* Settings gear */}
+
         <button 
           onClick={handleSettingsClick}
-          className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+          className="w-10 h-10 rounded-full bg-black/50 hover:bg-white/20 border border-white/15 hover:border-white/30 backdrop-blur-xl flex items-center justify-center text-white transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
+          aria-label="Player settings"
         >
-          <Settings size={20} />
+          <UserCog size={18} className="text-white" />
         </button>
       </div>
 
@@ -838,40 +846,41 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
     ? (movie.poster_path.startsWith('http') ? movie.poster_path : `${imageBaseUrl}${movie.poster_path}`)
     : (isLandscape ? '/api/placeholder/400/225' : '/api/placeholder/300/450');
 
-  // Badges logic matching Screenshot 1
+  // Badges logic
   const idMod = movie.id ? (movie.id % 7) : 0;
   const isHot = idMod === 0 || idMod === 4 || movie.vote_average > 8.0 || movie.is_hot;
   
   const badgeType = movie.custom_badge ? null : (
     idMod === 1 ? 'NEW SERIES' : 
     idMod === 2 ? 'SEASON FINALE' : 
-    idMod === 3 ? 'TRENDING' : 
-    idMod === 5 ? 'MOST WATCHED' : null
+    idMod === 3 ? 'TOP 10' : 
+    idMod === 5 ? 'TRENDING' : null
   );
 
   return (
     <motion.div
-      className={`relative ${isLandscape ? 'min-w-[180px] md:min-w-[250px]' : 'min-w-[200px] md:min-w-[250px]'} cursor-pointer group select-none`}
+      className={`relative ${isLandscape ? 'min-w-[180px] md:min-w-[250px]' : 'min-w-[190px] md:min-w-[240px]'} cursor-pointer group select-none`}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       onClick={() => onMovieClick(movie)}
-      initial={{ opacity: 0, x: 50 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ scale: 1.05, zIndex: 10 }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.4) }}
+      whileHover={{ y: -6, zIndex: 10 }}
     >
-      <div className="relative overflow-hidden rounded-2xl shadow-2xl">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 group-hover:border-cyan-400/50 shadow-xl group-hover:shadow-[0_16px_36px_rgba(0,140,255,0.25)] transition-all duration-300">
         <img
           src={posterUrl}
           alt={title}
-          className={`w-full ${isLandscape ? 'h-[100px] md:h-[140px]' : 'h-[300px] md:h-[375px]'} object-cover transition-all duration-500 group-hover:scale-110`}
+          className={`w-full ${isLandscape ? 'h-[110px] md:h-[150px]' : 'h-[285px] md:h-[360px]'} object-cover transition-transform duration-500 group-hover:scale-105`}
           onError={() => setImageError(true)}
         />
         
         {/* Hot tag overlay (Top Left) */}
         {isHot && (
-          <div className="absolute top-3 left-3 z-20 bg-red-600 text-white text-[9px] font-black uppercase px-2.5 py-0.5 rounded tracking-wide shadow-lg">
-            HOT
+          <div className="absolute top-2.5 left-2.5 z-20 bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-full tracking-wider shadow-md backdrop-blur-md border border-rose-400/30 flex items-center space-x-1">
+            <span>🔥</span>
+            <span>HOT</span>
           </div>
         )}
 
@@ -879,47 +888,44 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
         {badgeType && (
           <div className={`absolute z-20 ${
             badgeType === 'SEASON FINALE' 
-              ? 'bottom-4 left-1/2 transform -translate-x-1/2' 
-              : 'top-3 right-3'
+              ? 'bottom-3 left-1/2 transform -translate-x-1/2' 
+              : 'top-2.5 right-2.5'
           }`}>
-            <span className={`text-[9px] font-black uppercase px-2.5 py-0.5 rounded tracking-wide shadow-lg border ${
-              badgeType === 'MOST WATCHED' 
-                ? 'bg-black/80 border-red-500 text-red-500' 
+            <span className={`text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider shadow-md backdrop-blur-md border ${
+              badgeType === 'TOP 10' 
+                ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-black border-amber-300 font-black' 
                 : badgeType === 'TRENDING'
-                ? 'bg-red-500/20 text-red-400 border-red-500/30'
-                : 'bg-[#0080ff] border-blue-500/30 text-white'
+                ? 'bg-rose-500/25 text-rose-300 border-rose-400/30'
+                : 'bg-blue-600/80 border-cyan-400/40 text-cyan-200'
             }`}>
               {badgeType}
             </span>
           </div>
         )}
 
-        {/* Custom badge for special categories (like Anime) */}
+        {/* Custom badge for special categories */}
         {movie.custom_badge && (
-          <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-20">
-            <span className="text-[9px] font-black uppercase bg-[#0080ff] text-white px-2.5 py-0.5 rounded tracking-wide shadow-lg border border-blue-500/30">
+          <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 z-20">
+            <span className="text-[9px] font-black uppercase bg-blue-600/90 text-cyan-200 px-3 py-0.5 rounded-full tracking-wider shadow-md border border-cyan-400/40 backdrop-blur-md">
               {movie.custom_badge}
             </span>
           </div>
         )}
 
-        {/* Glassmorphism overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
-        
         {/* Trending Meter */}
         {showTrendingMeter && movie.trending_score && !badgeType && (
-          <div className="absolute top-3 right-3">
-            <div className="w-12 h-12">
-              <TrendingMeter score={movie.trending_score} size={12} />
+          <div className="absolute top-2.5 right-2.5 z-20">
+            <div className="w-10 h-10">
+              <TrendingMeter score={movie.trending_score} size={10} />
             </div>
           </div>
         )}
 
         {/* Progress Bar */}
         {showProgress && movie.watch_progress > 0 && (
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gray-600">
+          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-gray-800">
             <div 
-              className="h-full bg-red-500 transition-all duration-300"
+              className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
               style={{ width: `${movie.watch_progress}%` }}
             />
           </div>
@@ -928,37 +934,61 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
         <AnimatePresence>
           {hovered && (
             <motion.div
-              className={`absolute inset-0 bg-black/60 backdrop-blur-sm flex flex-col justify-end ${isLandscape ? 'p-3' : 'p-6'}`}
+              className={`absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/25 backdrop-blur-[2px] flex flex-col justify-end ${isLandscape ? 'p-3' : 'p-5'}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
             >
-              <div className="text-center text-white">
-                <div className={isLandscape ? "mb-1" : "mb-4"}>
-                  <Play size={isLandscape ? 28 : 48} className="mx-auto mb-1 fill-white drop-shadow-lg" />
+              <div className="text-white">
+                {/* Circular Play Button */}
+                <div className="mb-3 flex justify-center">
+                  <div className="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center shadow-[0_4px_20px_rgba(255,255,255,0.4)] hover:scale-110 active:scale-95 transition-transform duration-200">
+                    <Play size={18} className="fill-black translate-x-[1px]" />
+                  </div>
                 </div>
-                <h3 className={`${isLandscape ? 'text-xs mb-1' : 'text-lg mb-2'} font-bold drop-shadow-lg line-clamp-1`}>{title}</h3>
-                <div className={`flex items-center justify-center space-x-4 ${isLandscape ? 'mb-1.5' : 'mb-3'}`}>
-                  <div className="flex items-center space-x-1">
-                    <Star size={isLandscape ? 12 : 16} className="text-yellow-500 fill-current" />
-                    <span className={`${isLandscape ? 'text-xs' : 'text-sm'} font-semibold`}>{movie.vote_average?.toFixed(1)}</span>
+
+                <h3 className={`${isLandscape ? 'text-xs mb-1' : 'text-base mb-1.5'} font-extrabold text-center drop-shadow-md line-clamp-1 font-outfit tracking-wide`}>
+                  {title}
+                </h3>
+
+                <div className="flex items-center justify-center space-x-2.5 mb-3 text-xs">
+                  <div className="flex items-center space-x-1 bg-amber-400/15 border border-amber-400/25 px-2 py-0.5 rounded-full text-amber-300 font-bold">
+                    <Star size={11} className="fill-amber-400" />
+                    <span>{movie.vote_average ? movie.vote_average.toFixed(1) : '8.2'}</span>
                   </div>
                   {movie.trending_score && (
-                    <div className="flex items-center space-x-1">
-                      <TrendingUp size={isLandscape ? 12 : 16} className="text-green-500" />
-                      <span className={`${isLandscape ? 'text-xs' : 'text-sm'} font-semibold text-green-400`}>{movie.trending_score}%</span>
+                    <div className="flex items-center space-x-1 bg-emerald-500/15 border border-emerald-500/25 px-2 py-0.5 rounded-full text-emerald-300 font-bold">
+                      <TrendingUp size={11} />
+                      <span>{movie.trending_score}%</span>
                     </div>
                   )}
+                  <span className="bg-white/10 px-1.5 py-0.5 rounded text-[10px] text-gray-300 font-bold">
+                    HD
+                  </span>
                 </div>
+
                 <div className="flex justify-center space-x-2">
-                  <button className={`${isLandscape ? 'p-1' : 'p-2'} bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-all`}>
-                    <Plus size={isLandscape ? 12 : 16} />
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); toast.success(`Added "${title}" to list!`); }}
+                    className="w-8 h-8 bg-white/15 hover:bg-white/30 border border-white/20 rounded-full flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+                    title="Add to My List"
+                  >
+                    <Plus size={14} className="stroke-[2.5]" />
                   </button>
-                  <button className={`${isLandscape ? 'p-1' : 'p-2'} bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-all`}>
-                    <ThumbsUp size={isLandscape ? 12 : 16} />
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); toast.success(`Liked "${title}"!`); }}
+                    className="w-8 h-8 bg-white/15 hover:bg-white/30 border border-white/20 rounded-full flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+                    title="I like this"
+                  >
+                    <ThumbsUp size={14} />
                   </button>
-                  <button className={`${isLandscape ? 'p-1' : 'p-2'} bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-all`}>
-                    <Share2 size={isLandscape ? 12 : 16} />
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); toast.success(`Link copied!`); }}
+                    className="w-8 h-8 bg-white/15 hover:bg-white/30 border border-white/20 rounded-full flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+                    title="Share"
+                  >
+                    <Share2 size={14} />
                   </button>
                 </div>
               </div>
@@ -978,13 +1008,18 @@ const ContinueWatching = ({ movies, onMovieClick, imageBaseUrl }) => {
   if (!movies || movies.length === 0) return null;
 
   return (
-    <div className="px-4 md:px-16 mb-8">
-      <div className="flex items-center space-x-3 mb-6">
-        <Clock className="text-blue-500" size={24} />
-        <h2 className="text-2xl md:text-3xl font-bold">Continue Watching</h2>
+    <div className="px-4 md:px-16 mb-12 relative group">
+      <div className="flex items-center space-x-2.5 mb-4">
+        <div className="w-1 h-6 bg-gradient-to-b from-cyan-400 to-blue-600 rounded-full shadow-[0_0_10px_rgba(0,180,255,0.5)]" />
+        <Clock className="text-cyan-400" size={20} />
+        <h2 className="text-xl md:text-2xl font-black tracking-tight text-white font-outfit">Continue Watching</h2>
       </div>
       
-      <div className="flex space-x-4 overflow-x-auto scrollbar-hide pb-4">
+      <div 
+        ref={scrollRef}
+        className="flex space-x-5 overflow-x-auto scrollbar-hide py-2 px-1"
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      >
         {movies.map((movie, index) => (
           <div key={movie.id} className="relative min-w-[280px] md:min-w-[320px]">
             <MovieCard
@@ -993,11 +1028,12 @@ const ContinueWatching = ({ movies, onMovieClick, imageBaseUrl }) => {
               imageBaseUrl={imageBaseUrl}
               index={index}
               showProgress={true}
+              isLandscape={true}
             />
-            <div className="mt-2 px-2">
-              <div className="flex items-center justify-between text-sm text-gray-400">
-                <span>{movie.watch_progress}% watched</span>
-                <span>{movie.runtime ? `${Math.round((movie.runtime * (100 - movie.watch_progress)) / 100)}min left` : ''}</span>
+            <div className="mt-2.5 px-1">
+              <div className="flex items-center justify-between text-xs text-gray-400 font-medium">
+                <span className="text-cyan-400 font-bold">{movie.watch_progress}% watched</span>
+                <span>{movie.runtime ? `${Math.round((movie.runtime * (100 - movie.watch_progress)) / 100)}m left` : '32m left'}</span>
               </div>
             </div>
           </div>
@@ -1014,16 +1050,22 @@ const AIRecommendations = ({ movies, onMovieClick, imageBaseUrl }) => {
   if (!movies || movies.length === 0) return null;
 
   return (
-    <div className="px-4 md:px-16 mb-8">
-      <div className="flex items-center space-x-3 mb-6">
-        <Zap className="text-purple-500" size={24} />
-        <h2 className="text-2xl md:text-3xl font-bold">AI Picks for You</h2>
-        <span className="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm font-medium">
-          Personalized
-        </span>
+    <div className="px-4 md:px-16 mb-12 relative group">
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center space-x-2.5">
+          <div className="w-1 h-6 bg-gradient-to-b from-purple-400 to-indigo-600 rounded-full shadow-[0_0_10px_rgba(168,85,247,0.5)]" />
+          <Zap className="text-purple-400" size={20} />
+          <h2 className="text-xl md:text-2xl font-black tracking-tight text-white font-outfit">AI Picks for You</h2>
+          <span className="px-2.5 py-0.5 bg-purple-500/15 border border-purple-400/30 text-purple-300 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-md">
+            Personalized
+          </span>
+        </div>
       </div>
       
-      <div className="flex space-x-4 overflow-x-auto scrollbar-hide pb-4">
+      <div 
+        className="flex space-x-5 overflow-x-auto scrollbar-hide py-2 px-1"
+        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+      >
         {movies.map((movie, index) => (
           <MovieCard
             key={movie.id}
@@ -1048,31 +1090,42 @@ const SmartCategories = ({ categories, onMovieClick, imageBaseUrl }) => {
     'Hidden Gems': Award
   };
 
+  const categoryGradients = {
+    'Comfort Movies': 'from-pink-400 to-rose-600',
+    'Weekend Binge': 'from-emerald-400 to-teal-600',
+    'Hidden Gems': 'from-amber-400 to-orange-600'
+  };
+
   const categoryColors = {
-    'Comfort Movies': 'text-pink-500',
-    'Weekend Binge': 'text-green-500',
-    'Hidden Gems': 'text-yellow-500'
+    'Comfort Movies': 'text-pink-400',
+    'Weekend Binge': 'text-emerald-400',
+    'Hidden Gems': 'text-amber-400'
   };
 
   return (
-    <div className="px-4 md:px-16 mb-8 space-y-8">
+    <div className="space-y-12">
       {Object.entries(categories).map(([categoryName, movies]) => {
         if (!movies || movies.length === 0) return null;
         
         const Icon = categoryIcons[categoryName] || Star;
-        const colorClass = categoryColors[categoryName] || 'text-blue-500';
+        const colorClass = categoryColors[categoryName] || 'text-cyan-400';
+        const gradClass = categoryGradients[categoryName] || 'from-cyan-400 to-blue-600';
         
         return (
-          <div key={categoryName}>
-            <div className="flex items-center space-x-3 mb-6">
-              <Icon className={colorClass} size={24} />
-              <h2 className="text-2xl md:text-3xl font-bold">{categoryName}</h2>
-              <span className="px-3 py-1 bg-gray-800/40 backdrop-blur-sm text-gray-300 rounded-full text-sm">
-                AI Curated
+          <div key={categoryName} className="px-4 md:px-16 relative group">
+            <div className="flex items-center space-x-2.5 mb-4">
+              <div className={`w-1 h-6 bg-gradient-to-b ${gradClass} rounded-full shadow-[0_0_10px_rgba(0,180,255,0.4)]`} />
+              <Icon className={colorClass} size={20} />
+              <h2 className="text-xl md:text-2xl font-black tracking-tight text-white font-outfit">{categoryName}</h2>
+              <span className="px-2.5 py-0.5 bg-white/5 border border-white/10 text-gray-300 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-md">
+                Curated
               </span>
             </div>
             
-            <div className="flex space-x-4 overflow-x-auto scrollbar-hide pb-4">
+            <div 
+              className="flex space-x-5 overflow-x-auto scrollbar-hide py-2 px-1"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
               {movies.slice(0, 10).map((movie, index) => (
                 <MovieCard
                   key={movie.id}
@@ -1128,25 +1181,27 @@ const ContentRow = ({ title, movies, onMovieClick, imageBaseUrl, showTrendingMet
   if (!movies || movies.length === 0) return null;
 
   return (
-    <div className="px-4 md:px-16 mb-8 relative group">
-      <div className="flex items-center mb-6">
+    <div className="px-4 md:px-16 mb-12 relative group">
+      <div className="flex items-center justify-between mb-4">
         {onViewAll ? (
           <button
             onClick={() => onViewAll(title, movies)}
-            className="flex items-center group/viewall text-left"
+            className="flex items-center space-x-2.5 group/viewall text-left"
           >
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white transition-colors duration-300">
+            <div className="w-1 h-6 bg-gradient-to-b from-cyan-400 to-blue-600 rounded-full shadow-[0_0_10px_rgba(0,180,255,0.5)]" />
+            <h2 className="text-xl md:text-2xl font-black tracking-tight text-white group-hover/viewall:text-cyan-300 transition-colors duration-200 font-outfit">
               {title}
             </h2>
-            <span className="text-[#00a2ff] font-bold text-sm md:text-base flex items-center ml-2.5 transition-all duration-300">
-              <span className="max-w-0 overflow-hidden opacity-0 group-hover/viewall:max-w-[100px] group-hover/viewall:opacity-100 transition-all duration-300 ease-out font-black text-xs md:text-sm tracking-wide uppercase mr-1 whitespace-nowrap">
-                View All
-              </span>
-              <ChevronRight size={20} className="stroke-[3.5] transition-transform duration-300 group-hover/viewall:translate-x-1" />
-            </span>
+            <div className="flex items-center text-cyan-400 text-xs md:text-sm font-bold pl-2 opacity-80 group-hover/viewall:opacity-100 transition-all">
+              <span className="hidden sm:inline mr-1">Explore All</span>
+              <ChevronRight size={16} className="stroke-[3] transition-transform duration-200 group-hover/viewall:translate-x-1" />
+            </div>
           </button>
         ) : typeof title === 'string' ? (
-          <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white">{title}</h2>
+          <div className="flex items-center space-x-2.5">
+            <div className="w-1 h-6 bg-gradient-to-b from-cyan-400 to-blue-600 rounded-full shadow-[0_0_10px_rgba(0,180,255,0.5)]" />
+            <h2 className="text-xl md:text-2xl font-black tracking-tight text-white font-outfit">{title}</h2>
+          </div>
         ) : (
           title
         )}
@@ -1157,19 +1212,14 @@ const ContentRow = ({ title, movies, onMovieClick, imageBaseUrl, showTrendingMet
         <AnimatePresence>
           {canScrollLeft && (
             <motion.button
-              className={`absolute left-0 top-1/2 transform -translate-y-1/2 z-20 ${
-                theme === 'dark' 
-                  ? 'bg-gray-900/80 hover:bg-gray-800/90' 
-                  : 'bg-white/80 hover:bg-white/90'
-              } backdrop-blur-sm p-4 rounded-full opacity-0 group-hover:opacity-100 transition-all shadow-2xl border border-gray-600/30`}
+              className="absolute -left-3 top-1/2 transform -translate-y-1/2 z-20 bg-black/75 hover:bg-black/95 text-white backdrop-blur-xl p-3.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-2xl border border-white/20 hover:scale-110 active:scale-95"
               onClick={() => scroll('left')}
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+              aria-label="Scroll left"
             >
-              <ChevronLeft size={24} />
+              <ChevronLeft size={22} className="stroke-[2.5]" />
             </motion.button>
           )}
         </AnimatePresence>
@@ -1177,19 +1227,14 @@ const ContentRow = ({ title, movies, onMovieClick, imageBaseUrl, showTrendingMet
         <AnimatePresence>
           {canScrollRight && (
             <motion.button
-              className={`absolute right-0 top-1/2 transform -translate-y-1/2 z-20 ${
-                theme === 'dark' 
-                  ? 'bg-gray-900/80 hover:bg-gray-800/90' 
-                  : 'bg-white/80 hover:bg-white/90'
-              } backdrop-blur-sm p-4 rounded-full opacity-0 group-hover:opacity-100 transition-all shadow-2xl border border-gray-600/30`}
+              className="absolute -right-3 top-1/2 transform -translate-y-1/2 z-20 bg-black/75 hover:bg-black/95 text-white backdrop-blur-xl p-3.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-2xl border border-white/20 hover:scale-110 active:scale-95"
               onClick={() => scroll('right')}
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
+              aria-label="Scroll right"
             >
-              <ChevronRight size={24} />
+              <ChevronRight size={22} className="stroke-[2.5]" />
             </motion.button>
           )}
         </AnimatePresence>
@@ -1197,7 +1242,7 @@ const ContentRow = ({ title, movies, onMovieClick, imageBaseUrl, showTrendingMet
         {/* Movies Container */}
         <div
           ref={scrollRef}
-          className="flex space-x-6 overflow-x-auto scrollbar-hide pb-4"
+          className="flex space-x-5 overflow-x-auto scrollbar-hide py-2 px-1"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {movies.map((movie, index) => (
@@ -1449,27 +1494,28 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
         <motion.div
           className={`${
             theme === 'dark' 
-              ? 'bg-gray-900/95 border border-gray-800' 
+              ? 'bg-[#0b0a14]/95 border border-white/15' 
               : 'bg-white/95 border border-gray-200'
-          } backdrop-blur-xl rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto shadow-2xl`}
-          initial={{ scale: 0.7, opacity: 0 }}
+          } backdrop-blur-2xl rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-[0_25px_60px_rgba(0,0,0,0.8)] scrollbar-hide`}
+          initial={{ scale: 0.85, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.7, opacity: 0 }}
+          exit={{ scale: 0.85, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 z-10 bg-gray-800/80 backdrop-blur-sm rounded-full p-3 hover:bg-gray-700/80 transition-all"
+            className="absolute top-5 right-5 z-20 bg-black/60 hover:bg-black/90 text-white border border-white/20 rounded-full p-2.5 backdrop-blur-xl transition-all duration-200 hover:scale-110 active:scale-95 shadow-xl"
+            aria-label="Close dialog"
           >
             <X size={20} />
           </button>
 
-          {/* Video/Image Section - Expanded to be larger */}
-          <div className="relative h-[400px] md:h-[550px] bg-black rounded-t-2xl overflow-hidden">
+          {/* Video/Image Section */}
+          <div className="relative h-[280px] md:h-[420px] bg-black rounded-t-3xl overflow-hidden">
             {!watchChecked ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c0a12] z-20">
-                <div className="w-10 h-10 border-2 border-[#0080ff] border-t-transparent rounded-full animate-spin mb-3" />
+                <div className="w-10 h-10 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin mb-3" />
                 <p className="text-xs text-gray-400">Preparing your stream...</p>
               </div>
             ) : adPlaying ? (
@@ -1505,7 +1551,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
                 <YouTube
                   videoId={trailer.key}
                   opts={youtubeOpts}
-                  className="w-full h-full rounded-t-2xl overflow-hidden"
+                  className="w-full h-full rounded-t-3xl overflow-hidden"
                   onEnd={handleVideoComplete}
                 />
                 {showMidRoll && (
@@ -1518,89 +1564,97 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
                 )}
                 <button
                   onClick={() => setMuted(!muted)}
-                  className="absolute bottom-6 right-6 bg-gray-800/80 backdrop-blur-sm rounded-full p-3 hover:bg-gray-700/80 transition-all z-10"
+                  className="absolute bottom-5 right-5 bg-black/60 hover:bg-black/90 text-white border border-white/20 backdrop-blur-xl rounded-full p-2.5 hover:scale-105 transition-all z-10"
                 >
-                  {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                  {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
                 </button>
               </div>
             ) : watchReady ? (
               <div className="relative w-full h-full bg-cover bg-center" style={{backgroundImage: `url(${backdropUrl})`}}>
-                <div className="absolute inset-0 bg-black/30" />
+                <div className="absolute inset-0 bg-black/40" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <Play size={80} className="text-white/70" />
+                  <div className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-xl border border-white/30 flex items-center justify-center shadow-2xl">
+                    <Play size={40} className="text-white fill-white translate-x-1" />
+                  </div>
                 </div>
               </div>
             ) : null}
           </div>
 
           {/* Content */}
-          <div className="p-8">
+          <div className="p-6 md:p-8">
             {/* Header */}
-            <div className="flex justify-between items-start mb-6">
-              <div className="flex-1">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">{title}</h2>
-                <div className="flex items-center space-x-6 text-sm">
-                  <div className="flex items-center space-x-2">
-                    <span className="text-green-500 font-bold text-lg">
-                      {Math.round(movie.vote_average * 10)}% Match
-                    </span>
-                  </div>
-                  <span className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>
-                    {movie.release_date?.split('-')[0] || movie.first_air_date?.split('-')[0]}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6 pb-6 border-b border-white/10">
+              <div className="flex-1 space-y-3">
+                <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white font-outfit">{title}</h2>
+                <div className="flex flex-wrap items-center gap-3 text-xs md:text-sm">
+                  <span className="text-emerald-400 font-black px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30">
+                    {Math.round(movie.vote_average * 10)}% Match
                   </span>
-                  <span className="border border-gray-500 px-2 py-1 rounded text-xs">HD</span>
+                  <span className="text-gray-300 font-medium">
+                    {movie.release_date?.split('-')[0] || movie.first_air_date?.split('-')[0] || '2024'}
+                  </span>
+                  <span className="border border-white/20 bg-white/5 text-gray-300 font-bold px-2 py-0.5 rounded text-[10px]">4K ULTRA HD</span>
+                  <span className="border border-white/20 bg-white/5 text-gray-300 font-bold px-2 py-0.5 rounded text-[10px]">5.1 AUDIO</span>
                   {movie.trending_score && (
-                    <div className="flex items-center space-x-1">
-                      <TrendingUp size={16} className="text-green-500" />
-                      <span className="text-green-500 font-semibold">{movie.trending_score}% Hot</span>
+                    <div className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 font-bold text-xs">
+                      <TrendingUp size={13} />
+                      <span>{movie.trending_score}% Trending</span>
                     </div>
                   )}
                 </div>
               </div>
               
-              <div className="flex space-x-3">
+              <div className="flex items-center space-x-3 shrink-0">
                 <button 
                   onClick={() => toast.success('Playing now!')}
-                  className="bg-white text-black px-8 py-3 rounded-xl flex items-center space-x-2 hover:bg-gray-200 transition-all font-semibold"
+                  className="bg-white hover:bg-cyan-100 text-black px-7 py-3 rounded-full flex items-center space-x-2.5 hover:scale-105 active:scale-95 transition-all duration-200 font-black text-sm shadow-[0_0_25px_rgba(255,255,255,0.4)]"
                 >
-                  <Play size={20} className="fill-current" />
+                  <Play size={18} className="fill-black" />
                   <span>Play</span>
                 </button>
                 <button 
                   onClick={handleAddToList}
-                  className={`border border-gray-500 p-3 rounded-xl hover:border-white transition-all ${
-                    isFavorite ? 'bg-red-500/20 border-red-500 text-red-500' : ''
+                  className={`p-3 rounded-full backdrop-blur-xl border transition-all duration-200 hover:scale-105 active:scale-95 ${
+                    isFavorite 
+                      ? 'bg-rose-500/20 border-rose-500 text-rose-400' 
+                      : 'bg-white/10 hover:bg-white/20 border-white/15 text-white'
                   }`}
                   title={isFavorite ? 'Remove from My List' : 'Add to My List'}
                 >
-                  {isFavorite ? <Check size={20} /> : <Plus size={20} />}
+                  {isFavorite ? <Check size={18} className="stroke-[3]" /> : <Plus size={18} className="stroke-[2.5]" />}
                 </button>
                 <button 
                   onClick={handleLike}
-                  className="border border-gray-500 p-3 rounded-xl hover:border-white transition-all"
+                  className="p-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white backdrop-blur-xl transition-all duration-200 hover:scale-105 active:scale-95"
+                  title="Like"
                 >
-                  <ThumbsUp size={20} />
+                  <ThumbsUp size={18} />
                 </button>
-                <button className="border border-gray-500 p-3 rounded-xl hover:border-white transition-all">
-                  <Share2 size={20} />
+                <button 
+                  onClick={() => toast.success('Link copied to clipboard!')}
+                  className="p-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white backdrop-blur-xl transition-all duration-200 hover:scale-105 active:scale-95"
+                  title="Share"
+                >
+                  <Share2 size={18} />
                 </button>
               </div>
             </div>
 
             {/* Tabs */}
-            <div className="border-b border-gray-700 mb-6">
-              <nav className="flex space-x-8">
+            <div className="border-b border-white/10 mb-6">
+              <nav className="flex space-x-6">
                 {['overview', 'reviews', 'details'].map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
+                    className={`pb-3 px-1 border-b-2 font-bold text-sm tracking-wide transition-all capitalize ${
                       activeTab === tab
-                        ? 'border-red-500 text-red-500'
-                        : 'border-transparent hover:text-gray-300'
+                        ? 'border-cyan-400 text-cyan-300'
+                        : 'border-transparent text-gray-400 hover:text-white'
                     }`}
                   >
-                    {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                    {tab}
                   </button>
                 ))}
               </nav>
@@ -1609,27 +1663,31 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
             {/* Tab Content */}
             {activeTab === 'overview' && (
               <div className="space-y-6">
-                <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} leading-relaxed text-lg`}>
+                <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} leading-relaxed text-base md:text-lg`}>
                   {movie.overview}
                 </p>
                 
                 {movie.genres && (
-                  <div>
-                    <span className={theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}>Genres: </span>
-                    <span className="font-medium">
-                      {movie.genres.map(genre => genre.name).join(', ')}
-                    </span>
+                  <div className="flex items-center space-x-2">
+                    <span className="text-gray-400 text-sm font-semibold">Genres:</span>
+                    <div className="flex flex-wrap gap-2">
+                      {movie.genres.map(genre => (
+                        <span key={genre.id || genre.name} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-cyan-200 font-medium">
+                          {genre.name}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 )}
 
-                <div className="flex items-center space-x-2">
-                  <span className={theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}>Rating:</span>
-                  <div className="flex text-yellow-500">
+                <div className="flex items-center space-x-3">
+                  <span className="text-gray-400 text-sm font-semibold">Rating:</span>
+                  <div className="flex text-amber-400">
                     {[...Array(5)].map((_, i) => (
                       <Star key={i} size={16} className={i < Math.round(movie.vote_average / 2) ? 'fill-current' : ''} />
                     ))}
                   </div>
-                  <span className="font-medium">{movie.vote_average?.toFixed(1)}/10</span>
+                  <span className="font-bold text-white text-sm">{movie.vote_average?.toFixed(1)} / 10</span>
                 </div>
               </div>
             )}
@@ -1637,8 +1695,8 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
             {activeTab === 'reviews' && (
               <div className="space-y-6">
                 <div className="flex justify-between items-center">
-                  <h3 className="text-xl font-semibold">Community Reviews</h3>
-                  <button className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                  <h3 className="text-xl font-bold font-outfit text-white">Community Reviews</h3>
+                  <button className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-lg hover:scale-105 transition-all">
                     Write Review
                   </button>
                 </div>
@@ -1646,29 +1704,29 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
                 <div className="space-y-4">
                   {mockReviews.map((review) => (
                     <div key={review.id} className={`${
-                      theme === 'dark' ? 'bg-gray-800/50' : 'bg-gray-100'
-                    } p-6 rounded-xl`}>
+                      theme === 'dark' ? 'bg-white/5 border border-white/10' : 'bg-gray-100'
+                    } p-5 rounded-2xl`}>
                       <div className="flex items-start justify-between mb-3">
                         <div className="flex items-center space-x-3">
                           <span className="text-2xl">{review.avatar}</span>
                           <div>
-                            <p className="font-semibold">{review.user}</p>
+                            <p className="font-bold text-white text-sm">{review.user}</p>
                             <div className="flex items-center space-x-2">
-                              <div className="flex text-yellow-500">
+                              <div className="flex text-amber-400">
                                 {[...Array(review.rating)].map((_, i) => (
-                                  <Star key={i} size={14} className="fill-current" />
+                                  <Star key={i} size={13} className="fill-current" />
                                 ))}
                               </div>
-                              <span className="text-sm text-gray-500">{review.date}</span>
+                              <span className="text-xs text-gray-400">{review.date}</span>
                             </div>
                           </div>
                         </div>
-                        <button className="flex items-center space-x-1 text-sm hover:text-red-500">
+                        <button className="flex items-center space-x-1 text-sm text-gray-400 hover:text-rose-400 transition-colors">
                           <Heart size={16} />
                           <span>{review.likes}</span>
                         </button>
                       </div>
-                      <p className={theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}>
+                      <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'} text-sm leading-relaxed`}>
                         {review.comment}
                       </p>
                     </div>

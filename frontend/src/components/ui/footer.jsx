@@ -192,14 +192,18 @@ export function Footer() {
         
         {/* Brand Column */}
         <div className="md:col-span-5 space-y-6">
-          <div className="flex items-center space-x-2">
-            {/* Play circle and DCPLAYAR text */}
-            <div className="flex items-center space-x-2">
-              <div className="w-7 h-7 bg-[#0080ff] rounded-full flex items-center justify-center">
-                <Play className="h-3.5 w-3.5 text-white fill-white translate-x-[0.5px]" />
+          <div className="flex items-center space-x-3">
+            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 p-[1.5px] shadow-[0_0_18px_rgba(0,128,255,0.4)]">
+              <div className="w-full h-full bg-[#080711] rounded-xl flex items-center justify-center">
+                <Play className="h-4 w-4 text-cyan-400 fill-cyan-400 translate-x-[0.5px]" />
               </div>
-              <span className="text-white text-xl font-bold tracking-wider uppercase font-outfit">
-                DCPLAYAR
+            </div>
+            <div className="flex items-center space-x-1">
+              <span className="text-white text-xl font-black tracking-wider uppercase font-outfit">
+                DC
+              </span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 text-xl font-black tracking-wider uppercase font-outfit">
+                PLAYAR
               </span>
             </div>
           </div>
