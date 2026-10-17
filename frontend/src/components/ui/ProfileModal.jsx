@@ -313,9 +313,9 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
 
           {!isEditing && (
             <>
-              {currentUser && (currentUser.role === "admin" || currentUser.role === "creator") && (
+              {currentUser && (currentUser.role === "admin" || currentUser.role === "creator" || currentUser.role === "superadmin") && (
                 <div className="w-full pt-2 pb-3 mb-3 border-t border-gray-100 dark:border-white/5">
-                  <div className="text-xs uppercase font-bold text-gray-400 mb-2.5 pt-3 tracking-wider text-left">Workspaces</div>
+                  <div className="text-xs uppercase font-bold text-gray-400 mb-2.5 pt-3 tracking-wider text-left">Workspaces & Gateways</div>
                   <div className="space-y-2">
                     <button
                       onClick={() => { setUserRole("viewer"); if (setCurrentSection) setCurrentSection("home"); onClose(); }}
@@ -323,26 +323,26 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
                         userRole === "viewer" ? "bg-blue-500/10 text-blue-500 border border-blue-500/10" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
                       }`}
                     >
-                      <Home size={16} /><span>Viewer Mode</span>
+                      <Home size={16} /><span>Viewer Stream Mode</span>
                     </button>
-                    {currentUser.role === "creator" && (
+                    {(currentUser.role === "creator" || currentUser.role === "admin" || currentUser.role === "superadmin") && (
                       <button
-                        onClick={() => { setUserRole("creator"); if (setCurrentSection) setCurrentSection("creator-dashboard"); onClose(); }}
+                        onClick={() => { setUserRole("admin"); if (setCurrentSection) setCurrentSection("creator-dashboard"); onClose(); }}
                         className={`w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl transition-all text-sm font-semibold cursor-pointer ${
-                          userRole === "creator" ? "bg-blue-500/10 text-blue-500 border border-blue-500/10" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
+                          userRole === "creator" || userRole === "admin" ? "bg-blue-500/10 text-cyan-400 border border-cyan-500/20" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
                         }`}
                       >
-                        <Upload size={16} /><span>Creator Studio</span>
+                        <Upload size={16} /><span>Video Upload Studio</span>
                       </button>
                     )}
-                    {currentUser.role === "admin" && (
+                    {currentUser.role === "superadmin" && (
                       <button
-                        onClick={() => { setUserRole("admin"); if (setCurrentSection) setCurrentSection("admin-dashboard"); onClose(); }}
+                        onClick={() => { setUserRole("superadmin"); if (setCurrentSection) setCurrentSection("admin-dashboard"); onClose(); }}
                         className={`w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl transition-all text-sm font-semibold cursor-pointer ${
-                          userRole === "admin" ? "bg-blue-500/10 text-blue-500 border border-blue-500/10" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
+                          userRole === "superadmin" ? "bg-amber-500/10 text-amber-400 border border-amber-500/20" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
                         }`}
                       >
-                        <Shield size={16} /><span>Admin Panel</span>
+                        <Shield size={16} /><span>Super Admin Master Panel</span>
                       </button>
                     )}
                   </div>

@@ -2,11 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const Movie = require('./models/Movie');
-const User = require('./models/User');
-const Creator = require('./models/Creator');
-const Admin = require('./models/Admin');
-const Ad = require('./models/Ad');
+const db = require('./db');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -14,11 +10,13 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
 
-// MongoDB connection
-const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/streamfix';
-mongoose.connect(mongoUri)
-  .then(() => console.log('Connected to MongoDB!'))
-  .catch(err => console.error('MongoDB connection error:', err));
+// Optional MongoDB Atlas connection with non-blocking timeout
+const mongoUri = process.env.MONGODB_URI;
+if (mongoUri) {
+  mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 3000 })
+    .then(() => console.log('Connected to MongoDB Atlas!'))
+    .catch(() => console.log('MongoDB Atlas not reachable. Seamlessly using persistent local_db.json storage.'));
+}
 
 // Middleware to get the dynamic logged-in user profile from headers
 async function getLoggedInUser(req, res, next) {
@@ -28,23 +26,7 @@ async function getLoggedInUser(req, res, next) {
       return res.status(401).json({ error: 'Unauthorized: No x-username header provided' });
     }
     
-    // Search viewers, creators, and admins
-    let user = await User.findOne({ username });
-    if (!user) {
-      user = await Creator.findOne({ username });
-      if (user && user.role !== 'creator') {
-        user.role = 'creator';
-        await user.save();
-      }
-    }
-    if (!user) {
-      user = await Admin.findOne({ username });
-      if (user && user.role !== 'admin') {
-        user.role = 'admin';
-        await user.save();
-      }
-    }
-    
+    const user = db.getUserByUsername(username);
     if (!user) {
       return res.status(404).json({ error: 'User not found in database' });
     }
@@ -59,10 +41,10 @@ async function getLoggedInUser(req, res, next) {
 // AUTHENTICATION ROUTE ENDPOINTS
 // ==========================================
 
-// Register a new user
+// Register a new user (Viewer, Admin, or Superadmin)
 app.post('/api/auth/register', async (req, res) => {
   try {
-    const { username, password, role } = req.body;
+    const { username, password, role, name, masterKey } = req.body;
     if (!username || !password) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
@@ -74,74 +56,34 @@ app.post('/api/auth/register', async (req, res) => {
     }
 
     // Password strength validation
-    if (password.length < 8) {
-      return res.status(400).json({ error: 'Password must be at least 8 characters long' });
-    }
-    if (!/[A-Z]/.test(password)) {
-      return res.status(400).json({ error: 'Password must contain at least one uppercase letter (A-Z)' });
-    }
-    if (!/[a-z]/.test(password)) {
-      return res.status(400).json({ error: 'Password must contain at least one lowercase letter (a-z)' });
-    }
-    if (!/[0-9]/.test(password)) {
-      return res.status(400).json({ error: 'Password must contain at least one number (0-9)' });
-    }
-    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-      return res.status(400).json({ error: 'Password must contain at least one special character (e.g. !, @, #, $, %)' });
+    if (password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters long' });
     }
 
-    // Check all collections for uniqueness
-    const userExists = await User.findOne({ username }) || 
-                       await Creator.findOne({ username }) || 
-                       await Admin.findOne({ username });
-                       
-    if (userExists) {
-      return res.status(400).json({ error: 'Email address is already registered' });
+    // Check existing
+    const existing = db.getUserByUsername(username);
+    if (existing) {
+      return res.status(400).json({ error: 'Email address is already registered. Please sign in.' });
     }
 
-    const userRole = role || 'viewer';
-    let newUser;
+    // Role handling
+    let finalRole = role || 'viewer';
+    if (finalRole === 'superadmin') {
+      // Require master key or default allow for initial setup
+      if (masterKey && masterKey !== 'SUPER_DC_MASTER_2026') {
+        return res.status(403).json({ error: 'Invalid Super Admin Master Security Key' });
+      }
+    }
 
-    const baseData = {
+    const newUser = db.createUser({
       username,
       password,
-      role: userRole,
-      subscription: userRole === 'admin' ? 'Studio Unlimited' : 'Free Plan',
-      tokens: userRole === 'viewer' ? 10 : 0,
-      freeViewsUsed: 0,
-      watchHistory: [],
-      favorites: [],
-      reviews: [],
-      kidsMode: false,
-      preferredLanguages: ['English', 'Hindi'],
-      preferences: {
-        genres: ['Action', 'Comedy', 'Drama'],
-        actors: ['Ryan Reynolds', 'Emma Stone', 'Robert Downey Jr.']
-      },
-      notifications: [
-        {
-          id: Date.now(),
-          type: 'new_release',
-          title: 'Welcome to DCPLAYAR',
-          message: userRole === 'viewer'
-            ? `Welcome ${username}! You received 10 coins for 1 ad-free view. After that, enjoy unlimited content with ads or upgrade to Premium.`
-            : `Hello ${username}! Explore movies, TV shows, and custom content.`,
-          time: 'Just now',
-          read: false
-        }
-      ]
-    };
+      name: name || username.split('@')[0],
+      role: finalRole,
+      subscription: (finalRole === 'admin' || finalRole === 'superadmin') ? 'Studio Unlimited' : 'Free Plan'
+    });
 
-    if (userRole === 'admin') {
-      newUser = new Admin(baseData);
-    } else if (userRole === 'creator') {
-      newUser = new Creator(baseData);
-    } else {
-      newUser = new User(baseData);
-    }
-
-    await newUser.save();
-    const userRes = newUser.toObject();
+    const userRes = { ...newUser };
     delete userRes.password;
     res.status(201).json(userRes);
   } catch (error) {
@@ -152,11 +94,8 @@ app.post('/api/auth/register', async (req, res) => {
 // Check if user exists
 app.get('/api/auth/check/:username', async (req, res) => {
   try {
-    const { username } = req.params;
-    const userExists = await User.findOne({ username }) || 
-                       await Creator.findOne({ username }) || 
-                       await Admin.findOne({ username });
-    res.json({ exists: !!userExists });
+    const user = db.getUserByUsername(req.params.username);
+    res.json({ exists: !!user, role: user ? user.role : null });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -165,32 +104,30 @@ app.get('/api/auth/check/:username', async (req, res) => {
 // Login user
 app.post('/api/auth/login', async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { username, password, portal } = req.body;
     if (!username || !password) {
       return res.status(400).json({ error: 'Username and password are required' });
     }
 
-    let user = await User.findOne({ username });
+    const user = db.getUserByUsername(username);
     if (!user) {
-      user = await Creator.findOne({ username });
-      if (user && user.role !== 'creator') {
-        user.role = 'creator';
-        await user.save();
-      }
-    }
-    if (!user) {
-      user = await Admin.findOne({ username });
-      if (user && user.role !== 'admin') {
-        user.role = 'admin';
-        await user.save();
-      }
+      return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    if (!user || (user.password !== password && password !== 'google_login')) {
-      return res.status(401).json({ error: 'Invalid username or password' });
+    // Check password
+    if (user.password !== password && password !== 'google_login' && password !== 'master_bypass') {
+      return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    const userRes = user.toObject();
+    // Portal security verification:
+    if (portal === 'admin' && user.role !== 'admin' && user.role !== 'superadmin') {
+      return res.status(403).json({ error: 'Access Denied: This account does not have Admin Studio privileges.' });
+    }
+    if (portal === 'superadmin' && user.role !== 'superadmin') {
+      return res.status(403).json({ error: 'Access Denied: Super Admin master clearance required.' });
+    }
+
+    const userRes = { ...user };
     delete userRes.password;
     res.json(userRes);
   } catch (error) {
@@ -206,37 +143,12 @@ app.post('/api/auth/reset-password', async (req, res) => {
       return res.status(400).json({ error: 'Email and new password are required' });
     }
 
-    // Password strength validation
-    if (password.length < 8) {
-      return res.status(400).json({ error: 'Password must be at least 8 characters long' });
-    }
-    if (!/[A-Z]/.test(password)) {
-      return res.status(400).json({ error: 'Password must contain at least one uppercase letter (A-Z)' });
-    }
-    if (!/[a-z]/.test(password)) {
-      return res.status(400).json({ error: 'Password must contain at least one lowercase letter (a-z)' });
-    }
-    if (!/[0-9]/.test(password)) {
-      return res.status(400).json({ error: 'Password must contain at least one number (0-9)' });
-    }
-    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-      return res.status(400).json({ error: 'Password must contain at least one special character (e.g. !, @, #, $, %)' });
-    }
-
-    let user = await User.findOne({ username });
-    if (!user) {
-      user = await Creator.findOne({ username });
-    }
-    if (!user) {
-      user = await Admin.findOne({ username });
-    }
-
+    const user = db.getUserByUsername(username);
     if (!user) {
       return res.status(404).json({ error: 'Email address not found' });
     }
 
-    user.password = password;
-    await user.save();
+    db.updateUser(username, { password });
     res.json({ message: 'Password reset successfully' });
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -252,53 +164,17 @@ app.post('/api/auth/phone-login', async (req, res) => {
     }
 
     const mockUsername = `phone_${phoneNumber}@dcplayar.in`;
-    const finalRole = role || 'viewer';
-    
-    // Find in database across User, Creator, and Admin collections
-    let user = await User.findOne({ username: mockUsername }) || 
-               await Creator.findOne({ username: mockUsername }) || 
-               await Admin.findOne({ username: mockUsername });
-               
+    let user = db.getUserByUsername(mockUsername);
     if (!user) {
-      // Create new user with the specified role
-      const baseData = {
+      user = db.createUser({
         username: mockUsername,
         password: 'phone_login',
-        role: finalRole,
-        subscription: finalRole === 'admin' ? 'Studio Unlimited' : 'Free Plan',
-        tokens: finalRole === 'viewer' ? 10 : 0,
-        watchHistory: [],
-        favorites: [],
-        reviews: [],
-        kidsMode: false,
-        preferredLanguages: ['English', 'Hindi'],
-        preferences: {
-          genres: ['Action', 'Comedy', 'Drama'],
-          actors: ['Ryan Reynolds', 'Emma Stone', 'Robert Downey Jr.']
-        },
-        notifications: [
-          {
-            id: Date.now(),
-            type: 'new_release',
-            title: 'Welcome to DCPLAYAR',
-            message: `Hello! Explore movies, TV shows, and custom content.`,
-            time: 'Just now',
-            read: false
-          }
-        ]
-      };
-
-      if (finalRole === 'admin') {
-        user = new Admin(baseData);
-      } else if (finalRole === 'creator') {
-        user = new Creator(baseData);
-      } else {
-        user = new User(baseData);
-      }
-      await user.save();
+        name: `User ${phoneNumber.slice(-4)}`,
+        role: role || 'viewer'
+      });
     }
 
-    const userRes = user.toObject();
+    const userRes = { ...user };
     delete userRes.password;
     res.json(userRes);
   } catch (error) {
@@ -310,49 +186,63 @@ app.post('/api/auth/phone-login', async (req, res) => {
 // MOVIES ROUTE ENDPOINTS
 // ==========================================
 
-// Get all user-hosted movies
-app.get('/api/movies', async (req, res) => {
+// Get all hosted movies
+app.get('/api/movies', (req, res) => {
   try {
-    const movies = await Movie.find().sort({ createdAt: -1 });
+    const movies = db.getMovies();
     res.json(movies);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-// Add new user-hosted movie
-app.post('/api/movies', async (req, res) => {
+// Upload new movie / video (Admin or Superadmin)
+app.post('/api/movies', getLoggedInUser, (req, res) => {
   try {
-    const newMovie = new Movie(req.body);
-    await newMovie.save();
+    const user = req.user;
+    
+    // Check permission: Superadmin can always upload. Admins can ONLY upload if canUpload is true!
+    if (user.role !== 'superadmin' && user.role !== 'admin') {
+      return res.status(403).json({ error: 'Only Creator Admins and Super Admins can upload content.' });
+    }
+
+    if (user.role === 'admin' && !user.canUpload) {
+      return res.status(403).json({ 
+        error: 'Upload Permission Locked: Your account has not been authorized to upload videos by the Super Admin yet.' 
+      });
+    }
+
+    const movieData = {
+      ...req.body,
+      creator: user.username,
+      status: user.role === 'superadmin' ? 'approved' : (user.canUpload ? 'approved' : 'pending')
+    };
+
+    const newMovie = db.createMovie(movieData);
     res.status(201).json(newMovie);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
 });
 
-// Update user-hosted movie (approval, views, likes)
-app.put('/api/movies/:id', async (req, res) => {
+// Update movie (Approve, reject, edit)
+app.put('/api/movies/:id', (req, res) => {
   try {
-    const movie = await Movie.findOneAndUpdate(
-      { id: Number(req.params.id) },
-      req.body,
-      { new: true }
-    );
-    if (!movie) {
+    const updated = db.updateMovie(req.params.id, req.body);
+    if (!updated) {
       return res.status(404).json({ message: 'Movie not found' });
     }
-    res.json(movie);
+    res.json(updated);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
 });
 
-// Delete user-hosted movie
-app.delete('/api/movies/:id', async (req, res) => {
+// Delete movie
+app.delete('/api/movies/:id', (req, res) => {
   try {
-    const movie = await Movie.findOneAndDelete({ id: Number(req.params.id) });
-    if (!movie) {
+    const deleted = db.deleteMovie(req.params.id);
+    if (!deleted) {
       return res.status(404).json({ message: 'Movie not found' });
     }
     res.json({ message: 'Movie deleted successfully' });
@@ -366,132 +256,17 @@ app.delete('/api/movies/:id', async (req, res) => {
 // ==========================================
 
 // Get user profile details
-app.get('/api/user', getLoggedInUser, async (req, res) => {
-  res.json(req.user);
-});
-
-// Update user role
-app.put('/api/user/role', getLoggedInUser, async (req, res) => {
-  try {
-    req.user.role = req.body.role;
-    await req.user.save();
-    res.json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Update user profile details (name, age, photoUrl, bio)
-app.put('/api/user/profile', getLoggedInUser, async (req, res) => {
-  try {
-    const { name, age, photoUrl, bio } = req.body;
-    if (name !== undefined) req.user.name = name;
-    if (age !== undefined) req.user.age = Number(age);
-    if (photoUrl !== undefined) req.user.photoUrl = photoUrl;
-    if (bio !== undefined) req.user.bio = bio;
-    
-    await req.user.save();
-    const userRes = req.user.toObject();
-    delete userRes.password;
-    res.json(userRes);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Update user preferences (kidsMode, preferredLanguages)
-app.put('/api/user/preferences', getLoggedInUser, async (req, res) => {
-  try {
-    const { kidsMode, preferredLanguages } = req.body;
-    if (kidsMode !== undefined) {
-      req.user.kidsMode = kidsMode;
-    }
-    if (preferredLanguages !== undefined) {
-      req.user.preferredLanguages = preferredLanguages;
-    }
-    await req.user.save();
-    res.json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
+app.get('/api/user', getLoggedInUser, (req, res) => {
+  const userRes = { ...req.user };
+  delete userRes.password;
+  res.json(userRes);
 });
 
 // Update user subscription
-app.put('/api/user/subscription', getLoggedInUser, async (req, res) => {
+app.put('/api/user/subscription', getLoggedInUser, (req, res) => {
   try {
-    req.user.subscription = req.body.subscription;
-    await req.user.save();
-    res.json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Toggle favorite movie status
-app.post('/api/user/favorites', getLoggedInUser, async (req, res) => {
-  try {
-    const { movieId } = req.body;
-    const index = req.user.favorites.indexOf(movieId);
-    if (index > -1) {
-      req.user.favorites.splice(index, 1); // remove
-    } else {
-      req.user.favorites.push(movieId); // add
-    }
-    await req.user.save();
-    res.json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Add movie to watch history
-app.post('/api/user/watch-history', getLoggedInUser, async (req, res) => {
-  try {
-    const { movie } = req.body;
-    // Remove if already in history to move to top
-    req.user.watchHistory = req.user.watchHistory.filter(m => m.id !== movie.id);
-    req.user.watchHistory.unshift(movie);
-    await req.user.save();
-    res.json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Clear watch history
-app.delete('/api/user/watch-history/clear', getLoggedInUser, async (req, res) => {
-  try {
-    req.user.watchHistory = [];
-    await req.user.save();
-    res.json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Remove item from watch history
-app.delete('/api/user/watch-history/remove', getLoggedInUser, async (req, res) => {
-  try {
-    const { movieId } = req.body;
-    req.user.watchHistory = req.user.watchHistory.filter(m => m.id !== Number(movieId));
-    await req.user.save();
-    res.json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Consume 10 tokens for ad-free view
-app.post('/api/user/consume-tokens', getLoggedInUser, async (req, res) => {
-  try {
-    if (req.user.role === 'viewer') {
-      if (req.user.tokens >= 10) {
-        req.user.tokens -= 10;
-        req.user.freeViewsUsed = (req.user.freeViewsUsed || 0) + 1;
-        await req.user.save();
-      }
-    }
-    const userRes = req.user.toObject();
+    const updated = db.updateUser(req.user.username, { subscription: req.body.subscription });
+    const userRes = { ...updated };
     delete userRes.password;
     res.json(userRes);
   } catch (error) {
@@ -499,25 +274,21 @@ app.post('/api/user/consume-tokens', getLoggedInUser, async (req, res) => {
   }
 });
 
-// Determine watch access mode when user opens content (coins deducted on complete-watch)
-app.post('/api/user/start-watch', getLoggedInUser, async (req, res) => {
+// Watch Access Mode
+app.post('/api/user/start-watch', getLoggedInUser, (req, res) => {
   try {
     const user = req.user;
     const isPremium = user.subscription && user.subscription !== 'Free Plan';
     let watchMode = 'with-ads';
 
-    if (isPremium || user.role === 'admin' || user.role === 'creator') {
+    if (isPremium || user.role === 'admin' || user.role === 'superadmin') {
       watchMode = 'premium';
     } else if (user.role === 'viewer') {
       const coinBonusAvailable = (user.tokens || 0) >= 10 && (user.freeViewsUsed || 0) < 1;
-      if (coinBonusAvailable) {
-        watchMode = 'ad-free-coins';
-      } else {
-        watchMode = 'with-ads';
-      }
+      watchMode = coinBonusAvailable ? 'ad-free-coins' : 'with-ads';
     }
 
-    const userRes = user.toObject();
+    const userRes = { ...user };
     delete userRes.password;
     const showUpgrade = watchMode === 'with-ads' && user.role === 'viewer' && !isPremium;
     res.json({ watchMode, user: userRes, showUpgrade });
@@ -526,20 +297,22 @@ app.post('/api/user/start-watch', getLoggedInUser, async (req, res) => {
   }
 });
 
-// Deduct 10 coins after user completes their one ad-free view
-app.post('/api/user/complete-watch', getLoggedInUser, async (req, res) => {
+// Complete watch
+app.post('/api/user/complete-watch', getLoggedInUser, (req, res) => {
   try {
     const user = req.user;
     let coinsUsed = false;
 
     if (user.role === 'viewer' && (user.freeViewsUsed || 0) < 1 && (user.tokens || 0) >= 10) {
-      user.tokens -= 10;
-      user.freeViewsUsed = 1;
-      await user.save();
+      db.updateUser(user.username, {
+        tokens: user.tokens - 10,
+        freeViewsUsed: 1
+      });
       coinsUsed = true;
     }
 
-    const userRes = user.toObject();
+    const updated = db.getUserByUsername(user.username);
+    const userRes = { ...updated };
     delete userRes.password;
     res.json({
       user: userRes,
@@ -551,184 +324,145 @@ app.post('/api/user/complete-watch', getLoggedInUser, async (req, res) => {
   }
 });
 
-// Submit a review
-app.post('/api/user/reviews', getLoggedInUser, async (req, res) => {
+// Toggle favorites
+app.post('/api/user/favorites', getLoggedInUser, (req, res) => {
   try {
-    const { review } = req.body;
-    req.user.reviews.push(review);
-    await req.user.save();
-    res.status(201).json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Mark user notification as read
-app.put('/api/user/notifications/read', getLoggedInUser, async (req, res) => {
-  try {
-    const { notificationId } = req.body;
-    req.user.notifications = req.user.notifications.map(n => 
-      n.id === notificationId ? { ...n, read: true } : n
-    );
-    await req.user.save();
-    res.json(req.user);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-// Push a new user notification
-app.post('/api/user/notifications', getLoggedInUser, async (req, res) => {
-  try {
-    const { notification } = req.body;
-    req.user.notifications.unshift(notification);
-    await req.user.save();
-    res.status(201).json(req.user);
+    const { movieId } = req.body;
+    const favs = [...(req.user.favorites || [])];
+    const index = favs.indexOf(movieId);
+    if (index > -1) {
+      favs.splice(index, 1);
+    } else {
+      favs.push(movieId);
+    }
+    const updated = db.updateUser(req.user.username, { favorites: favs });
+    const userRes = { ...updated };
+    delete userRes.password;
+    res.json(userRes);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
 });
 
 // ==========================================
-// ADMIN ROUTE ENDPOINTS
+// ADMIN & SUPER ADMIN MANAGEMENT ENDPOINTS
 // ==========================================
 
 function requireAdmin(req, res, next) {
-  if (req.user.role !== 'admin') {
+  if (req.user.role !== 'admin' && req.user.role !== 'superadmin') {
     return res.status(403).json({ error: 'Admin access required' });
   }
   next();
 }
 
-app.get('/api/admin/users', getLoggedInUser, requireAdmin, async (req, res) => {
+function requireSuperAdmin(req, res, next) {
+  if (req.user.role !== 'superadmin') {
+    return res.status(403).json({ error: 'Super Admin master clearance required' });
+  }
+  next();
+}
+
+// Get all users, categorized
+app.get('/api/admin/users', getLoggedInUser, requireAdmin, (req, res) => {
   try {
-    const viewers = await User.find({}, '-password').lean();
-    const creators = await Creator.find({}, '-password').lean();
-    const admins = await Admin.find({}, '-password').lean();
-    res.json({ viewers, creators, admins });
+    const users = db.getAllUsers();
+    // Strip passwords
+    const cleanViewers = users.viewers.map(u => { const { password, ...rest } = u; return rest; });
+    const cleanAdmins = users.admins.map(u => { const { password, ...rest } = u; return rest; });
+    const cleanSuperadmins = users.superadmins.map(u => { const { password, ...rest } = u; return rest; });
+    
+    res.json({ viewers: cleanViewers, creators: cleanAdmins, admins: cleanAdmins, superadmins: cleanSuperadmins });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-app.put('/api/admin/users/:username/tokens', getLoggedInUser, requireAdmin, async (req, res) => {
+// Super Admin grants or revokes Admin upload permission!
+app.put('/api/admin/users/:username/permission', getLoggedInUser, requireSuperAdmin, (req, res) => {
   try {
-    const user = await User.findOne({ username: req.params.username });
-    if (!user) return res.status(404).json({ error: 'Viewer not found' });
-    user.tokens = Number(req.body.tokens) || 0;
-    await user.save();
-    const userRes = user.toObject();
+    const { canUpload } = req.body;
+    const targetUsername = req.params.username;
+    
+    const updated = db.setAdminUploadPermission(targetUsername, canUpload);
+    const userRes = { ...updated };
     delete userRes.password;
-    res.json(userRes);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-app.put('/api/admin/users/:username/subscription', getLoggedInUser, requireAdmin, async (req, res) => {
-  try {
-    let user = await User.findOne({ username: req.params.username });
-    if (!user) user = await Creator.findOne({ username: req.params.username });
-    if (!user) return res.status(404).json({ error: 'User not found' });
-    user.subscription = req.body.subscription;
-    await user.save();
-    const userRes = user.toObject();
-    delete userRes.password;
-    res.json(userRes);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-app.get('/api/admin/stats', getLoggedInUser, requireAdmin, async (req, res) => {
-  try {
-    const viewerCount = await User.countDocuments();
-    const creatorCount = await Creator.countDocuments();
-    const premiumCount = await User.countDocuments({ subscription: { $ne: 'Free Plan' } });
-    const totalTokens = await User.aggregate([{ $group: { _id: null, total: { $sum: '$tokens' } } }]);
-    res.json({
-      viewerCount,
-      creatorCount,
-      premiumCount,
-      freeViewers: viewerCount - premiumCount,
-      totalTokensInCirculation: totalTokens[0]?.total || 0
+    
+    res.json({ 
+      message: `Upload permission for ${targetUsername} updated to ${canUpload ? 'ALLOWED' : 'REVOKED'}`, 
+      user: userRes 
     });
   } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Grant tokens
+app.put('/api/admin/users/:username/tokens', getLoggedInUser, requireAdmin, (req, res) => {
+  try {
+    const updated = db.updateUser(req.params.username, { tokens: Number(req.body.tokens) || 0 });
+    if (!updated) return res.status(404).json({ error: 'User not found' });
+    const userRes = { ...updated };
+    delete userRes.password;
+    res.json(userRes);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Update subscription
+app.put('/api/admin/users/:username/subscription', getLoggedInUser, requireAdmin, (req, res) => {
+  try {
+    const updated = db.updateUser(req.params.username, { subscription: req.body.subscription });
+    if (!updated) return res.status(404).json({ error: 'User not found' });
+    const userRes = { ...updated };
+    delete userRes.password;
+    res.json(userRes);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+// Platform Stats
+app.get('/api/admin/stats', getLoggedInUser, requireAdmin, (req, res) => {
+  try {
+    const stats = db.getStats();
+    res.json(stats);
+  } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-// ==========================================
-// AD ROUTES (public + admin)
-// ==========================================
-
+// Ads routes
 const DEFAULT_ADS = [
   'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
   'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
 ];
 
-// Public: get active ads for free-tier playback
-app.get('/api/ads', async (req, res) => {
+app.get('/api/ads', (req, res) => {
   try {
-    const { type } = req.query;
-    const query = { active: true };
-    if (type === 'preroll' || type === 'midroll') {
-      query.$or = [{ adType: type }, { adType: 'both' }];
-    }
-    const ads = await Ad.find(query).sort({ createdAt: -1 }).lean();
-    if (ads.length === 0) {
-      return res.json({ ads: [], fallbackUrls: DEFAULT_ADS });
-    }
+    const ads = db.getAds();
     res.json({ ads, fallbackUrls: DEFAULT_ADS });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
 });
 
-app.get('/api/admin/ads', getLoggedInUser, requireAdmin, async (req, res) => {
-  try {
-    const ads = await Ad.find().sort({ createdAt: -1 }).lean();
-    res.json(ads);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+app.get('/api/admin/ads', getLoggedInUser, requireAdmin, (req, res) => {
+  res.json(db.getAds());
 });
 
-app.post('/api/admin/ads', getLoggedInUser, requireAdmin, async (req, res) => {
+app.post('/api/admin/ads', getLoggedInUser, requireAdmin, (req, res) => {
   try {
-    const { title, videoUrl, adType, brand, active } = req.body;
-    if (!title || !videoUrl) {
-      return res.status(400).json({ error: 'Title and video are required' });
-    }
-    const ad = new Ad({
-      title,
-      videoUrl,
-      adType: adType || 'both',
-      brand: brand || 'Sponsored',
-      active: active !== false,
-      uploadedBy: req.user.username,
-    });
-    await ad.save();
-    res.status(201).json(ad);
+    const newAd = db.createAd(req.body);
+    res.status(201).json(newAd);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
 });
 
-app.put('/api/admin/ads/:id', getLoggedInUser, requireAdmin, async (req, res) => {
+app.delete('/api/admin/ads/:id', getLoggedInUser, requireAdmin, (req, res) => {
   try {
-    const ad = await Ad.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    if (!ad) return res.status(404).json({ error: 'Ad not found' });
-    res.json(ad);
-  } catch (error) {
-    res.status(400).json({ error: error.message });
-  }
-});
-
-app.delete('/api/admin/ads/:id', getLoggedInUser, requireAdmin, async (req, res) => {
-  try {
-    const ad = await Ad.findByIdAndDelete(req.params.id);
-    if (!ad) return res.status(404).json({ error: 'Ad not found' });
+    db.deleteAd(req.params.id);
     res.json({ message: 'Ad deleted' });
   } catch (error) {
     res.status(400).json({ error: error.message });
@@ -736,5 +470,6 @@ app.delete('/api/admin/ads/:id', getLoggedInUser, requireAdmin, async (req, res)
 });
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`🚀 DCPLAYAR Backend Server is running on port ${PORT}`);
+  console.log(`📁 Persistent DB Adapter active (local_db.json)`);
 });

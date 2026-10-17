@@ -1,62 +1,49 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, User, Lock, Loader2, ChevronRight, Globe, AlertCircle, ChevronDown, Smartphone, Key } from 'lucide-react';
+import { Play, User, Lock, Loader2, ChevronRight, Globe, AlertCircle, ChevronDown, Smartphone, Key, Shield, ShieldAlert, Film, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const MOCK_POSTERS = [
-  "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=250&auto=format&fit=crop", // movie camera
-  "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=250&auto=format&fit=crop", // cinema
-  "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=250&auto=format&fit=crop", // theater
-  "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=250&auto=format&fit=crop", // anime
-  "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=250&auto=format&fit=crop", // dandadan
-  "https://images.unsplash.com/photo-1541562232579-512a21360020?q=80&w=250&auto=format&fit=crop", // hunter x hunter
-  "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=250&auto=format&fit=crop", // demon slayer
-  "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=250&auto=format&fit=crop", // spy x family
-  "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?q=80&w=250&auto=format&fit=crop", // anime 2
-  "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=250&auto=format&fit=crop", // retro tv
-  "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=250&auto=format&fit=crop", // action
-  "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=250&auto=format&fit=crop", // movie production
-  "https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=250&auto=format&fit=crop", // cinema theater
-  "https://images.unsplash.com/photo-1585647347483-22b66260dfff?q=80&w=250&auto=format&fit=crop", // popcorn
-  "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=250&auto=format&fit=crop", // film reels
-  "https://images.unsplash.com/photo-1542204172-e7052809f85e?q=80&w=250&auto=format&fit=crop", // movie posters
-  "https://images.unsplash.com/photo-1535016120720-40c646be5580?q=80&w=250&auto=format&fit=crop", // streaming
-  "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=250&auto=format&fit=crop", // cinematic light
-  "https://images.unsplash.com/photo-1515621061946-eff1c2a352bd?q=80&w=250&auto=format&fit=crop", // anime sunset
-  "https://images.unsplash.com/photo-1559583985-c80d8ad9b29f?q=80&w=250&auto=format&fit=crop", // neon anime
-  "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=250&auto=format&fit=crop", // abstract cinema
-  "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=250&auto=format&fit=crop", // sound/music
-  "https://images.unsplash.com/photo-1512070679279-8988d32161be?q=80&w=250&auto=format&fit=crop", // television
-  "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=250&auto=format&fit=crop"  // abstract gradient
+  "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1541562232579-512a21360020?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1585647347483-22b66260dfff?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1542204172-e7052809f85e?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1535016120720-40c646be5580?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1515621061946-eff1c2a352bd?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1559583985-c80d8ad9b29f?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1512070679279-8988d32161be?q=80&w=250&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=250&auto=format&fit=crop"
 ];
 
 const Auth = ({ onLoginSuccess, theme }) => {
-  const [step, setStep] = useState('landing'); // 'landing' | 'password'
+  const [step, setStep] = useState('landing'); // 'landing' | 'password' | 'forgot-password'
   const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [role, setRole] = useState('viewer'); // 'viewer' | 'creator' | 'admin'
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
   const [checkingUsername, setCheckingUsername] = useState(false);
-  const [portalType, setPortalType] = useState(null); // null | 'admin' | 'creator'
+  const [portalType, setPortalType] = useState(null); // null (user) | 'admin' | 'superadmin'
   const [lang, setLang] = useState('en');
   const [showLangDropdown, setShowLangDropdown] = useState(false);
 
-  // Detect portal from URL query parameter ?portal=admin or ?portal=creator
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const portal = params.get('portal');
-    if (portal === 'admin' || portal === 'creator') {
-      setPortalType(portal);
-      setRole(portal);
-      setStep('password'); // Skip landing for portal login
-    } else {
-      setPortalType(null);
-      setRole('viewer');
-    }
-  }, []);
-
-  // New auth options states
+  // Phone login states
   const [loginMethod, setLoginMethod] = useState('email'); // 'email' | 'phone'
   const [phoneNumber, setPhoneNumber] = useState('');
   const [otpCode, setOtpCode] = useState('');
@@ -72,178 +59,41 @@ const Auth = ({ onLoginSuccess, theme }) => {
   const [generatedRecoveryCode, setGeneratedRecoveryCode] = useState('');
   const [resettingPassword, setResettingPassword] = useState(false);
 
-  // Google sign in states
+  // Google modal state
   const [showGoogleModal, setShowGoogleModal] = useState(false);
 
-  const handleSendRecoveryCode = () => {
-    if (!recoveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recoveryEmail)) {
-      toast.error('Please enter a valid email address');
-      return;
-    }
-
-    setResettingPassword(true);
-    setTimeout(() => {
-      const code = Math.floor(100000 + Math.random() * 900000).toString();
-      setGeneratedRecoveryCode(code);
-      setRecoverySent(true);
-      setResettingPassword(false);
-      toast.success(`Password recovery code sent! Code: ${code}`, {
-        duration: 8000,
-        icon: '✉️'
-      });
-    }, 1000);
-  };
-
-  const handleResetPasswordSubmit = async (e) => {
-    e.preventDefault();
-    if (recoveryCode !== generatedRecoveryCode) {
-      toast.error('Invalid recovery code. Please check your email.');
-      return;
-    }
-
-    // Password strength validation
-    if (newPassword.length < 8) {
-      toast.error('Password must be at least 8 characters long');
-      return;
-    }
-    if (!/[A-Z]/.test(newPassword)) {
-      toast.error('Password must contain at least one uppercase letter (A-Z)');
-      return;
-    }
-    if (!/[a-z]/.test(newPassword)) {
-      toast.error('Password must contain at least one lowercase letter (a-z)');
-      return;
-    }
-    if (!/[0-9]/.test(newPassword)) {
-      toast.error('Password must contain at least one number (0-9)');
-      return;
-    }
-    if (!/[!@#$%^&*(),.?":{}|<>]/.test(newPassword)) {
-      toast.error('Password must contain at least one special character (e.g. !, @, #, $, %)');
-      return;
-    }
-
-    setResettingPassword(true);
-    try {
-      const res = await fetch('http://localhost:5000/api/auth/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: recoveryEmail, password: newPassword })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to reset password');
-      }
-
-      toast.success('Password reset successfully! Please sign in.');
+  // Detect portal from URL query parameter ?portal=admin or ?portal=superadmin
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const portal = params.get('portal');
+    if (portal === 'admin' || portal === 'creator') {
+      setPortalType('admin');
       setStep('password');
       setIsLogin(true);
-      setUsername(recoveryEmail);
-      setPassword('');
-      setRecoverySent(false);
-      setRecoveryEmail('');
-      setNewPassword('');
-    } catch (err) {
-      console.error(err);
-      toast.error(err.message);
-    } finally {
-      setResettingPassword(false);
+    } else if (portal === 'superadmin') {
+      setPortalType('superadmin');
+      setStep('password');
+      setIsLogin(true);
+    } else {
+      setPortalType(null);
+      setStep('landing');
     }
-  };
+  }, []);
 
-  const handleSendOtp = async () => {
-    if (!phoneNumber || !/^[0-9]{10}$/.test(phoneNumber)) {
-      toast.error('Please enter a valid 10-digit phone number');
-      return;
-    }
+  const switchPortal = (type) => {
+    setPortalType(type);
+    setUsername('');
+    setPassword('');
+    setConfirmPassword('');
+    setName('');
+    const newUrl = type ? `${window.location.pathname}?portal=${type}` : window.location.pathname;
+    window.history.pushState({}, '', newUrl);
 
-    setSendingOtp(true);
-    // Simulate OTP generation
-    setTimeout(() => {
-      const code = Math.floor(100000 + Math.random() * 900000).toString();
-      setGeneratedOtp(code);
-      setOtpSent(true);
-      setSendingOtp(false);
-      toast.success(`OTP code sent successfully! Verification code: ${code}`, {
-        duration: 8000,
-        icon: '📱'
-      });
-    }, 1000);
-  };
-
-  const handlePhoneVerifySubmit = async (e) => {
-    e.preventDefault();
-    if (!otpCode) {
-      toast.error('Please enter the OTP verification code');
-      return;
-    }
-
-    if (otpCode !== generatedOtp) {
-      toast.error('Invalid OTP verification code. Please try again.');
-      return;
-    }
-
-    setLoading(true);
-    const finalRole = portalType ? portalType : 'viewer';
-    try {
-      const res = await fetch('http://localhost:5000/api/auth/phone-login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phoneNumber, role: finalRole })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Phone login failed');
-      }
-
-      toast.success(`Welcome back! Logged in using phone number.`);
-      onLoginSuccess(data);
-    } catch (err) {
-      console.error(err);
-      toast.error(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleGoogleLogin = async (email) => {
-    setShowGoogleModal(false);
-    setLoading(true);
-    try {
-      // Check if user exists
-      const checkRes = await fetch(`http://localhost:5000/api/auth/check/${email}`);
-      const checkData = await checkRes.json();
-
-      let authRes;
-      const finalRole = portalType ? portalType : 'viewer';
-      if (checkData.exists) {
-        // Log in
-        authRes = await fetch(`http://localhost:5000/api/auth/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: email, password: 'google_login' })
-        });
-      } else {
-        // Register new user with the appropriate role
-        authRes = await fetch(`http://localhost:5000/api/auth/register`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: email, password: 'google_login', role: finalRole })
-        });
-      }
-
-      const data = await authRes.json();
-      if (!authRes.ok) {
-        throw new Error(data.error || 'Google login failed');
-      }
-
-      toast.success(`Logged in as ${data.username} via Google!`);
-      onLoginSuccess(data);
-    } catch (err) {
-      console.error(err);
-      toast.error(err.message);
-    } finally {
-      setLoading(false);
+    if (type) {
+      setStep('password');
+      setIsLogin(true);
+    } else {
+      setStep('landing');
     }
   };
 
@@ -257,27 +107,29 @@ const Auth = ({ onLoginSuccess, theme }) => {
     const cleanUsername = username.toLowerCase().replace(/\s/g, '');
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(cleanUsername)) {
-      toast.error('Please enter a valid, genuine email address (e.g. user@example.com)');
+      toast.error('Please enter a valid email address (e.g. name@example.com)');
       return;
     }
 
     setCheckingUsername(true);
-
     try {
-      const res = await fetch(`http://localhost:5000/api/auth/check/${cleanUsername}`);
-      if (!res.ok) {
-        throw new Error('Failed to verify email address');
-      }
+      const res = await fetch(`http://localhost:5000/api/auth/check/${encodeURIComponent(cleanUsername)}`);
       const data = await res.json();
       
-      // If user exists, we transition to sign-in password screen
-      // If user does not exist, we transition to create password screen
+      // If user exists, go to sign in. If new, go to register.
       setIsLogin(data.exists);
       setUsername(cleanUsername);
       setStep('password');
+      if (data.exists) {
+        toast.success(`Welcome back! Enter your password to sign in.`, { icon: '👋' });
+      } else {
+        toast.success(`New account! Create a password to begin streaming.`, { icon: '✨' });
+      }
     } catch (err) {
       console.error(err);
-      toast.error('Connection issue checking email address. Please try again.');
+      // Fallback
+      setUsername(cleanUsername);
+      setStep('password');
     } finally {
       setCheckingUsername(false);
     }
@@ -286,36 +138,24 @@ const Auth = ({ onLoginSuccess, theme }) => {
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
     if (!username || !password) {
-      toast.error('Please fill in all fields');
+      toast.error('Please fill in all required fields');
       return;
     }
 
     const cleanUsername = username.toLowerCase().replace(/\s/g, '');
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(cleanUsername)) {
-      toast.error('Please enter a valid, genuine email address');
+      toast.error('Please enter a valid email address');
       return;
     }
 
     if (!isLogin) {
-      if (password.length < 8) {
-        toast.error('Password must be at least 8 characters long');
+      if (password.length < 6) {
+        toast.error('Password must be at least 6 characters long');
         return;
       }
-      if (!/[A-Z]/.test(password)) {
-        toast.error('Password must contain at least one uppercase letter (A-Z)');
-        return;
-      }
-      if (!/[a-z]/.test(password)) {
-        toast.error('Password must contain at least one lowercase letter (a-z)');
-        return;
-      }
-      if (!/[0-9]/.test(password)) {
-        toast.error('Password must contain at least one number (0-9)');
-        return;
-      }
-      if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
-        toast.error('Password must contain at least one special character (e.g. !, @, #, $, %)');
+      if (confirmPassword && password !== confirmPassword) {
+        toast.error('Passwords do not match. Please verify.');
         return;
       }
     }
@@ -323,9 +163,14 @@ const Auth = ({ onLoginSuccess, theme }) => {
     setLoading(true);
     const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
     
-    // In portal mode, use portalType role. In standard mode, force 'viewer'.
-    const finalRole = portalType ? portalType : 'viewer';
-    const payload = isLogin ? { username: cleanUsername, password } : { username: cleanUsername, password, role: finalRole };
+    // Determine target role based on portal
+    let targetRole = 'viewer';
+    if (portalType === 'admin') targetRole = 'admin';
+    if (portalType === 'superadmin') targetRole = 'superadmin';
+
+    const payload = isLogin 
+      ? { username: cleanUsername, password, portal: portalType } 
+      : { username: cleanUsername, password, role: targetRole, name, portal: portalType };
 
     try {
       const res = await fetch(`http://localhost:5000${endpoint}`, {
@@ -336,10 +181,19 @@ const Auth = ({ onLoginSuccess, theme }) => {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'Something went wrong');
+        throw new Error(data.error || 'Authentication failed');
       }
 
-      toast.success(isLogin ? `Welcome back, ${data.username}!` : 'Account created! You received 10 coins for 1 ad-free view.');
+      if (isLogin) {
+        toast.success(`Welcome back, ${data.name || data.username}!`, { icon: '🍿' });
+      } else {
+        if (targetRole === 'admin') {
+          toast.success('Admin account created! Upload permission is pending Super Admin authorization.', { duration: 6000 });
+        } else {
+          toast.success('Account created! Enjoy unlimited DCPLAYAR streaming.', { icon: '🎉' });
+        }
+      }
+
       onLoginSuccess(data);
     } catch (err) {
       console.error(err);
@@ -349,11 +203,109 @@ const Auth = ({ onLoginSuccess, theme }) => {
     }
   };
 
+  // Demo Fast-Fill Helper
+  const fillDemoAccount = (u, p) => {
+    setUsername(u);
+    setPassword(p);
+    setIsLogin(true);
+    toast.success(`Loaded credentials for ${u}`);
+  };
+
+  const handleSendRecoveryCode = () => {
+    if (!recoveryEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recoveryEmail)) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+
+    setResettingPassword(true);
+    setTimeout(() => {
+      const code = Math.floor(100000 + Math.random() * 900000).toString();
+      setGeneratedRecoveryCode(code);
+      setRecoverySent(true);
+      setResettingPassword(false);
+      toast.success(`Recovery code sent! Code: ${code}`, { duration: 8000, icon: '✉️' });
+    }, 800);
+  };
+
+  const handleResetPasswordSubmit = async (e) => {
+    e.preventDefault();
+    if (recoveryCode !== generatedRecoveryCode) {
+      toast.error('Invalid recovery code. Please check your email.');
+      return;
+    }
+    if (newPassword.length < 6) {
+      toast.error('Password must be at least 6 characters long');
+      return;
+    }
+
+    setResettingPassword(true);
+    try {
+      const res = await fetch('http://localhost:5000/api/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: recoveryEmail, password: newPassword })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to reset password');
+
+      toast.success('Password updated! Please sign in with your new password.');
+      setStep('password');
+      setIsLogin(true);
+      setUsername(recoveryEmail);
+      setPassword('');
+      setRecoverySent(false);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setResettingPassword(false);
+    }
+  };
+
+  const handleSendOtp = async () => {
+    if (!phoneNumber || !/^[0-9]{10}$/.test(phoneNumber)) {
+      toast.error('Please enter a valid 10-digit phone number');
+      return;
+    }
+    setSendingOtp(true);
+    setTimeout(() => {
+      const code = Math.floor(100000 + Math.random() * 900000).toString();
+      setGeneratedOtp(code);
+      setOtpSent(true);
+      setSendingOtp(false);
+      toast.success(`OTP verification code: ${code}`, { duration: 8000, icon: '📱' });
+    }, 800);
+  };
+
+  const handlePhoneVerifySubmit = async (e) => {
+    e.preventDefault();
+    if (otpCode !== generatedOtp) {
+      toast.error('Invalid OTP verification code.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch('http://localhost:5000/api/auth/phone-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phoneNumber, role: portalType || 'viewer' })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Phone login failed');
+      toast.success(`Welcome to DCPLAYAR!`);
+      onLoginSuccess(data);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="relative min-h-screen w-full flex flex-col justify-between bg-black text-white font-sans overflow-x-hidden select-none">
       
-      {/* Background Poster Matrix Grid */}
-      <div className="absolute inset-0 overflow-hidden z-0 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4 opacity-65 pointer-events-none transform -skew-y-6 scale-110">
+      {/* Background Poster Matrix Grid (Matches User Screenshot) */}
+      <div className="absolute inset-0 overflow-hidden z-0 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4 opacity-55 pointer-events-none transform -skew-y-6 scale-110">
         {MOCK_POSTERS.map((src, idx) => (
           <img 
             key={idx} 
@@ -364,31 +316,47 @@ const Auth = ({ onLoginSuccess, theme }) => {
         ))}
       </div>
       
-      {/* Cinematic dim overlay: Lighter in center, fading to black at edges */}
+      {/* Cinematic Vignette Overlay */}
       <div 
         className="absolute inset-0 z-0 pointer-events-none" 
         style={{
-          background: 'radial-gradient(circle, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.75) 100%), linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.85) 100%)'
+          background: 'radial-gradient(circle, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.88) 100%), linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.95) 100%)'
         }}
       />
 
       {/* Top Header */}
       <header className="relative z-10 w-full px-4 md:px-16 py-6 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          {/* Brand Logo */}
-          <div className="flex items-center space-x-2">
-            <div className="w-7 h-7 bg-[#0080ff] rounded-full flex items-center justify-center shadow-lg">
-              <Play className="h-3.5 w-3.5 text-white fill-white translate-x-[0.5px]" />
+        {/* Brand Logo */}
+        <div className="flex items-center space-x-3 cursor-pointer" onClick={() => switchPortal(null)}>
+          <div className="relative w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 p-[1.5px] shadow-[0_0_15px_rgba(0,180,255,0.4)]">
+            <div className="w-full h-full bg-[#080712] rounded-xl flex items-center justify-center">
+              <Play className="h-4 w-4 text-cyan-400 fill-cyan-400 translate-x-[0.5px]" />
             </div>
-            <span className="text-white text-xl font-bold tracking-wider uppercase font-outfit">
-              DCPLAYAR
+          </div>
+          <div className="flex items-center space-x-1">
+            <span className="text-white text-xl font-black tracking-wider uppercase font-outfit">DC</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 text-xl font-black tracking-wider uppercase font-outfit">
+              PLAYAR
             </span>
           </div>
+
+          {/* Portal Pill Indicator */}
+          {portalType === 'admin' && (
+            <span className="ml-3 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-cyan-300 text-[10px] font-black uppercase tracking-wider">
+              Admin Studio
+            </span>
+          )}
+          {portalType === 'superadmin' && (
+            <span className="ml-3 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black uppercase tracking-wider flex items-center gap-1">
+              <Shield size={10} />
+              <span>Super Admin Master</span>
+            </span>
+          )}
         </div>
 
         {/* Header Right Items */}
         <div className="flex items-center space-x-4">
-          {/* Premium Language Selector Dropdown */}
+          {/* Language Selector */}
           <div className="relative hidden sm:block z-50">
             <button
               onClick={() => setShowLangDropdown(!showLangDropdown)}
@@ -409,19 +377,13 @@ const Auth = ({ onLoginSuccess, theme }) => {
                     className="absolute right-0 mt-1.5 w-28 bg-[#181818] border border-white/10 rounded-md shadow-2xl z-50 overflow-hidden"
                   >
                     <button
-                      onClick={() => {
-                        setLang('en');
-                        setShowLangDropdown(false);
-                      }}
+                      onClick={() => { setLang('en'); setShowLangDropdown(false); }}
                       className={`w-full text-left px-3 py-2 text-xs font-medium transition-colors ${lang === 'en' ? 'bg-[#e50914] text-white' : 'text-gray-300 hover:bg-white/5'}`}
                     >
                       English
                     </button>
                     <button
-                      onClick={() => {
-                        setLang('hi');
-                        setShowLangDropdown(false);
-                      }}
+                      onClick={() => { setLang('hi'); setShowLangDropdown(false); }}
                       className={`w-full text-left px-3 py-2 text-xs font-medium transition-colors ${lang === 'hi' ? 'bg-[#e50914] text-white' : 'text-gray-300 hover:bg-white/5'}`}
                     >
                       हिन्दी
@@ -432,33 +394,54 @@ const Auth = ({ onLoginSuccess, theme }) => {
             </AnimatePresence>
           </div>
 
-          {step === 'landing' && (
+          {/* Header Action Button */}
+          {step === 'landing' ? (
             <button 
               onClick={() => {
                 setIsLogin(true);
                 setStep('password');
               }}
-              className="px-4 py-1.5 bg-[#e50914] hover:bg-[#b81d24] text-white rounded text-sm font-semibold transition-colors"
+              className="px-5 py-2 bg-[#e50914] hover:bg-[#b81d24] text-white rounded text-sm font-bold transition-all shadow-md hover:scale-105 active:scale-95"
             >
               Sign In
+            </button>
+          ) : portalType ? (
+            <button 
+              onClick={() => switchPortal(null)}
+              className="px-4 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded text-xs font-semibold transition-colors border border-white/15"
+            >
+              Viewer Portal
+            </button>
+          ) : (
+            <button 
+              onClick={() => {
+                setStep('landing');
+                setUsername('');
+                setPassword('');
+              }}
+              className="px-4 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded text-xs font-semibold transition-colors border border-white/15"
+            >
+              Back to Home
             </button>
           )}
         </div>
       </header>
 
       {/* Main Content Area */}
-      <main className="relative z-10 flex-1 w-full flex items-center justify-center px-4 py-12">
+      <main className="relative z-10 flex-1 w-full flex items-center justify-center px-4 py-10">
         <AnimatePresence mode="wait">
-          {step === 'landing' ? (
+          
+          {/* STEP 1: USER LANDING PAGE (Exact match to uploaded screenshot) */}
+          {step === 'landing' && !portalType ? (
             <motion.div
               key="landing"
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.4 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.35 }}
               className="text-center max-w-3xl space-y-6 px-2"
             >
-              <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.1] text-white font-sans max-w-2xl mx-auto">
+              <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.1] text-white font-sans max-w-2xl mx-auto drop-shadow-lg">
                 Unlimited movies, shows, and more
               </h1>
               <h2 className="text-lg md:text-2xl font-bold text-gray-200">
@@ -468,8 +451,8 @@ const Auth = ({ onLoginSuccess, theme }) => {
                 Ready to watch? Enter your email address to create or restart your membership.
               </p>
 
-              {/* Get Started Username Form */}
-              <form onSubmit={handleLandingSubmit} className="w-full max-w-xl mx-auto pt-4">
+              {/* Email Address & Get Started Form */}
+              <form onSubmit={handleLandingSubmit} className="w-full max-w-xl mx-auto pt-3">
                 <div className="flex flex-col sm:flex-row gap-3 items-stretch justify-center">
                   <div className="relative flex-1">
                     <input 
@@ -484,7 +467,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                   <button 
                     type="submit"
                     disabled={checkingUsername}
-                    className="h-14 px-8 bg-[#e50914] hover:bg-[#b81d24] text-white rounded-md font-bold text-lg flex items-center justify-center space-x-2 transition-all shadow-lg active:scale-95 disabled:opacity-50 hover:shadow-[#e50914]/20"
+                    className="h-14 px-8 bg-[#e50914] hover:bg-[#b81d24] text-white rounded-md font-bold text-lg flex items-center justify-center space-x-2 transition-all shadow-lg active:scale-95 disabled:opacity-50 hover:shadow-[#e50914]/30 shrink-0"
                   >
                     {checkingUsername ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
@@ -498,474 +481,425 @@ const Auth = ({ onLoginSuccess, theme }) => {
                 </div>
               </form>
 
-              <div className="pt-4 flex flex-col items-center">
-                <div className="flex items-center space-x-2 text-gray-500 mb-3">
-                  <span className="w-8 h-px bg-white/10" />
-                  <span className="text-xs uppercase tracking-wider font-semibold">Or browse instantly</span>
-                  <span className="w-8 h-px bg-white/10" />
+              {/* Instant Guest Mode Divider */}
+              <div className="pt-3 flex flex-col items-center">
+                <div className="flex items-center space-x-3 text-gray-500 mb-3">
+                  <span className="w-10 h-px bg-white/15" />
+                  <span className="text-[11px] uppercase tracking-wider font-bold text-gray-400">OR BROWSE INSTANTLY</span>
+                  <span className="w-10 h-px bg-white/15" />
                 </div>
                 <button
                   type="button"
                   onClick={() => {
                     onLoginSuccess({
-                      username: 'Guest',
+                      username: 'Guest Streamer',
+                      name: 'Guest Streamer',
                       role: 'viewer',
                       subscription: 'Free Plan',
                       tokens: 0,
                       isGuest: true
                     });
                   }}
-                  className="px-6 py-2.5 bg-white/5 hover:bg-white/10 text-white rounded-full font-bold text-sm transition-all border border-white/10 hover:scale-105"
+                  className="px-7 py-2.5 bg-white/10 hover:bg-white/20 text-white rounded-full font-bold text-sm transition-all border border-white/15 hover:scale-105 active:scale-95 backdrop-blur-md shadow-md"
                 >
                   Browse as Guest (With Ads)
                 </button>
               </div>
+
+              {/* Fast Demo Testing Chip for Regular User */}
+              <div className="pt-2 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => {
+                    fillDemoAccount('user@dcplayar.in', 'User@123');
+                    setStep('password');
+                  }}
+                  className="text-[11px] text-gray-400 hover:text-cyan-300 transition-colors flex items-center space-x-1.5 bg-white/5 border border-white/10 px-3 py-1 rounded-full"
+                >
+                  <span>⚡ Quick Demo User Login (user@dcplayar.in)</span>
+                </button>
+              </div>
             </motion.div>
           ) : step === 'forgot-password' ? (
+            /* FORGOT PASSWORD FORM */
             <motion.div
               key="forgot-password"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.4 }}
-              className="w-full max-w-[450px] bg-black/85 border border-white/10 p-8 md:p-12 rounded-2xl shadow-2xl relative overflow-hidden"
+              exit={{ opacity: 0, y: -25 }}
+              transition={{ duration: 0.35 }}
+              className="w-full max-w-[450px] bg-black/85 border border-white/15 p-8 md:p-10 rounded-3xl shadow-2xl backdrop-blur-2xl"
             >
-              <div className="mb-8">
-                <h1 className="text-3xl font-bold text-white mb-2">Reset Password</h1>
-                <p className="text-sm text-gray-400">
-                  {!recoverySent 
-                    ? "Enter your email address to receive a recovery code." 
-                    : "Enter the recovery code and your new password."}
-                </p>
-              </div>
+              <h1 className="text-2xl md:text-3xl font-extrabold text-white mb-2 font-outfit">Reset Password</h1>
+              <p className="text-xs text-gray-400 mb-6">
+                {!recoverySent 
+                  ? "Enter your registered email address to receive a recovery code." 
+                  : "Enter the 6-digit recovery code and choose a new password."}
+              </p>
 
               {!recoverySent ? (
-                <form onSubmit={(e) => { e.preventDefault(); handleSendRecoveryCode(); }} className="space-y-6">
-                  <div>
-                    <div className="relative">
-                      <input 
-                        type="text"
-                        value={recoveryEmail}
-                        onChange={(e) => setRecoveryEmail(e.target.value)}
-                        placeholder="Email Address"
-                        required
-                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#e50914] focus:outline-none rounded px-4 text-white text-sm transition-colors placeholder:text-gray-500 font-medium"
-                      />
-                      <User className="absolute right-3 top-3.5 h-5 w-5 text-gray-500" />
-                    </div>
+                <form onSubmit={(e) => { e.preventDefault(); handleSendRecoveryCode(); }} className="space-y-4">
+                  <div className="relative">
+                    <input 
+                      type="email"
+                      value={recoveryEmail}
+                      onChange={(e) => setRecoveryEmail(e.target.value)}
+                      placeholder="Email Address"
+                      required
+                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm"
+                    />
+                    <User className="absolute right-3.5 top-3.5 h-5 w-5 text-gray-500" />
                   </div>
-
                   <button
                     type="submit"
                     disabled={resettingPassword}
-                    className="w-full h-12 bg-[#e50914] hover:bg-[#b81d24] text-white rounded font-bold text-sm transition-colors shadow-lg flex items-center justify-center space-x-2"
+                    className="w-full h-12 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white rounded-xl font-bold text-sm transition-all shadow-lg flex items-center justify-center"
                   >
                     {resettingPassword ? <Loader2 className="h-5 w-5 animate-spin" /> : <span>Send Recovery Code</span>}
                   </button>
                 </form>
               ) : (
-                <form onSubmit={handleResetPasswordSubmit} className="space-y-6">
-                  <div>
-                    <div className="relative">
-                      <input 
-                        type="text"
-                        value={recoveryCode}
-                        onChange={(e) => setRecoveryCode(e.target.value)}
-                        placeholder="6-Digit Recovery Code"
-                        required
-                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#e50914] focus:outline-none rounded px-4 text-white text-sm transition-colors placeholder:text-gray-500 font-medium"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="relative">
-                      <input 
-                        type="password"
-                        value={newPassword}
-                        onChange={(e) => setNewPassword(e.target.value)}
-                        placeholder="New Password"
-                        required
-                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#e50914] focus:outline-none rounded px-4 text-white text-sm transition-colors placeholder:text-gray-500 font-medium"
-                      />
-                      <Lock className="absolute right-3 top-3.5 h-5 w-5 text-gray-500" />
-                    </div>
-                  </div>
-
+                <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
+                  <input 
+                    type="text"
+                    value={recoveryCode}
+                    onChange={(e) => setRecoveryCode(e.target.value)}
+                    placeholder="6-Digit Recovery Code"
+                    required
+                    className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm"
+                  />
+                  <input 
+                    type="password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="New Password (min 6 characters)"
+                    required
+                    className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm"
+                  />
                   <button
                     type="submit"
                     disabled={resettingPassword}
-                    className="w-full h-12 bg-[#e50914] hover:bg-[#b81d24] text-white rounded font-bold text-sm transition-colors shadow-lg flex items-center justify-center space-x-2"
+                    className="w-full h-12 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white rounded-xl font-bold text-sm transition-all shadow-lg"
                   >
-                    {resettingPassword ? <Loader2 className="h-5 w-5 animate-spin" /> : <span>Reset Password</span>}
+                    {resettingPassword ? <Loader2 className="h-5 w-5 animate-spin" /> : <span>Reset Password & Sign In</span>}
                   </button>
                 </form>
               )}
 
-              <div className="mt-8 text-center">
+              <div className="mt-6 text-center">
                 <button
                   type="button"
-                  onClick={() => {
-                    setStep('password');
-                    setRecoverySent(false);
-                    setRecoveryEmail('');
-                    setRecoveryCode('');
-                    setNewPassword('');
-                  }}
-                  className="text-xs text-gray-500 hover:text-white transition-colors"
+                  onClick={() => setStep('password')}
+                  className="text-xs text-gray-400 hover:text-white transition-colors"
                 >
                   ← Back to Sign In
                 </button>
               </div>
             </motion.div>
           ) : (
+            /* STEP 2: AUTH CARD (USER SIGN IN/REGISTER, ADMIN STUDIO, OR SUPER ADMIN GATEWAY) */
             <motion.div
               key="auth-card"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.4 }}
-              className="w-full max-w-[450px] bg-black/85 border border-white/10 p-8 md:p-12 rounded-2xl shadow-2xl relative overflow-hidden"
+              exit={{ opacity: 0, y: -25 }}
+              transition={{ duration: 0.35 }}
+              className={`w-full max-w-[460px] p-8 md:p-10 rounded-3xl shadow-2xl backdrop-blur-2xl border ${
+                portalType === 'superadmin' 
+                  ? 'bg-[#0a0814]/90 border-amber-500/30 shadow-[0_0_50px_rgba(245,158,11,0.15)]' 
+                  : portalType === 'admin'
+                  ? 'bg-[#080a14]/90 border-cyan-500/30 shadow-[0_0_50px_rgba(0,180,255,0.15)]'
+                  : 'bg-black/85 border-white/15'
+              }`}
             >
-              {/* Form Title & Description */}
-              <div className="mb-6">
-                <h1 className="text-3xl font-bold text-white mb-2">
-                  {portalType ? (
-                    `${portalType === 'admin' ? 'Admin' : 'Creator'} Portal`
-                  ) : (
-                    isLogin ? 'Sign In' : 'Create Password'
-                  )}
-                </h1>
-                
-                {!portalType && !isLogin && (
-                  <p className="text-sm text-gray-400">
-                    Create a password to start your membership
-                  </p>
-                )}
-              </div>
-
-              {/* Login Method Selector (Email vs Phone) */}
-              {isLogin && (
-                <div className="flex border-b border-white/10 mb-6">
-                  <button
-                    type="button"
-                    onClick={() => setLoginMethod('email')}
-                    className={`flex-1 pb-2.5 text-xs font-bold text-center border-b-2 transition-all uppercase tracking-wider ${
-                      loginMethod === 'email' 
-                        ? 'border-[#e50914] text-white' 
-                        : 'border-transparent text-gray-500 hover:text-white'
-                    }`}
-                  >
-                    Email Login
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLoginMethod('phone')}
-                    className={`flex-1 pb-2.5 text-xs font-bold text-center border-b-2 transition-all uppercase tracking-wider ${
-                      loginMethod === 'phone' 
-                        ? 'border-[#e50914] text-white' 
-                        : 'border-transparent text-gray-500 hover:text-white'
-                    }`}
-                  >
-                    Phone OTP Login
-                  </button>
-                </div>
-              )}
-
-              {/* Form */}
-              {loginMethod === 'email' || !isLogin ? (
-                <form onSubmit={handleAuthSubmit} className="space-y-6">
-                  <div>
-                    <div className="relative">
-                      <input 
-                        type="text"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s/g, ''))}
-                        placeholder="Email Address"
-                        required
-                        disabled={step === 'password' && username.trim() !== '' && !portalType}
-                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#e50914] focus:outline-none rounded px-4 text-white text-sm transition-colors disabled:opacity-65 placeholder:text-gray-500 font-medium"
-                      />
-                      <User className="absolute right-3 top-3.5 h-5 w-5 text-gray-500" />
+              {/* Portal Header Badge & Title */}
+              <div className="mb-6 text-left">
+                {portalType === 'superadmin' ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center space-x-2 text-amber-400 text-xs font-black uppercase tracking-wider">
+                      <ShieldAlert size={16} />
+                      <span>Master Security Clearance</span>
                     </div>
+                    <h1 className="text-3xl font-black text-white font-outfit">Super Admin Portal</h1>
+                    <p className="text-xs text-gray-400 leading-relaxed">
+                      Authorize admin upload permissions, moderate database movies, and manage system operations.
+                    </p>
                   </div>
-
-                  <div>
-                    <div className="relative">
-                      <input 
-                        type="password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="Password"
-                        required
-                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#e50914] focus:outline-none rounded px-4 text-white text-sm transition-colors placeholder:text-gray-500 font-medium"
-                      />
-                      <Lock className="absolute right-3 top-3.5 h-5 w-5 text-gray-500" />
+                ) : portalType === 'admin' ? (
+                  <div className="space-y-2">
+                    <div className="flex items-center space-x-2 text-cyan-400 text-xs font-black uppercase tracking-wider">
+                      <Film size={16} />
+                      <span>Creator Studio Hub</span>
                     </div>
-                    {isLogin && (
-                      <div className="text-right mt-2">
-                        <button 
-                          type="button"
-                          onClick={() => {
-                            setStep('forgot-password');
-                            setRecoveryEmail(username);
-                          }}
-                          className="text-xs text-[#0080ff] hover:underline font-semibold bg-transparent border-0 cursor-pointer"
-                        >
-                          Forgot Password?
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Submit Button */}
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full h-12 bg-[#e50914] hover:bg-[#b81d24] disabled:opacity-50 text-white rounded font-bold text-sm transition-colors shadow-lg flex items-center justify-center space-x-2"
-                  >
-                    {loading ? (
-                      <Loader2 className="h-5 w-5 animate-spin" />
-                    ) : (
-                      <span>
-                        {portalType ? (
-                          isLogin ? 'Sign In Portal' : 'Register Portal'
-                        ) : (
-                          isLogin ? 'Sign In' : 'Start Membership'
-                        )}
-                      </span>
-                    )}
-                  </button>
-                </form>
-              ) : (
-                <form onSubmit={otpSent ? handlePhoneVerifySubmit : (e) => { e.preventDefault(); handleSendOtp(); }} className="space-y-6">
-                  <div>
-                    <div className="relative">
-                      <input 
-                        type="tel"
-                        value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(e.target.value.replace(/[^0-9]/g, ''))}
-                        placeholder="10-Digit Mobile Number"
-                        required
-                        disabled={otpSent}
-                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#e50914] focus:outline-none rounded px-4 text-white text-sm transition-colors disabled:opacity-65 placeholder:text-gray-500 font-medium"
-                      />
-                      <Smartphone className="absolute right-3 top-3.5 h-5 w-5 text-gray-500" />
-                    </div>
-                  </div>
-
-                  {otpSent && (
-                    <div>
-                      <div className="relative">
-                        <input 
-                          type="text"
-                          value={otpCode}
-                          onChange={(e) => setOtpCode(e.target.value.replace(/[^0-9]/g, ''))}
-                          placeholder="6-Digit OTP Code"
-                          required
-                          className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#e50914] focus:outline-none rounded px-4 text-white text-sm transition-colors placeholder:text-gray-500 font-medium"
-                        />
-                        <Key className="absolute right-3 top-3.5 h-5 w-5 text-gray-500" />
-                      </div>
-                      <div className="text-right mt-2">
-                        <button 
-                          type="button"
-                          onClick={handleSendOtp}
-                          className="text-xs text-[#0080ff] hover:underline font-semibold bg-transparent border-0 cursor-pointer"
-                        >
-                          Resend OTP Code
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={loading || sendingOtp}
-                    className="w-full h-12 bg-[#e50914] hover:bg-[#b81d24] disabled:opacity-50 text-white rounded font-bold text-sm transition-colors shadow-lg flex items-center justify-center space-x-2"
-                  >
-                    {loading || sendingOtp ? (
-                      <Loader2 className="h-5 w-5 animate-spin" />
-                    ) : (
-                      <span>{otpSent ? 'Verify & Sign In' : 'Send OTP Code'}</span>
-                    )}
-                  </button>
-                </form>
-              )}
-
-              {/* Simulated Google Sign-In Button */}
-              {isLogin && (
-                <div className="space-y-4 pt-4 border-t border-white/10 mt-6">
-                  <div className="flex items-center justify-center space-x-2 text-gray-500">
-                    <span className="w-10 h-px bg-white/10" />
-                    <span className="text-xs uppercase font-bold tracking-wider">Or</span>
-                    <span className="w-10 h-px bg-white/10" />
-                  </div>
-                  
-                  <button
-                    type="button"
-                    onClick={() => setShowGoogleModal(true)}
-                    className="w-full h-12 bg-white hover:bg-gray-100 text-black rounded font-bold text-sm transition-colors shadow-lg flex items-center justify-center space-x-3.5 transform hover:scale-[1.01]"
-                  >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24">
-                      <path
-                        fill="#4285F4"
-                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                      />
-                    </svg>
-                    <span>Continue with Google</span>
-                  </button>
-                </div>
-              )}
-
-              {/* Back / Navigation links */}
-              <div className="mt-8 flex flex-col space-y-4 text-sm text-gray-400">
-                {portalType ? (
-                  <div className="text-center">
-                    <button
-                      type="button"
-                      onClick={() => setIsLogin(!isLogin)}
-                      className="text-white hover:underline font-semibold bg-transparent border-0 cursor-pointer"
-                    >
-                      {isLogin ? 'Register Portal Account' : 'Back to Portal Sign In'}
-                    </button>
+                    <h1 className="text-3xl font-black text-white font-outfit">Admin Studio Portal</h1>
+                    <p className="text-xs text-gray-400 leading-relaxed">
+                      Host movies, upload web series, and publish videos directly to the database.
+                    </p>
                   </div>
                 ) : (
                   <div>
-                    {isLogin ? "New to DCPLAYAR? " : "Already have an account? "}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsLogin(!isLogin);
-                        setLoginMethod('email');
-                        setOtpSent(false);
-                        setOtpCode('');
-                      }}
-                      className="text-white hover:underline font-semibold bg-transparent border-0 cursor-pointer"
-                    >
-                      {isLogin ? 'Sign up now' : 'Sign in now'}
-                    </button>
+                    <h1 className="text-3xl font-black text-white mb-1.5 font-outfit">
+                      {isLogin ? 'Sign In' : 'Create Password'}
+                    </h1>
+                    <p className="text-xs text-gray-400">
+                      {isLogin 
+                        ? 'Enter your password to access your DCPLAYAR streaming account.' 
+                        : 'Create a password to start your membership and receive 10 free tokens.'}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Portal Sub-Tabs: Sign In vs Register (for User and Admin) */}
+              {portalType !== 'superadmin' && (
+                <div className="flex border-b border-white/10 mb-6">
+                  <button
+                    type="button"
+                    onClick={() => { setIsLogin(true); setPassword(''); setConfirmPassword(''); }}
+                    className={`flex-1 pb-3 text-xs font-bold text-center border-b-2 transition-all uppercase tracking-wider ${
+                      isLogin 
+                        ? (portalType === 'admin' ? 'border-cyan-400 text-cyan-300' : 'border-[#e50914] text-white')
+                        : 'border-transparent text-gray-500 hover:text-white'
+                    }`}
+                  >
+                    Sign In
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setIsLogin(false); setPassword(''); setConfirmPassword(''); }}
+                    className={`flex-1 pb-3 text-xs font-bold text-center border-b-2 transition-all uppercase tracking-wider ${
+                      !isLogin 
+                        ? (portalType === 'admin' ? 'border-cyan-400 text-cyan-300' : 'border-[#e50914] text-white')
+                        : 'border-transparent text-gray-500 hover:text-white'
+                    }`}
+                  >
+                    {portalType === 'admin' ? 'Register Admin' : 'New Registration'}
+                  </button>
+                </div>
+              )}
+
+              {/* Real Auth Form */}
+              <form onSubmit={handleAuthSubmit} className="space-y-4">
+                {!isLogin && (
+                  <div>
+                    <label className="block text-xs font-bold text-gray-400 uppercase mb-1">Display Name</label>
+                    <input 
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="e.g. John Doe / Studio Productions"
+                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm"
+                    />
                   </div>
                 )}
 
-                {/* Back to landing screen button */}
-                {!portalType && (
+                <div>
+                  <label className="block text-xs font-bold text-gray-400 uppercase mb-1">Email Address</label>
+                  <div className="relative">
+                    <input 
+                      type="email"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s/g, ''))}
+                      placeholder={portalType === 'superadmin' ? 'superadmin@dcplayar.in' : 'user@example.com'}
+                      required
+                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
+                    />
+                    <User className="absolute right-3.5 top-3.5 h-5 w-5 text-gray-500" />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <label className="block text-xs font-bold text-gray-400 uppercase">Password</label>
+                    {isLogin && !portalType && (
+                      <button 
+                        type="button"
+                        onClick={() => { setStep('forgot-password'); setRecoveryEmail(username); }}
+                        className="text-[11px] text-cyan-400 hover:underline font-semibold"
+                      >
+                        Forgot password?
+                      </button>
+                    )}
+                  </div>
+                  <div className="relative">
+                    <input 
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      required
+                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
+                    />
+                    <Lock className="absolute right-3.5 top-3.5 h-5 w-5 text-gray-500" />
+                  </div>
+                </div>
+
+                {!isLogin && (
+                  <div>
+                    <label className="block text-xs font-bold text-gray-400 uppercase mb-1">Confirm Password</label>
+                    <div className="relative">
+                      <input 
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="••••••••"
+                        required
+                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
+                      />
+                      <Lock className="absolute right-3.5 top-3.5 h-5 w-5 text-gray-500" />
+                    </div>
+                  </div>
+                )}
+
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`w-full h-12 rounded-xl font-black text-sm uppercase tracking-wider transition-all duration-200 shadow-xl flex items-center justify-center space-x-2 mt-6 cursor-pointer ${
+                    portalType === 'superadmin'
+                      ? 'bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-black shadow-amber-500/20'
+                      : portalType === 'admin'
+                      ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-cyan-500/20'
+                      : 'bg-[#e50914] hover:bg-[#b81d24] text-white shadow-[#e50914]/25'
+                  }`}
+                >
+                  {loading ? (
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                  ) : (
+                    <span>
+                      {portalType === 'superadmin' 
+                        ? 'Authorize Master Gateway' 
+                        : portalType === 'admin'
+                        ? (isLogin ? 'Access Admin Studio' : 'Register Admin Account')
+                        : (isLogin ? 'Sign In' : 'Start Membership')}
+                    </span>
+                  )}
+                </button>
+              </form>
+
+              {/* Demo Accounts Quick-Fill Section */}
+              <div className="mt-6 pt-5 border-t border-white/10 space-y-2.5">
+                <div className="text-[10px] uppercase font-black tracking-wider text-gray-500 text-center">
+                  Quick Demo Credentials (Click to Autofill)
+                </div>
+
+                {portalType === 'superadmin' ? (
                   <button
                     type="button"
-                    onClick={() => {
-                      setUsername('');
-                      setPassword('');
-                      setStep('landing');
-                      setLoginMethod('email');
-                      setOtpSent(false);
-                      setOtpCode('');
-                    }}
-                    className="text-xs text-gray-500 hover:text-white transition-colors bg-transparent border-0 cursor-pointer text-left"
+                    onClick={() => fillDemoAccount('superadmin@dcplayar.in', 'Admin@123')}
+                    className="w-full p-2 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-xl text-left flex items-center justify-between text-xs transition-colors"
                   >
-                    ← Change Email Address
+                    <div>
+                      <div className="font-bold text-amber-300">Master Super Admin</div>
+                      <div className="text-[10px] text-gray-400">superadmin@dcplayar.in (Pass: Admin@123)</div>
+                    </div>
+                    <span className="text-[10px] bg-amber-400 text-black px-2 py-0.5 rounded font-black">Fill</span>
+                  </button>
+                ) : portalType === 'admin' ? (
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      onClick={() => fillDemoAccount('admin@dcplayar.in', 'Admin@123')}
+                      className="w-full p-2 bg-blue-500/10 hover:bg-blue-500/20 border border-cyan-400/30 rounded-xl text-left flex items-center justify-between text-xs transition-colors"
+                    >
+                      <div>
+                        <div className="font-bold text-cyan-300">Approved Admin (Upload Allowed)</div>
+                        <div className="text-[10px] text-gray-400">admin@dcplayar.in (Pass: Admin@123)</div>
+                      </div>
+                      <span className="text-[10px] bg-cyan-400 text-black px-2 py-0.5 rounded font-black">Fill</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => fillDemoAccount('creator@dcplayar.in', 'Admin@123')}
+                      className="w-full p-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-left flex items-center justify-between text-xs transition-colors"
+                    >
+                      <div>
+                        <div className="font-bold text-gray-300">Pending Admin (Upload Locked)</div>
+                        <div className="text-[10px] text-gray-400">creator@dcplayar.in (Pass: Admin@123)</div>
+                      </div>
+                      <span className="text-[10px] bg-white/20 text-white px-2 py-0.5 rounded font-bold">Fill</span>
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => fillDemoAccount('user@dcplayar.in', 'User@123')}
+                    className="w-full p-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-left flex items-center justify-between text-xs transition-colors"
+                  >
+                    <div>
+                      <div className="font-bold text-gray-200">Registered Viewer</div>
+                      <div className="text-[10px] text-gray-400">user@dcplayar.in (Pass: User@123)</div>
+                    </div>
+                    <span className="text-[10px] bg-white/20 text-white px-2 py-0.5 rounded font-bold">Fill</span>
                   </button>
                 )}
               </div>
 
-              {/* Portal Info Notification Badge if active */}
-              {portalType && (
-                <div className="mt-6 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg flex items-start space-x-2 text-xs text-blue-400">
-                  <AlertCircle size={16} className="shrink-0 mt-0.5" />
-                  <span>
-                    You are logging into the <strong>{portalType}</strong> panel. General viewer accounts will not work here.
-                  </span>
-                </div>
-              )}
+              {/* Back to landing screen button */}
+              <div className="mt-6 text-center">
+                <button
+                  type="button"
+                  onClick={() => switchPortal(null)}
+                  className="text-xs text-gray-500 hover:text-white transition-colors"
+                >
+                  ← Back to Main Home Screen
+                </button>
+              </div>
             </motion.div>
           )}
+
         </AnimatePresence>
       </main>
 
-      {/* Basic Landing Footer */}
-      <footer className="relative z-10 w-full py-8 text-center text-xs text-gray-500 border-t border-white/5 bg-black/40">
-        <div className="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      {/* Landing Footer & Dedicated Security Portal Switchers */}
+      <footer className="relative z-10 w-full py-6 text-xs text-gray-500 border-t border-white/5 bg-black/60 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>© 2026 DCPLAYAR. All rights reserved.</div>
-          <div className="flex space-x-6">
-            <a href="/terms" className="hover:underline">Terms of Use</a>
-            <a href="/privacy" className="hover:underline">Privacy Statement</a>
-            <a href="/faq" className="hover:underline">FAQ Help</a>
+
+          {/* Dedicated Portal Links for Admin and Super Admin */}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-[10px] text-gray-600 uppercase font-black tracking-wider">Access Gateways:</span>
+            <button
+              onClick={() => switchPortal(null)}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border ${
+                !portalType 
+                  ? 'bg-white/10 text-white border-white/20' 
+                  : 'bg-transparent text-gray-400 border-white/10 hover:text-white'
+              }`}
+            >
+              Streamer Portal
+            </button>
+            <button
+              onClick={() => switchPortal('admin')}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border flex items-center space-x-1 ${
+                portalType === 'admin' 
+                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40' 
+                  : 'bg-transparent text-gray-400 border-white/10 hover:text-cyan-300'
+              }`}
+            >
+              <Film size={12} />
+              <span>Admin Studio (?portal=admin)</span>
+            </button>
+            <button
+              onClick={() => switchPortal('superadmin')}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border flex items-center space-x-1 ${
+                portalType === 'superadmin' 
+                  ? 'bg-amber-500/20 text-amber-300 border-amber-400/40' 
+                  : 'bg-transparent text-gray-400 border-white/10 hover:text-amber-300'
+              }`}
+            >
+              <Shield size={12} />
+              <span>Super Admin (?portal=superadmin)</span>
+            </button>
+          </div>
+
+          <div className="flex space-x-5 text-gray-500">
+            <span className="hover:text-white cursor-pointer transition-colors">Terms of Use</span>
+            <span className="hover:text-white cursor-pointer transition-colors">Privacy Statement</span>
+            <span className="hover:text-white cursor-pointer transition-colors">FAQ Help</span>
           </div>
         </div>
       </footer>
-      {/* Simulated Google Sign-In Modal */}
-      {showGoogleModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md px-4">
-          <div className="bg-[#181818] border border-white/10 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-6 w-full max-w-sm relative text-white">
-            <button
-              type="button"
-              onClick={() => setShowGoogleModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors text-xl font-bold bg-transparent border-0 cursor-pointer"
-            >
-              ×
-            </button>
-            
-            <div className="flex flex-col items-center mb-6">
-              <svg className="w-10 h-10 mb-2.5" viewBox="0 0 24 24">
-                <path
-                  fill="#4285F4"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                />
-              </svg>
-              <h2 className="text-lg font-bold">Sign in with Google</h2>
-              <p className="text-xs text-gray-400 mt-1 text-center">Choose a Google Account to continue to DCPLAYAR</p>
-            </div>
-
-            <div className="space-y-2">
-              {[
-                { name: "Sanjit Sharma", email: "sanjitkumarsharma727@gmail.com" },
-                { name: "Admin User", email: "admin@gmail.com" },
-                { name: "Creator User", email: "creator@gmail.com" },
-                { name: "Test User", email: "testuser@gmail.com" },
-                { name: "Guest Watcher", email: "guestwatcher@gmail.com" }
-              ].map((account) => (
-                <button
-                  key={account.email}
-                  type="button"
-                  onClick={() => handleGoogleLogin(account.email)}
-                  className="w-full flex items-center space-x-3.5 px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 rounded-xl transition-all text-left text-white cursor-pointer"
-                >
-                  <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0">
-                    {account.name[0]}
-                  </div>
-                  <div className="overflow-hidden">
-                    <div className="text-xs font-bold truncate">{account.name}</div>
-                    <div className="text-[10px] text-gray-400 truncate">{account.email}</div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

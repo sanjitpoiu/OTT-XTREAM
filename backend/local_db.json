@@ -1,0 +1,101 @@
+{
+  "users": [
+    {
+      "username": "superadmin@dcplayar.in",
+      "name": "Master Super Admin",
+      "password": "Admin@123",
+      "role": "superadmin",
+      "canUpload": true,
+      "subscription": "Studio Unlimited",
+      "tokens": 9999,
+      "freeViewsUsed": 0,
+      "watchHistory": [],
+      "favorites": [],
+      "reviews": [],
+      "createdAt": "2026-10-17T10:39:33.719Z"
+    },
+    {
+      "username": "admin@dcplayar.in",
+      "name": "Studio Admin (Approved)",
+      "password": "Admin@123",
+      "role": "admin",
+      "canUpload": true,
+      "subscription": "Studio Unlimited",
+      "tokens": 500,
+      "freeViewsUsed": 0,
+      "watchHistory": [],
+      "favorites": [],
+      "reviews": [],
+      "createdAt": "2026-10-17T10:39:33.854Z"
+    },
+    {
+      "username": "creator@dcplayar.in",
+      "name": "New Creator (Pending Approval)",
+      "password": "Admin@123",
+      "role": "admin",
+      "canUpload": false,
+      "subscription": "Studio Unlimited",
+      "tokens": 100,
+      "freeViewsUsed": 0,
+      "watchHistory": [],
+      "favorites": [],
+      "reviews": [],
+      "createdAt": "2026-10-17T10:39:33.854Z"
+    },
+    {
+      "username": "user@dcplayar.in",
+      "name": "Real Streamer",
+      "password": "User@123",
+      "role": "viewer",
+      "canUpload": false,
+      "subscription": "Free Plan",
+      "tokens": 10,
+      "freeViewsUsed": 0,
+      "watchHistory": [],
+      "favorites": [],
+      "reviews": [],
+      "createdAt": "2026-10-17T10:39:33.854Z"
+    }
+  ],
+  "movies": [
+    {
+      "id": 1001,
+      "title": "The Creator's Spark",
+      "genre_ids": [
+        28
+      ],
+      "overview": "A short cinematic journey through the mind of digital artists in the 21st century.",
+      "video_id": "LDU_Txk0EPY",
+      "poster_path": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=300&auto=format&fit=crop",
+      "backdrop_path": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1200&auto=format&fit=crop",
+      "vote_average": 8.5,
+      "release_date": "2026-06-15",
+      "popularity": 45,
+      "views": 124,
+      "likes": 32,
+      "status": "approved",
+      "creator": "admin@dcplayar.in",
+      "genreName": "Action"
+    },
+    {
+      "id": 1002,
+      "title": "Obsidian Nights",
+      "genre_ids": [
+        18
+      ],
+      "overview": "In a world of perpetual dark mode, one developer seeks the ultimate color theme.",
+      "video_id": "dQw4w9WgXcQ",
+      "poster_path": "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=300&auto=format&fit=crop",
+      "backdrop_path": "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=1200&auto=format&fit=crop",
+      "vote_average": 7.9,
+      "release_date": "2026-06-20",
+      "popularity": 12,
+      "views": 45,
+      "likes": 12,
+      "status": "pending",
+      "creator": "creator@dcplayar.in",
+      "genreName": "Drama"
+    }
+  ],
+  "ads": []
+}

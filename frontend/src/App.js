@@ -111,17 +111,17 @@ function App() {
   const [currentUser, setCurrentUser] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     const portal = params.get('portal');
-    if (portal === 'admin' || portal === 'creator') {
+    if (portal === 'admin' || portal === 'creator' || portal === 'superadmin') {
       const saved = localStorage.getItem('currentUser');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.role === portal) return parsed;
+        if (parsed.role === portal || (portal === 'creator' && parsed.role === 'admin')) return parsed;
       }
       return null;
     }
 
     const saved = localStorage.getItem('currentUser');
-    return saved ? JSON.parse(saved) : { username: 'Guest', isGuest: true, name: 'Guest' };
+    return saved ? JSON.parse(saved) : null;
   });
 
   // Theme state
@@ -166,30 +166,35 @@ function App() {
   const [searchResults, setSearchResults] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [currentSection, setCurrentSection] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const portal = params.get('portal');
+    if (portal === 'superadmin') return 'admin-dashboard';
+    if (portal === 'admin' || portal === 'creator') return 'creator-dashboard';
+
     const savedRole = localStorage.getItem('activeWorkspace');
-    if (savedRole === 'admin') return 'admin-dashboard';
-    if (savedRole === 'creator') return 'creator-dashboard';
+    if (savedRole === 'superadmin') return 'admin-dashboard';
+    if (savedRole === 'admin' || savedRole === 'creator') return 'creator-dashboard';
     const userSaved = localStorage.getItem('currentUser');
     if (userSaved) {
       const parsed = JSON.parse(userSaved);
-      if (parsed.role === 'admin') return 'admin-dashboard';
-      if (parsed.role === 'creator') return 'creator-dashboard';
+      if (parsed.role === 'superadmin') return 'admin-dashboard';
+      if (parsed.role === 'admin' || parsed.role === 'creator') return 'creator-dashboard';
     }
     return 'home';
   });
   const [selectedProfile, setSelectedProfile] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     const portal = params.get('portal');
-    if (portal === 'admin' || portal === 'creator') {
+    if (portal === 'admin' || portal === 'creator' || portal === 'superadmin') {
       const saved = localStorage.getItem('selectedProfile');
       if (saved) return JSON.parse(saved);
       const userSaved = localStorage.getItem('currentUser');
       if (userSaved) {
         const parsedUser = JSON.parse(userSaved);
-        if (parsedUser.role === portal) {
+        if (parsedUser.role === portal || parsedUser.role === 'superadmin' || (portal === 'creator' && parsedUser.role === 'admin')) {
           return { 
             name: parsedUser.username, 
-            img: parsedUser.role === 'admin' ? '/streamnest-images/profile-1.jpg' : '/streamnest-images/home.jpg',
+            img: (parsedUser.role === 'superadmin' || parsedUser.role === 'admin') ? '/streamnest-images/profile-1.jpg' : '/streamnest-images/home.jpg',
             locked: false 
           };
         }
@@ -201,13 +206,13 @@ function App() {
     if (saved) return JSON.parse(saved);
     const userSaved = localStorage.getItem('currentUser');
     if (!userSaved) {
-      return { name: 'Guest', avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=150' };
+      return null;
     }
     const parsedUser = JSON.parse(userSaved);
-    if (parsedUser.role === 'admin' || parsedUser.role === 'creator') {
+    if (parsedUser.role === 'admin' || parsedUser.role === 'creator' || parsedUser.role === 'superadmin' || parsedUser.isGuest) {
       return { 
-        name: parsedUser.username, 
-        img: parsedUser.role === 'admin' ? '/streamnest-images/profile-1.jpg' : '/streamnest-images/home.jpg',
+        name: parsedUser.username || 'Guest', 
+        img: '/streamnest-images/profile-1.jpg',
         locked: false 
       };
     }
@@ -224,7 +229,7 @@ function App() {
     const userSaved = localStorage.getItem('currentUser');
     if (userSaved) {
       const parsed = JSON.parse(userSaved);
-      if (parsed.role === 'admin' || parsed.role === 'creator') {
+      if (parsed.role === 'admin' || parsed.role === 'creator' || parsed.role === 'superadmin') {
         return parsed.role;
       }
     }
@@ -237,6 +242,26 @@ function App() {
     setUserRoleState(newRole);
     localStorage.setItem('activeWorkspace', newRole);
   };
+
+  // Real-time synchronization of user permissions and status with database
+  useEffect(() => {
+    if (currentUser && !currentUser.isGuest && currentUser.username) {
+      fetch(`${API_BASE_URL}/user`, {
+        headers: { 'x-username': currentUser.username }
+      })
+      .then(res => res.ok ? res.json() : null)
+      .then(freshUser => {
+        if (freshUser && freshUser.username === currentUser.username) {
+          if (freshUser.canUpload !== currentUser.canUpload || freshUser.role !== currentUser.role) {
+            const updated = { ...currentUser, ...freshUser };
+            setCurrentUser(updated);
+            localStorage.setItem('currentUser', JSON.stringify(updated));
+          }
+        }
+      })
+      .catch(e => console.error("Could not sync user profile:", e));
+    }
+  }, [currentUser?.username, currentSection]);
 
   const handleUploadVideo = async (newVideo) => {
     if (!currentUser) return;
@@ -253,9 +278,10 @@ function App() {
       if (res.ok) {
         const savedMovie = await res.json();
         setHostedMovies(prev => [savedMovie, ...prev]);
-        toast.success(`"${newVideo.title}" submitted successfully for moderation!`);
+        toast.success(`"${newVideo.title}" saved to database successfully!`, { icon: '🎬' });
       } else {
-        toast.error("Failed to upload video to database");
+        const err = await res.json().catch(() => ({}));
+        toast.error(err.error || "Failed to upload video to database");
       }
     } catch (error) {
       console.error("Error uploading video:", error);
@@ -901,17 +927,19 @@ function App() {
     setCurrentUser(userData);
     localStorage.setItem('activeWorkspace', userData.role || 'viewer');
     setUserRoleState(userData.role || 'viewer');
-    if (userData.role === 'admin') {
+
+    if (userData.role === 'superadmin') {
       setCurrentSection('admin-dashboard');
-    } else if (userData.role === 'creator') {
+    } else if (userData.role === 'admin' || userData.role === 'creator') {
       setCurrentSection('creator-dashboard');
     } else {
       setCurrentSection('home');
     }
-    if (userData.role === 'admin' || userData.role === 'creator') {
+
+    if (userData.role === 'admin' || userData.role === 'creator' || userData.role === 'superadmin' || userData.isGuest) {
       const portalProfile = { 
-        name: userData.username, 
-        img: userData.role === 'admin' ? '/streamnest-images/profile-1.jpg' : '/streamnest-images/home.jpg',
+        name: userData.username || 'Guest', 
+        img: (userData.role === 'superadmin' || userData.role === 'admin') ? '/streamnest-images/profile-1.jpg' : '/streamnest-images/home.jpg',
         locked: false 
       };
       localStorage.setItem('selectedProfile', JSON.stringify(portalProfile));
@@ -964,7 +992,7 @@ function App() {
     return <Auth onLoginSuccess={handleLoginSuccess} theme={theme} />;
   }
 
-  if (!selectedProfile && currentUser.role !== 'admin' && currentUser.role !== 'creator') {
+  if (!selectedProfile && currentUser.role !== 'admin' && currentUser.role !== 'creator' && currentUser.role !== 'superadmin' && !currentUser.isGuest) {
     return <ProfileSelection onSelect={handleProfileSelect} />;
   }
 

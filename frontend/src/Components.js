@@ -2556,40 +2556,93 @@ const CreatorDashboard = ({
 
   const totalViews = hostedMovies.reduce((acc, m) => acc + (m.views || 0), 0);
   const totalLikes = hostedMovies.reduce((acc, m) => acc + (m.likes || 0), 0);
+  const canUpload = currentUser?.canUpload || currentUser?.role === 'superadmin';
 
   return (
     <div className="pt-24 pb-20 px-4 md:px-16 min-h-screen">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between mb-10 pb-6 border-b border-white/10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 pb-6 border-b border-white/10">
         <div>
+          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-black uppercase tracking-wider mb-1">
+            <Film size={15} />
+            <span>Creator Admin Hub</span>
+          </div>
           <h1 className="text-3xl md:text-4xl font-extrabold font-outfit text-white mb-2">Creator Studio</h1>
-          <p className="text-gray-400 text-sm">Manage subscription plan, host movies, and view analytics.</p>
+          <p className="text-gray-400 text-sm">Upload movies & web series, monitor streaming views, and manage hosted titles.</p>
         </div>
         <div className="mt-4 md:mt-0 flex items-center space-x-4">
           <div className="glass px-4 py-2 rounded-xl border border-white/10 flex items-center space-x-3">
             <Zap className="h-5 w-5 text-yellow-400" />
             <div>
-              <div className="text-[10px] uppercase font-bold text-gray-500">Active Plan</div>
-              <div className="text-sm font-extrabold text-white">{subscription}</div>
+              <div className="text-[10px] uppercase font-bold text-gray-500">Account Type</div>
+              <div className="text-sm font-extrabold text-white capitalize">{currentUser?.role || 'Admin'}</div>
             </div>
           </div>
+          {currentUser?.role === 'superadmin' && (
+            <button 
+              onClick={() => setCurrentSection('admin-dashboard')}
+              className="px-4 py-2.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 font-bold rounded-xl text-xs transition-all flex items-center space-x-1.5"
+            >
+              <Shield size={14} />
+              <span>Super Admin Panel</span>
+            </button>
+          )}
           <button 
-            onClick={() => setShowUpgradeModal(true)}
-            className="px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold rounded-xl text-sm transition-all shadow-lg"
+            onClick={() => setCurrentSection('home')}
+            className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-xs transition-all"
           >
-            Upgrade Plan
+            Stream View
           </button>
         </div>
+      </div>
+
+      {/* Super Admin Authorization Status Pill Banner */}
+      <div className={`mb-8 p-4 md:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-xl ${
+        canUpload 
+          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300' 
+          : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+      }`}>
+        <div className="flex items-center space-x-3.5">
+          {canUpload ? (
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shrink-0">
+              <CheckCircle size={22} />
+            </div>
+          ) : (
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 shrink-0">
+              <Lock size={22} />
+            </div>
+          )}
+          <div>
+            <div className="font-extrabold text-sm md:text-base text-white">
+              {canUpload 
+                ? "Upload Permission: Authorized by Super Admin" 
+                : "Upload Permission: Locked (Awaiting Super Admin Authorization)"}
+            </div>
+            <div className="text-xs text-gray-400 mt-0.5">
+              {canUpload 
+                ? "Your account is authorized to upload new movies & videos. Uploaded titles are stored in the database and streamable."
+                : "Your creator account does not have upload permission yet. Please contact the Super Admin to authorize your video uploads."}
+            </div>
+          </div>
+        </div>
+
+        <span className={`text-[10px] font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full border self-start sm:self-center shrink-0 ${
+          canUpload 
+            ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300' 
+            : 'bg-amber-500/20 border-amber-400/40 text-amber-300 animate-pulse'
+        }`}>
+          {canUpload ? '✓ Permission Granted' : '🔒 Authorization Required'}
+        </span>
       </div>
 
       {/* Metrics overview */}
       <div className="dashboard-grid mb-10">
         <div className="stat-card">
-          <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Upload Limit</div>
-          <div className="text-3xl font-extrabold font-outfit text-white mb-2">{uploadCount} / {currentLimit === 1000 ? "∞" : currentLimit}</div>
-          <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
-            <div className="bg-gradient-to-r from-rose-500 to-orange-500 h-full" style={{ width: `${Math.min((uploadCount/currentLimit)*100, 100)}%` }}></div>
-          </div>
+          <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Hosted Movies in DB</div>
+          <div className="text-3xl font-extrabold font-outfit text-white mb-2">{hostedMovies.length}</div>
+          <p className="text-[10px] text-cyan-400 font-semibold flex items-center space-x-1">
+            <span>Database synchronized</span>
+          </p>
         </div>
         <div className="stat-card">
           <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Total Views</div>
@@ -2610,13 +2663,26 @@ const CreatorDashboard = ({
       {/* Main Section */}
       <div className="glass p-6 md:p-8 rounded-3xl border border-white/10">
         <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
-          <h2 className="text-xl md:text-2xl font-bold font-outfit text-white">Hosted Content</h2>
+          <div>
+            <h2 className="text-xl md:text-2xl font-bold font-outfit text-white">Hosted Content</h2>
+            <p className="text-xs text-gray-500 mt-1">Movies uploaded by your account</p>
+          </div>
           <button 
-            onClick={() => setShowUploadModal(true)}
-            className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-bold rounded-xl text-sm transition-all shadow-[0_4px_15px_rgba(239,68,68,0.25)]"
+            onClick={() => {
+              if (!canUpload) {
+                toast.error("Upload locked! Super Admin has not granted video upload permission to your account yet.", { duration: 5000, icon: '🔒' });
+                return;
+              }
+              setShowUploadModal(true);
+            }}
+            className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg ${
+              canUpload 
+                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white cursor-pointer hover:scale-105 active:scale-95 shadow-cyan-500/25'
+                : 'bg-gray-800 text-gray-400 cursor-not-allowed border border-white/10'
+            }`}
           >
-            <Upload className="h-4 w-4" />
-            <span>Host New Video</span>
+            {canUpload ? <Upload className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+            <span>{canUpload ? 'Host New Video' : 'Upload Locked (Pending Admin)'}</span>
           </button>
         </div>
 
@@ -3183,22 +3249,82 @@ const AdminDashboard = ({
     }
   };
 
+  const handleToggleAdminPermission = async (targetUsername, currentPermission) => {
+    try {
+      const res = await fetch(`http://localhost:5000/api/admin/users/${encodeURIComponent(targetUsername)}/permission`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-username': currentUser.username,
+        },
+        body: JSON.stringify({ canUpload: !currentPermission }),
+      });
+      if (res.ok) {
+        toast.success(`Upload permission for ${targetUsername} has been ${!currentPermission ? 'AUTHORIZED' : 'REVOKED'}!`, {
+          icon: !currentPermission ? '✅' : '🔒'
+        });
+        fetchAdminData();
+      } else {
+        const err = await res.json();
+        toast.error(err.error || 'Failed to update permission');
+      }
+    } catch {
+      toast.error('Network error updating admin permission');
+    }
+  };
+
   return (
     <div className="pt-24 pb-20 px-4 md:px-16 min-h-screen">
       {/* Header */}
       <div className="mb-10 pb-6 border-b border-white/10 flex flex-col md:flex-row justify-between items-start md:items-center">
         <div>
-          <h1 className="text-3xl md:text-4xl font-extrabold font-outfit text-white mb-2">Admin Control Center</h1>
-          <p className="text-gray-400 text-sm">Review video hosting requests, manage creators, and monitor platform activity.</p>
+          <div className="flex items-center space-x-2 text-amber-400 text-xs font-black uppercase tracking-wider mb-1">
+            <Shield size={16} />
+            <span>Master Governance Authority</span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold font-outfit text-white mb-2">
+            {currentUser?.role === 'superadmin' ? 'Super Admin Master Control' : 'Admin Control Center'}
+          </h1>
+          <p className="text-gray-400 text-sm">
+            Authorize admin upload permissions, moderate database movies, and monitor platform activity.
+          </p>
         </div>
-        <div className="mt-4 md:mt-0 flex items-center space-x-2 bg-red-500/10 border border-red-500/20 px-4 py-2 rounded-xl">
-          <Shield className="h-5 w-5 text-red-500" />
-          <span className="text-sm font-bold text-red-500">System Admin Mode</span>
+        <div className="mt-4 md:mt-0 flex items-center space-x-3">
+          <button 
+            onClick={() => setCurrentSection('creator-dashboard')}
+            className="px-4 py-2 bg-blue-600/20 hover:bg-blue-600/30 border border-cyan-400/30 text-cyan-300 font-bold rounded-xl text-xs transition-all flex items-center space-x-1.5"
+          >
+            <Film size={14} />
+            <span>Upload Studio</span>
+          </button>
+          <button 
+            onClick={() => setCurrentSection('home')}
+            className="px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-xs transition-all"
+          >
+            Stream View
+          </button>
+          <div className="flex items-center space-x-2 bg-amber-500/15 border border-amber-500/30 px-3.5 py-2 rounded-xl text-amber-300">
+            <Shield className="h-4 w-4" />
+            <span className="text-xs font-black uppercase tracking-wider">
+              {currentUser?.role === 'superadmin' ? 'Master Super Admin' : 'Admin Mode'}
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Admin Quick Action Navigation Buttons */}
       <div className="mb-8 flex flex-wrap gap-3">
+        <button
+          onClick={() => {
+            const el = document.getElementById("admin-permissions-section");
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+          className="flex items-center space-x-2 px-4 py-2.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 rounded-xl text-xs font-bold transition-all transform hover:scale-[1.02] shadow-sm cursor-pointer"
+        >
+          <Shield className="h-4 w-4 text-amber-400" />
+          <span>Admin Permissions ({adminUsers.admins?.length || 0})</span>
+        </button>
+
         <button
           onClick={() => {
             const el = document.getElementById("pending-moderation-section");
@@ -3218,7 +3344,7 @@ const AdminDashboard = ({
           className="flex items-center space-x-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white rounded-xl text-xs font-bold transition-all transform hover:scale-[1.02] shadow-sm cursor-pointer"
         >
           <Users className="h-4 w-4 text-violet-400" />
-          <span>Creators Catalog ({activeMovies.length + rejectedMovies.length} total)</span>
+          <span>Database Movies ({hostedMovies.length} total)</span>
         </button>
 
         <button
@@ -3262,6 +3388,98 @@ const AdminDashboard = ({
           <BarChart3 className="h-4 w-4 text-green-400" />
           <span>Analytics Overview</span>
         </button>
+      </div>
+
+      {/* Super Admin - Admin Upload Permissions Management */}
+      <div id="admin-permissions-section" className="glass p-6 md:p-8 rounded-3xl border border-white/10 mb-10 shadow-2xl">
+        <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 pb-4 border-b border-white/5 gap-4">
+          <div>
+            <div className="flex items-center space-x-2 text-amber-400 text-xs font-black uppercase tracking-wider mb-1">
+              <Shield size={14} />
+              <span>Super Admin Authority Panel</span>
+            </div>
+            <h2 className="text-xl md:text-2xl font-bold font-outfit text-white">Admin Upload Permission Control</h2>
+            <p className="text-xs text-gray-400 mt-1">
+              Grant or revoke video hosting privileges for creator admins. Admins cannot upload movies to the database without Super Admin authorization.
+            </p>
+          </div>
+          <div className="flex items-center space-x-3">
+            <span className="text-xs font-bold px-3 py-1 bg-white/5 border border-white/10 rounded-full text-gray-300">
+              Total Admins: {adminUsers.admins?.length || 0}
+            </span>
+            <button
+              onClick={fetchAdminData}
+              className="text-xs text-cyan-400 hover:underline flex items-center space-x-1"
+            >
+              <RefreshCw size={12} className={loadingUsers ? 'animate-spin' : ''} />
+              <span>Sync</span>
+            </button>
+          </div>
+        </div>
+
+        {(!adminUsers.admins || adminUsers.admins.length === 0) ? (
+          <p className="text-gray-500 text-sm text-center py-8">No registered creator admins found.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="dashboard-table">
+              <thead>
+                <tr>
+                  <th className="text-left">Admin Creator</th>
+                  <th className="text-center">Role</th>
+                  <th className="text-center">Upload Permission Status</th>
+                  <th className="text-center">Plan</th>
+                  <th className="text-right">Super Admin Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {adminUsers.admins.map((admin) => (
+                  <tr key={admin.username}>
+                    <td>
+                      <div className="flex items-center space-x-3">
+                        <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-cyan-400/30 flex items-center justify-center text-xs font-bold text-cyan-300">
+                          {admin.name ? admin.name[0].toUpperCase() : 'A'}
+                        </div>
+                        <div>
+                          <div className="font-bold text-white text-sm">{admin.name || admin.username}</div>
+                          <div className="text-[11px] text-gray-400">{admin.username}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="text-center">
+                      <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider px-2 py-0.5 bg-cyan-500/10 rounded-md">
+                        {admin.role}
+                      </span>
+                    </td>
+                    <td className="text-center">
+                      <span className={`text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider border ${
+                        admin.canUpload 
+                          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' 
+                          : 'bg-amber-500/15 border-amber-500/30 text-amber-400'
+                      }`}>
+                        {admin.canUpload ? '✓ Authorized' : '🔒 Locked / Pending'}
+                      </span>
+                    </td>
+                    <td className="text-center">
+                      <span className="text-xs text-gray-300 font-semibold">{admin.subscription || 'Studio Unlimited'}</span>
+                    </td>
+                    <td className="text-right">
+                      <button
+                        onClick={() => handleToggleAdminPermission(admin.username, admin.canUpload)}
+                        className={`px-3.5 py-1.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer ${
+                          admin.canUpload
+                            ? 'bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300'
+                            : 'bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 hover:scale-105 shadow-emerald-500/20'
+                        }`}
+                      >
+                        {admin.canUpload ? 'Revoke Permission' : 'Grant Upload Access'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* Platform User Stats */}
