@@ -5,50 +5,107 @@
   transition: all 0.3s ease;
 }
 
-/* Theme Support */
+.dcplay-wordmark {
+  font-family: 'Fugaz One', 'Outfit', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-shadow: 2px 2px 0 rgba(178, 171, 15, 0.5);
+}
+
+.dcplay-wordmark-yellow {
+  background: linear-gradient(180deg, #fffd8a 0%, #fff515 50%, #c7b900 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 2px 0 rgba(126, 121, 10, 0.65));
+  text-shadow: none;
+}
+
+.bg-dcplay-canvas {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(255, 245, 21, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 88% 12%, rgba(178, 171, 15, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(255, 230, 0, 0.14) 0%, transparent 60%),
+    linear-gradient(160deg, #1b1905 0%, #0e0d04 42%, #070703 100%);
+  background-attachment: fixed;
+}
+
+.bg-dcplay-canvas-light {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(255, 245, 21, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 90% 100%, rgba(237, 226, 0, 0.35) 0%, transparent 60%),
+    linear-gradient(160deg, #fffde3 0%, #fff8b0 48%, #fff36b 100%);
+  background-attachment: fixed;
+}
+
+.bg-dcplay-card {
+  background: linear-gradient(145deg, rgba(35, 32, 8, 0.92) 0%, rgba(18, 17, 6, 0.96) 55%, rgba(9, 8, 3, 0.98) 100%);
+}
+
+.bg-dcplay-yellow-grad {
+  background: linear-gradient(135deg, #fff85a 0%, #fff515 48%, #c7b900 100%);
+}
+
+.bg-dcplay-yellow-grad:hover {
+  background: linear-gradient(135deg, #fff515 0%, #ede200 55%, #b2ab0f 100%);
+}
+
+/* Theme Support - DCPlay Brand Palette (Electric Yellow #FFF515, Black #000000, White #FFFFFF) */
 html.dark {
-  --bg-primary: #050409;
-  --bg-secondary: #0b0a10;
-  --bg-tertiary: #13121b;
+  --bg-primary: #0f0e04;
+  --bg-secondary: #171607;
+  --bg-tertiary: #23200a;
   --text-primary: #ffffff;
-  --text-secondary: #b3b3c3;
-  --text-tertiary: #737383;
-  --border-primary: rgba(255, 255, 255, 0.08);
-  --border-secondary: rgba(255, 255, 255, 0.04);
-  --accent-primary: #ff3344;
-  --accent-secondary: #ff5566;
-  --glass-bg: rgba(5, 4, 9, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  --text-secondary: #e5e2c2;
+  --text-tertiary: #aba674;
+  --border-primary: rgba(255, 245, 21, 0.22);
+  --border-secondary: rgba(255, 245, 21, 0.09);
+  --accent-primary: #fff515;
+  --accent-secondary: #ffe000;
+  --accent-dark: #b2ab0f;
+  --accent-contrast: #000000;
+  --glass-bg: linear-gradient(145deg, rgba(36, 33, 8, 0.78) 0%, rgba(16, 15, 5, 0.85) 100%);
+  --glass-border: rgba(255, 245, 21, 0.22);
 }
 
 html.light {
-  --bg-primary: #f6f7fa;
-  --bg-secondary: #ffffff;
-  --bg-tertiary: #eff1f6;
-  --text-primary: #111115;
-  --text-secondary: #4a4a5a;
-  --text-tertiary: #6c758d;
-  --border-primary: rgba(0, 0, 0, 0.08);
-  --border-secondary: rgba(0, 0, 0, 0.04);
-  --accent-primary: #ff3344;
-  --accent-secondary: #ff5566;
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-border: rgba(0, 0, 0, 0.08);
+  --bg-primary: #fffce0;
+  --bg-secondary: #fff9c4;
+  --bg-tertiary: #fff48a;
+  --text-primary: #0a0a04;
+  --text-secondary: #383512;
+  --text-tertiary: #666022;
+  --border-primary: rgba(178, 171, 15, 0.35);
+  --border-secondary: rgba(0, 0, 0, 0.08);
+  --accent-primary: #e6d800;
+  --accent-secondary: #b2ab0f;
+  --accent-dark: #7e790a;
+  --accent-contrast: #000000;
+  --glass-bg: linear-gradient(145deg, rgba(255, 253, 220, 0.88) 0%, rgba(255, 245, 130, 0.72) 100%);
+  --glass-border: rgba(178, 171, 15, 0.35);
 }
 
 /* Enhanced Color Palette */
 :root {
-  --dcplay-red: #ff3344;
-  --dcplay-red-dark: #cc1122;
-  --dcplay-purple: #8b5cf6;
-  --dcplay-blue: #3b82f6;
+  --dcplay-yellow: #fff515;
+  --dcplay-yellow-hover: #ede200;
+  --dcplay-gold: #b2ab0f;
+  --dcplay-olive: #3e3c05;
+  --dcplay-black: #000000;
+  --dcplay-white: #ffffff;
+  --dcplay-red: #fff515;
+  --dcplay-red-dark: #b2ab0f;
+  --dcplay-purple: #d4c800;
+  --dcplay-blue: #b2ab0f;
   --dcplay-green: #10b981;
-  --dcplay-yellow: #f59e0b;
-  --dcplay-pink: #ec4899;
-  --gradient-primary: linear-gradient(135deg, #ff3344 0%, #ff6b3b 100%);
-  --gradient-secondary: linear-gradient(135deg, #8b5cf6 0%, #d946ef 100%);
-  --gradient-accent: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+  --dcplay-pink: #fff85a;
+  --gradient-primary: linear-gradient(135deg, #fff85a 0%, #fff515 48%, #c7b900 100%);
+  --gradient-secondary: linear-gradient(135deg, #fffd8a 0%, #ffe600 50%, #b2ab0f 100%);
+  --gradient-accent: linear-gradient(135deg, #ffffff 0%, #fff515 55%, #b2ab0f 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 245, 21, 0.14) 0%, rgba(178, 171, 15, 0.04) 100%);
 }
 
 /* Hide scrollbars */
@@ -125,22 +182,22 @@ html.light {
 /* Advanced Button Styles */
 .btn-dcplay {
   background: var(--gradient-primary);
-  color: white;
+  color: #000000;
   border: none;
   padding: 0.875rem 2rem;
   border-radius: 12px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(255, 51, 68, 0.3);
+  box-shadow: 0 4px 20px rgba(255, 245, 21, 0.3);
 }
 
 .btn-dcplay:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(255, 51, 68, 0.45);
+  box-shadow: 0 8px 30px rgba(255, 245, 21, 0.45);
 }
 
 .btn-dcplay:active {
@@ -295,7 +352,7 @@ html.light {
 }
 
 .text-glow {
-  text-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+  text-shadow: 0 0 20px rgba(255, 245, 21, 0.5);
 }
 
 .text-outline {
@@ -308,7 +365,7 @@ html.light {
   box-shadow: 
     0 0 0 2px var(--bg-primary),
     0 0 0 4px var(--accent-primary),
-    0 0 20px rgba(229, 9, 20, 0.3);
+    0 0 20px rgba(255, 245, 21, 0.3);
 }
 
 /* Custom Scrollbar */
@@ -478,8 +535,8 @@ html.light .text-shadow {
 
 .stat-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 51, 68, 0.25);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  border-color: rgba(255, 245, 21, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
 
 .stat-card::after {
@@ -511,18 +568,18 @@ html.light .text-shadow {
 
 .pricing-card:hover {
   transform: translateY(-8px) scale(1.02);
-  border-color: rgba(139, 92, 246, 0.4);
-  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+  border-color: rgba(255, 245, 21, 0.45);
+  box-shadow: 0 20px 40px rgba(255, 245, 21, 0.14);
 }
 
 .pricing-card-featured {
-  border-color: rgba(255, 51, 68, 0.4) !important;
-  box-shadow: 0 10px 30px rgba(255, 51, 68, 0.15);
+  border-color: rgba(255, 245, 21, 0.5) !important;
+  box-shadow: 0 10px 30px rgba(255, 245, 21, 0.15);
 }
 
 .pricing-card-featured:hover {
-  border-color: rgba(255, 51, 68, 0.6) !important;
-  box-shadow: 0 20px 40px rgba(255, 51, 68, 0.25);
+  border-color: rgba(255, 245, 21, 0.75) !important;
+  box-shadow: 0 20px 40px rgba(255, 245, 21, 0.25);
 }
 
 .dashboard-table {
@@ -618,6 +675,6 @@ html.light .dashboard-input {
 .dashboard-input:focus {
   outline: none;
   border-color: var(--accent-primary);
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 0 4px rgba(255, 51, 68, 0.15);
+  background: rgba(255, 245, 21, 0.04);
+  box-shadow: 0 0 0 4px rgba(255, 245, 21, 0.15);
 }

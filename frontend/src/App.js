@@ -849,9 +849,9 @@ function App() {
       toast.success("Kids Mode Enabled! 👦👧", {
         icon: '🔒',
         style: {
-          background: '#0c0b11',
+          background: '#0e0e0a',
           color: '#fff',
-          border: '1px solid rgba(255,255,255,0.1)'
+          border: '1px solid rgba(255, 245, 21, 0.2)'
         }
       });
     } else {
@@ -1030,19 +1030,25 @@ function App() {
       <UserContext.Provider value={userValue}>
         <div className={`App min-h-screen transition-colors duration-300 ${
           theme === 'dark' 
-            ? 'bg-gradient-to-tr from-[#050409] via-[#0b0a10] to-[#13121b] text-white' 
-            : 'bg-gradient-to-br from-[#f6f7fa] via-[#ffffff] to-[#eff1f6] text-gray-900'
+            ? 'bg-dcplay-canvas text-white' 
+            : 'bg-dcplay-canvas-light text-[#0a0a04]'
         }`}>
           <Toaster 
             position="top-right"
             toastOptions={{
               duration: 3000,
               style: {
-                background: theme === 'dark' ? '#1f2937' : '#ffffff',
-                color: theme === 'dark' ? '#ffffff' : '#1f2937',
-                border: `1px solid ${theme === 'dark' ? '#374151' : '#e5e7eb'}`,
+                background: theme === 'dark' ? '#14130b' : '#ffffff',
+                color: theme === 'dark' ? '#ffffff' : '#0a0a06',
+                border: `1px solid ${theme === 'dark' ? 'rgba(255, 245, 21, 0.25)' : 'rgba(178, 171, 15, 0.35)'}`,
                 borderRadius: '12px',
                 backdropFilter: 'blur(10px)',
+              },
+              success: {
+                iconTheme: {
+                  primary: '#FFF515',
+                  secondary: '#000000',
+                },
               },
             }}
           />
@@ -1137,7 +1143,7 @@ function App() {
 
                     <div id="trending-section">
                       <ContentRow 
-                        title="Trending on DCPLAYAR" 
+                        title="Trending on DC PLAY" 
                         movies={filteredMovies.trending} 
                         onMovieClick={handleMovieSelect}
                         imageBaseUrl={TMDB_IMAGE_BASE_URL}

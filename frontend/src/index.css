@@ -4,11 +4,21 @@
 
 body {
     margin: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 15% -5%, rgba(255, 245, 21, 0.22) 0%, transparent 60%),
+      linear-gradient(160deg, #1b1905 0%, #0e0d04 42%, #070703 100%);
+    background-attachment: fixed;
+    color: #ffffff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
         "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
         "Helvetica Neue", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background-color: #fff515;
+    color: #000000;
 }
 
 code {

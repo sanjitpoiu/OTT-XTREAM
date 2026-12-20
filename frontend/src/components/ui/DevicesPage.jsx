@@ -143,17 +143,20 @@ const DevicesPage = ({ onClose }) => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050409] text-white font-sans select-none pb-24">
+    <div className="min-h-screen bg-dcplay-canvas text-white font-sans select-none pb-24">
       {/* Top Navigation */}
-      <div className="fixed top-0 w-full z-50 bg-[#050409]/95 backdrop-blur-xl border-b border-white/5 px-4 md:px-16 py-4 flex items-center justify-between">
+      <div className="fixed top-0 w-full z-50 bg-gradient-to-r from-[#1b1905]/95 via-[#121106]/95 to-[#1b1905]/95 backdrop-blur-xl border-b border-[#FFF515]/25 px-4 md:px-16 py-4 flex items-center justify-between">
         <div className="flex items-center space-x-2">
           {/* Brand Logo */}
-          <div className="flex items-center space-x-2">
-            <div className="w-7 h-7 bg-[#0080ff] rounded-full flex items-center justify-center shadow-lg">
-              <Play className="h-3.5 w-3.5 text-white fill-white translate-x-[0.5px]" />
-            </div>
-            <span className="text-white text-xl font-bold tracking-wider font-outfit uppercase">
-              DCPLAYAR
+          <div className="flex items-center space-x-2.5">
+            <img
+              src="/streamnest-images/DCPlay Logo.png"
+              alt="DCPLAY Logo"
+              className="w-8 h-8 rounded-lg object-cover border border-[#FFF515]/40 shadow-[0_0_12px_rgba(255,245,21,0.3)]"
+            />
+            <span className="dcplay-wordmark text-2xl flex items-center space-x-1">
+              <span className="text-white">DC</span>
+              <span className="dcplay-wordmark-yellow">PLAY</span>
             </span>
           </div>
         </div>
@@ -177,17 +180,17 @@ const DevicesPage = ({ onClose }) => {
           transition={{ duration: 0.6 }}
         >
           <h1 className="text-3xl md:text-5xl font-black tracking-tight leading-tight bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-            Watch DCPLAYAR on your TV, phone, or computer
+            Watch DC PLAY on your TV, phone, or computer
           </h1>
           <p className="text-gray-400 text-sm md:text-base leading-relaxed font-medium">
-            You can watch DCPLAYAR on any supported smart TV, phone, tablet, streaming player, that connects to the internet and offers the DCPLAYAR app, or at <span className="text-[#0080ff] hover:underline cursor-pointer">dcplayar.in</span> using a computer.
+            You can watch DC PLAY on any supported smart TV, phone, tablet, streaming player, that connects to the internet and offers the DC PLAY app, or at <span className="text-[#FFF515] hover:underline cursor-pointer">dcplayar.in</span> using a computer.
           </p>
         </motion.div>
 
         {/* Section 1: TVs and Set-top boxes */}
         <div className="space-y-8">
           <div className="border-b border-white/5 pb-4">
-            <h2 className="text-2xl md:text-3xl font-black text-[#0080ff] flex items-center space-x-3">
+            <h2 className="text-2xl md:text-3xl font-black text-[#FFF515] flex items-center space-x-3">
               <Tv size={28} />
               <span>TVs and Set-top boxes</span>
             </h2>
@@ -198,7 +201,7 @@ const DevicesPage = ({ onClose }) => {
             {tvDevices.map((device, index) => (
               <motion.div 
                 key={device.id}
-                className="bg-[#0b0a10] border border-white/5 rounded-2xl p-6 flex flex-col md:flex-row items-start space-y-4 md:space-y-0 md:space-x-6 hover:border-white/10 hover:bg-[#100f16] transition-all duration-300"
+                className="bg-dcplay-card border border-[#FFF515]/15 rounded-2xl p-6 flex flex-col md:flex-row items-start space-y-4 md:space-y-0 md:space-x-6 hover:border-[#FFF515]/45 hover:shadow-[0_12px_30px_rgba(255,245,21,0.12)] transition-all duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
@@ -218,12 +221,12 @@ const DevicesPage = ({ onClose }) => {
         {/* Section 2: Mobile Phones and Tablets */}
         <div className="space-y-8">
           <div className="border-b border-white/5 pb-4">
-            <h2 className="text-2xl md:text-3xl font-black text-[#0080ff] flex items-center space-x-3">
+            <h2 className="text-2xl md:text-3xl font-black text-[#FFF515] flex items-center space-x-3">
               <Smartphone size={28} />
               <span>Mobile Phones and Tablets</span>
             </h2>
             <p className="text-gray-400 text-sm mt-2">
-              You can watch DCPLAYAR on any supported mobile phone or tablet using the DCPLAYAR App or the Web browser supported on your Mobile device (Google Chrome, Apple Safari, etc) by visiting <span className="text-[#0080ff] hover:underline cursor-pointer">dcplayar.in</span>.
+              You can watch DC PLAY on any supported mobile phone or tablet using the DC PLAY App or the Web browser supported on your Mobile device (Google Chrome, Apple Safari, etc) by visiting <span className="text-[#FFF515] hover:underline cursor-pointer">dcplayar.in</span>.
             </p>
           </div>
 
@@ -231,7 +234,7 @@ const DevicesPage = ({ onClose }) => {
             {mobileDevices.map((device, index) => (
               <motion.div 
                 key={device.id}
-                className="bg-[#0b0a10] border border-white/5 rounded-2xl p-6 flex flex-col md:flex-row items-start space-y-4 md:space-y-0 md:space-x-6 hover:border-white/10 hover:bg-[#100f16] transition-all duration-300"
+                className="bg-dcplay-card border border-[#FFF515]/15 rounded-2xl p-6 flex flex-col md:flex-row items-start space-y-4 md:space-y-0 md:space-x-6 hover:border-[#FFF515]/45 hover:shadow-[0_12px_30px_rgba(255,245,21,0.12)] transition-all duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -251,23 +254,23 @@ const DevicesPage = ({ onClose }) => {
         {/* Section 3: Computers */}
         <div className="space-y-6">
           <div className="border-b border-white/5 pb-4">
-            <h2 className="text-2xl md:text-3xl font-black text-[#0080ff] flex items-center space-x-3">
+            <h2 className="text-2xl md:text-3xl font-black text-[#FFF515] flex items-center space-x-3">
               <Monitor size={28} />
               <span>Computers (PC/Laptop)</span>
             </h2>
           </div>
 
           <motion.div 
-            className="bg-[#0b0a10] border border-white/5 rounded-2xl p-8 space-y-4 hover:border-white/10 transition-all"
+            className="bg-dcplay-card border border-[#FFF515]/15 rounded-2xl p-8 space-y-4 hover:border-[#FFF515]/45 transition-all"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
             <p className="text-gray-300 text-sm md:text-base leading-relaxed">
-              You can watch DCPLAYAR on Windows, Macbook, or Chromebook computers. To get started, go to <span className="text-[#0080ff] font-bold hover:underline cursor-pointer">dcplayar.in</span> using a supported web browser (Google Chrome, Microsoft Edge, Mozilla Firefox, Apple Safari, etc).
+              You can watch DC PLAY on Windows, Macbook, or Chromebook computers. To get started, go to <span className="text-[#FFF515] font-bold hover:underline cursor-pointer">dcplayar.in</span> using a supported web browser (Google Chrome, Microsoft Edge, Mozilla Firefox, Apple Safari, etc).
             </p>
             <div className="flex items-center space-x-3 text-xs text-gray-500 pt-2 border-t border-white/5">
-              <HeartHandshake size={14} className="text-[#0080ff]" />
+              <HeartHandshake size={14} className="text-[#FFF515]" />
               <span>Optimized streaming quality dynamically adjusts according to network speed.</span>
             </div>
           </motion.div>

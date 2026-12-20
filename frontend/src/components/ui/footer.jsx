@@ -18,7 +18,7 @@ export function Footer() {
 
   const categoryColumns = [
     {
-      title: "DCPLAYAR Original",
+      title: "DC PLAY Original",
       links: [
         "Aashram",
         "Indori Ishq",
@@ -111,21 +111,21 @@ export function Footer() {
 
   const seoTexts = [
     {
-      title: "Watch Bhay: The Gaurav Tiwari Mystery All Episode Online on DCPLAYAR for Free!",
+      title: "Watch Bhay: The Gaurav Tiwari Mystery All Episode Online on DC PLAY for Free!",
       content: "Watch The Gaurav Tiwari Mystery in a gripping series inspired by the real life paranormal investigator Gaurav Tiwari, exploring the mysteries of the unknown and paranormal activities."
     },
     {
-      title: "Watch the Latest Movies in Regional Languages and TV Shows Online on DCPLAYAR",
+      title: "Watch the Latest Movies in Regional Languages and TV Shows Online on DC PLAY",
       content: "If you are looking for the latest movies, most popular web shows, regional content in Hindi, Tamil, Telugu, Malayalam, Kannada, Bengali, or Marathi, we have got you covered."
     },
     {
-      title: "Stream New Released TV Shows, Trailers for Free Online on DCPLAYAR",
-      content: "While entertainment has no language, it sure has a home. Stream new shows, trailers, exclusive clips, and soundtracks for free online on DCPLAYAR."
+      title: "Stream New Released TV Shows, Trailers for Free Online on DC PLAY",
+      content: "While entertainment has no language, it sure has a home. Stream new shows, trailers, exclusive clips, and soundtracks for free online on DC PLAY."
     }
   ];
 
   return (
-    <footer className="w-full bg-[#07060a] border-t border-white/5 text-gray-400 text-xs md:text-sm font-sans pt-12 pb-8 px-4 md:px-16 select-none relative z-10">
+    <footer className="w-full bg-gradient-to-b from-[#0f0e04] via-[#171506] to-[#232009] border-t border-[#FFF515]/20 text-gray-300 text-xs md:text-sm font-sans pt-12 pb-8 px-4 md:px-16 select-none relative z-10">
       
       {/* Category Links Expandable Grid */}
       <div className="max-w-7xl mx-auto border-b border-white/5 pb-8 mb-8">
@@ -139,7 +139,7 @@ export function Footer() {
                     <a 
                       href="#" 
                       onClick={(e) => e.preventDefault()} 
-                      className="hover:text-[#0080ff] transition-colors"
+                      className="hover:text-[#FFF515] transition-colors"
                     >
                       {link}
                     </a>
@@ -154,7 +154,7 @@ export function Footer() {
         <div className="mt-8 flex justify-center">
           <button 
             onClick={() => setLinksExpanded(!linksExpanded)}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-full border border-white/10 hover:border-white/20 text-gray-300 hover:text-white font-bold text-[10px] tracking-wider uppercase bg-[#131219] hover:bg-[#1c1a27] transition-all duration-300 shadow-md"
+            className="flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#FFF515]/20 hover:border-[#FFF515]/50 text-gray-300 hover:text-[#FFF515] font-bold text-[10px] tracking-wider uppercase bg-gradient-to-r from-[#232008] to-[#141305] hover:from-[#FFF85A] hover:to-[#C7B900] hover:text-black transition-all duration-300 shadow-md"
           >
             <span>{linksExpanded ? "Collapse All" : "Expand All"}</span>
             {linksExpanded ? <ChevronUp size={12} className="stroke-[3]" /> : <ChevronDown size={12} className="stroke-[3]" />}
@@ -179,7 +179,7 @@ export function Footer() {
         <div className="mt-6 flex justify-center">
           <button 
             onClick={() => setTextExpanded(!textExpanded)}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-full border border-white/10 hover:border-white/20 text-gray-300 hover:text-white font-bold text-[10px] tracking-wider uppercase bg-[#131219] hover:bg-[#1c1a27] transition-all duration-300 shadow-md"
+            className="flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#FFF515]/20 hover:border-[#FFF515]/50 text-gray-300 hover:text-[#FFF515] font-bold text-[10px] tracking-wider uppercase bg-gradient-to-r from-[#232008] to-[#141305] hover:from-[#FFF85A] hover:to-[#C7B900] hover:text-black transition-all duration-300 shadow-md"
           >
             <span>{textExpanded ? "Collapse All" : "Expand All"}</span>
             {textExpanded ? <ChevronUp size={12} className="stroke-[3]" /> : <ChevronDown size={12} className="stroke-[3]" />}
@@ -193,23 +193,19 @@ export function Footer() {
         {/* Brand Column */}
         <div className="md:col-span-5 space-y-6">
           <div className="flex items-center space-x-3">
-            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 p-[1.5px] shadow-[0_0_18px_rgba(0,128,255,0.4)]">
-              <div className="w-full h-full bg-[#080711] rounded-xl flex items-center justify-center">
-                <Play className="h-4 w-4 text-cyan-400 fill-cyan-400 translate-x-[0.5px]" />
-              </div>
-            </div>
-            <div className="flex items-center space-x-1">
-              <span className="text-white text-xl font-black tracking-wider uppercase font-outfit">
-                DC
-              </span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 text-xl font-black tracking-wider uppercase font-outfit">
-                PLAYAR
-              </span>
+            <img
+              src="/streamnest-images/DCPlay Logo.png"
+              alt="DCPLAY Logo"
+              className="w-9 h-9 rounded-xl object-cover border border-[#FFF515]/40 shadow-[0_0_18px_rgba(255,245,21,0.3)]"
+            />
+            <div className="flex items-center space-x-1 dcplay-wordmark text-2xl">
+              <span className="text-white">DC</span>
+              <span className="dcplay-wordmark-yellow">PLAY</span>
             </div>
           </div>
 
           <p className="text-gray-500 text-xs leading-normal max-w-md">
-            DCPLAYAR is your one-stop destination for all your entertainment such as latest movies, most popular web shows, Live TV channels, newly released songs etc.
+            DC PLAY is your one-stop destination for all your entertainment such as latest movies, most popular web shows, Live TV channels, newly released songs etc.
           </p>
 
           <div className="space-y-3">
@@ -339,7 +335,7 @@ export function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto border-t border-white/5 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-600">
-        <div>© 2026 DCPLAYAR. All rights reserved.</div>
+        <div>© 2026 DC PLAY. All rights reserved.</div>
         <div className="flex space-x-4 mt-2 md:mt-0">
           <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-gray-400">Privacy Policy</a>
           <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-gray-400">Terms of Use</a>

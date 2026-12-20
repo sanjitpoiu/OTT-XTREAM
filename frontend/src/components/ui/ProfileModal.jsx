@@ -115,21 +115,21 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md px-4">
-      <div className="bg-white dark:bg-[#0b0a10] border border-gray-200 dark:border-white/10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] p-7 w-full max-w-[380px] relative overflow-hidden text-gray-900 dark:text-white">
+      <div className="bg-white dark:bg-gradient-to-br dark:from-[#221f07] dark:via-[#121105] dark:to-[#090803] border border-[#FFF515]/30 dark:border-[#FFF515]/25 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.4)] p-7 w-full max-w-[380px] relative overflow-hidden text-gray-900 dark:text-white">
 
-        <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-red-500/10 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -top-10 -right-10 w-24 h-24 bg-violet-500/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-[#FFF515]/15 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#B2AB0F]/15 rounded-full blur-2xl pointer-events-none" />
 
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors text-xl font-semibold leading-none focus:outline-none cursor-pointer"
+          className="absolute top-4 right-4 text-gray-400 hover:text-[#FFF515] transition-colors text-xl font-semibold leading-none focus:outline-none cursor-pointer"
         >
           ×
         </button>
 
         <div className="flex flex-col items-center">
           <div className="relative group mb-4">
-            <div className="absolute inset-0 bg-gradient-to-r from-rose-500 to-violet-600 rounded-2xl blur-md opacity-40 group-hover:opacity-75 transition-opacity duration-300" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#FFF515] to-[#B2AB0F] rounded-2xl blur-md opacity-40 group-hover:opacity-75 transition-opacity duration-300" />
             {isEditing && editPhotoUrl ? (
               <img
                 src={editPhotoUrl}
@@ -142,7 +142,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
             ) : selectedProfile?.img ? (
               <img src={selectedProfile.img} alt={selectedProfile?.name || "Profile"} className="w-20 h-20 rounded-2xl object-cover shadow-lg relative z-10 border border-white/10" />
             ) : (
-              <div className="w-20 h-20 rounded-2xl bg-[#0080ff] flex items-center justify-center text-white font-black text-4xl shadow-lg relative z-10 border border-white/10">
+              <div className="w-20 h-20 rounded-2xl bg-[#FFF515] flex items-center justify-center text-black font-black text-4xl shadow-lg relative z-10 border border-black/10">
                 {currentUser?.username ? currentUser.username[0].toUpperCase() : "G"}
               </div>
             )}
@@ -155,7 +155,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-2 break-all text-center px-2 max-w-full">{currentUser.username}</p>
           )}
 
-          <p className="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-wider mb-5 bg-red-500/10 text-red-500 px-4 py-1.5 rounded-full border border-red-500/20">
+          <p className="text-xs font-bold uppercase tracking-wider mb-5 bg-[#FFF515]/15 text-[#FFF515] px-4 py-1.5 rounded-full border border-[#FFF515]/30">
             {currentUser?.role || "Viewer"} Mode
           </p>
 
@@ -163,7 +163,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
             <div className="w-full bg-gray-50 dark:bg-white/5 border border-gray-100 dark:border-white/5 p-5 rounded-2xl space-y-3.5 mb-5">
               {isGuest ? (
                 <div className="space-y-2 text-center">
-                  <div className="flex items-center justify-center space-x-1.5 text-red-400 text-sm font-bold">
+                  <div className="flex items-center justify-center space-x-1.5 text-[#FFF515] text-sm font-bold">
                     <ShieldAlert size={16} />
                     <span>Guest Mode</span>
                   </div>
@@ -204,7 +204,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
                     <button
                       onClick={handleUpgrade}
                       disabled={upgrading}
-                      className="w-full py-2.5 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-black font-black rounded-xl text-xs uppercase transition-all shadow-md flex items-center justify-center space-x-1.5 cursor-pointer"
+                      className="w-full py-2.5 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black rounded-xl text-xs uppercase transition-all shadow-md flex items-center justify-center space-x-1.5 cursor-pointer"
                     >
                       <Sparkles size={14} className="fill-black" />
                       <span>{upgrading ? "Upgrading..." : "Upgrade (₹149/mo)"}</span>
@@ -226,7 +226,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
                       type="text"
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
-                      className="w-full h-10 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg px-3 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full h-10 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg px-3 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-[#FFF515]"
                       placeholder="Your name"
                     />
                   </div>
@@ -244,7 +244,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
                       type="number"
                       value={editAge}
                       onChange={(e) => setEditAge(e.target.value)}
-                      className="w-full h-10 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg px-3 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-blue-500"
+                      className="w-full h-10 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg px-3 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-[#FFF515]"
                       placeholder="18"
                     />
                   </div>
@@ -254,7 +254,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
                       value={editBio}
                       onChange={(e) => setEditBio(e.target.value)}
                       rows={3}
-                      className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-blue-500 resize-none"
+                      className="w-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:border-[#FFF515] resize-none"
                       placeholder="Tell us about yourself..."
                     />
                   </div>
@@ -262,7 +262,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
                     <button
                       type="submit"
                       disabled={savingProfile}
-                      className="flex-1 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold rounded-xl text-xs uppercase cursor-pointer disabled:opacity-50"
+                      className="flex-1 py-2.5 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black rounded-xl text-xs uppercase cursor-pointer disabled:opacity-50"
                     >
                       {savingProfile ? "Saving..." : "Save"}
                     </button>
@@ -320,7 +320,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
                     <button
                       onClick={() => { setUserRole("viewer"); if (setCurrentSection) setCurrentSection("home"); onClose(); }}
                       className={`w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl transition-all text-sm font-semibold cursor-pointer ${
-                        userRole === "viewer" ? "bg-blue-500/10 text-blue-500 border border-blue-500/10" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
+                        userRole === "viewer" ? "bg-[#FFF515]/15 text-[#FFF515] border border-[#FFF515]/25" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
                       }`}
                     >
                       <Home size={16} /><span>Viewer Stream Mode</span>
@@ -329,7 +329,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
                       <button
                         onClick={() => { setUserRole("admin"); if (setCurrentSection) setCurrentSection("creator-dashboard"); onClose(); }}
                         className={`w-full flex items-center space-x-3 px-4 py-2.5 rounded-xl transition-all text-sm font-semibold cursor-pointer ${
-                          userRole === "creator" || userRole === "admin" ? "bg-blue-500/10 text-cyan-400 border border-cyan-500/20" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
+                          userRole === "creator" || userRole === "admin" ? "bg-[#FFF515]/15 text-[#FFF515] border border-[#FFF515]/25" : "text-gray-500 hover:bg-gray-100 dark:hover:bg-white/5"
                         }`}
                       >
                         <Upload size={16} /><span>Video Upload Studio</span>
@@ -351,7 +351,7 @@ export default function ProfileModal({ open, onClose, setCurrentSection }) {
 
               <button
                 onClick={() => { onClose(); logout(); }}
-                className="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-base transition-all flex items-center justify-center space-x-2 mb-5 cursor-pointer"
+                className="w-full py-3 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black rounded-xl text-base transition-all flex items-center justify-center space-x-2 mb-5 cursor-pointer"
               >
                 <LogOut size={18} />
                 <span>{isGuest ? "Sign In / Register" : "Sign Out"}</span>

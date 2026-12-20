@@ -32,13 +32,13 @@ export default function PinModal({ open, onClose, onSuccess }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md px-4">
-      <div className="bg-white dark:bg-[#0b0a10] border border-gray-200 dark:border-white/10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] p-8 w-full max-w-sm relative overflow-hidden">
+      <div className="bg-white dark:bg-gradient-to-br dark:from-[#221f07] dark:via-[#121105] dark:to-[#090803] border border-[#FFF515]/30 dark:border-[#FFF515]/25 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.4)] p-8 w-full max-w-sm relative overflow-hidden">
         {/* Decorative corner glow */}
-        <div className="absolute -top-10 -right-10 w-24 h-24 bg-red-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div className="absolute -top-10 -right-10 w-24 h-24 bg-[#FFF515]/15 rounded-full blur-2xl pointer-events-none"></div>
 
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors text-2xl font-semibold leading-none focus:outline-none"
+          className="absolute top-5 right-5 text-gray-400 hover:text-[#FFF515] transition-colors text-2xl font-semibold leading-none focus:outline-none"
         >
           ×
         </button>
@@ -59,7 +59,7 @@ export default function PinModal({ open, onClose, onSuccess }) {
                 maxLength={1}
                 value={digit}
                 onChange={e => handleChange(idx, e.target.value)}
-                className="w-14 h-14 text-2xl text-center border-2 border-gray-200 dark:border-white/10 rounded-2xl focus:outline-none focus:border-red-500 dark:focus:border-red-500 focus:ring-4 focus:ring-red-500/20 bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white transition-all font-semibold"
+                className="w-14 h-14 text-2xl text-center border-2 border-gray-200 dark:border-white/15 rounded-2xl focus:outline-none focus:border-[#FFF515] dark:focus:border-[#FFF515] focus:ring-4 focus:ring-[#FFF515]/20 bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white transition-all font-semibold"
                 autoFocus={idx === 0}
                 inputMode="numeric"
               />
@@ -71,7 +71,7 @@ export default function PinModal({ open, onClose, onSuccess }) {
           <div className="flex space-x-3 w-full">
             <button 
               type="submit" 
-              className="flex-1 px-5 py-3 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white rounded-xl font-bold transition-all shadow-[0_4px_15px_rgba(239,68,68,0.2)] hover:shadow-[0_4px_25px_rgba(239,68,68,0.35)] focus:ring-4 focus:ring-red-500/20"
+              className="flex-1 px-5 py-3 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black rounded-xl font-black transition-all shadow-[0_4px_15px_rgba(255,245,21,0.25)] hover:shadow-[0_4px_25px_rgba(255,245,21,0.4)] focus:ring-4 focus:ring-[#FFF515]/25"
             >
               Unlock
             </button>

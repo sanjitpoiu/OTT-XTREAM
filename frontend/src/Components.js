@@ -102,10 +102,10 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
   const unreadCount = userData?.notifications?.filter(n => !n.read).length || 0;
 
   const navLinks = [
-    { id: 'shows', label: 'Shows', targetId: 'movies-section' },
+    { id: 'shows', label: 'Mini Drama', targetId: 'movies-section' },
     { id: 'movies', label: 'Movies', targetId: 'movies-section' },
-    { id: 'vdesi', label: 'VDesi', targetId: 'creator-showcase-section' },
-    { id: 'new', label: 'New On DCPLAYAR', targetId: 'smart-categories-section' },
+    { id: 'series', label: 'Series', targetId: 'creator-showcase-section' },
+    { id: 'anime', label: 'Anime', targetId: 'smart-categories-section' },
     { id: 'trailers', label: 'Trailers', targetId: 'home-section' },
   ];
 
@@ -148,31 +148,27 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
       <motion.nav 
         className={`fixed top-0 left-0 right-0 w-full z-50 transition-[background-color,padding,border-color,box-shadow] duration-300 ${
           scrolled 
-            ? 'bg-[#06050b]/85 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.7)] py-3' 
-            : 'bg-gradient-to-b from-[#050409]/95 via-[#050409]/60 to-transparent py-4 md:py-5 backdrop-blur-[2px]'
+            ? 'bg-gradient-to-r from-[#1b1905]/95 via-[#121106]/92 to-[#1b1905]/95 backdrop-blur-2xl border-b border-[#FFF515]/25 shadow-[0_12px_40px_rgba(0,0,0,0.8)] py-3' 
+            : 'bg-gradient-to-b from-[#1a1805]/95 via-[#0e0d04]/65 to-transparent py-4 md:py-5 backdrop-blur-[2px]'
         }`}
         initial={{ y: 0 }}
         animate={{ y: navVisible ? 0 : -120 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="max-w-[1720px] mx-auto flex items-center justify-between px-4 md:px-12">
-          {/* Left: DCPLAYAR Brand Logo */}
+          {/* Left: DC PLAY Brand Logo */}
           <div 
             onClick={() => scrollToSection('home-section', 'home')}
             className="flex items-center space-x-3 cursor-pointer group select-none"
           >
-            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 p-[1.5px] shadow-[0_0_20px_rgba(0,128,255,0.4)] group-hover:shadow-[0_0_28px_rgba(0,210,255,0.65)] group-hover:scale-105 transition-all duration-300">
-              <div className="w-full h-full bg-[#080711]/90 rounded-xl flex items-center justify-center backdrop-blur-sm">
-                <Play className="h-4 w-4 text-cyan-400 fill-cyan-400 translate-x-[0.5px] transition-transform duration-300 group-hover:scale-110" />
-              </div>
-            </div>
-            <div className="flex items-center space-x-1">
-              <span className="text-white text-xl font-black tracking-wider uppercase font-outfit">
-                DC
-              </span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 text-xl font-black tracking-wider uppercase font-outfit">
-                PLAYAR
-              </span>
+            <img
+              src="/streamnest-images/DCPlay Logo.png"
+              alt="DCPLAY Logo"
+              className="w-9 h-9 rounded-xl object-cover border border-[#FFF515]/40 shadow-[0_0_18px_rgba(255,245,21,0.3)] group-hover:shadow-[0_0_26px_rgba(255,245,21,0.55)] group-hover:scale-105 transition-all duration-300"
+            />
+            <div className="flex items-center space-x-1 dcplay-wordmark text-2xl">
+              <span className="text-white">DC</span>
+              <span className="dcplay-wordmark-yellow">PLAY</span>
             </div>
             {userData?.kidsMode && (
               <span className="bg-gradient-to-r from-emerald-500/20 to-teal-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-black tracking-wider px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1.5 shadow-[0_0_12px_rgba(16,185,129,0.25)]">
@@ -183,14 +179,14 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
           </div>
           
           {/* Center Floating Glass Pill Navigation */}
-          <div className="hidden md:flex items-center space-x-1 bg-white/[0.06] hover:bg-white/[0.09] backdrop-blur-2xl border border-white/[0.12] p-1.5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-300">
+          <div className="hidden md:flex items-center space-x-1 bg-white/[0.06] hover:bg-white/[0.09] backdrop-blur-2xl border border-[#FFF515]/15 p-1.5 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] transition-all duration-300">
             {/* Modern Home Icon Pill */}
             <button 
               onClick={() => scrollToSection('home-section', 'home')}
               className={`group relative flex items-center justify-center px-3.5 py-1.5 rounded-full transition-all duration-300 ${
                 activeNav === 'home'
-                  ? 'bg-gradient-to-r from-[#0066ff] to-[#00d2ff] text-white shadow-[0_0_18px_rgba(0,140,255,0.55)]'
-                  : 'text-gray-300 hover:text-white hover:bg-white/10'
+                  ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black shadow-[0_0_18px_rgba(255,245,21,0.45)]'
+                  : 'text-gray-300 hover:text-[#FFF515] hover:bg-white/10'
               }`}
               aria-label="Home"
               title="Home"
@@ -206,8 +202,8 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
                   onClick={() => scrollToSection(link.targetId, link.id)}
                   className={`relative px-3.5 md:px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold tracking-wide transition-all duration-300 ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#0066ff] to-[#00d2ff] text-white font-bold shadow-[0_0_18px_rgba(0,140,255,0.55)]'
-                      : 'text-gray-300 hover:text-white hover:bg-white/10'
+                      ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black font-bold shadow-[0_0_18px_rgba(255,245,21,0.45)]'
+                      : 'text-gray-300 hover:text-[#FFF515] hover:bg-white/10'
                   }`}
                 >
                   {link.label}
@@ -220,7 +216,7 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
           <div className="flex items-center space-x-3 md:space-x-4">
             <button 
               onClick={onSearchClick}
-              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 hover:border-cyan-400/40 text-gray-300 hover:text-cyan-300 flex items-center justify-center transition-all duration-200 hover:shadow-[0_0_15px_rgba(0,180,255,0.3)] hover:scale-105 active:scale-95"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-[#FFF515]/15 border border-white/10 hover:border-[#FFF515]/50 text-gray-300 hover:text-[#FFF515] flex items-center justify-center transition-all duration-200 hover:shadow-[0_0_15px_rgba(255,245,21,0.25)] hover:scale-105 active:scale-95"
               aria-label="Search"
               title="Search"
             >
@@ -228,13 +224,13 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
             </button>
             
             {currentUser && !currentUser.isGuest ? (
-              <div className="flex items-center space-x-3 bg-white/5 border border-white/10 rounded-full pl-3 pr-1 py-1 backdrop-blur-md">
+              <div className="flex items-center space-x-3 bg-white/5 border border-[#FFF515]/20 rounded-full pl-3 pr-1 py-1 backdrop-blur-md">
                 <div className="flex items-center space-x-2">
                   <span className="text-xs md:text-sm font-bold text-white max-w-[90px] truncate">
                     {currentUser.username}
                   </span>
                   {currentUser.role === 'viewer' && (
-                    <span className="text-[11px] bg-yellow-500/15 border border-yellow-500/30 text-yellow-400 px-2 py-0.5 rounded-full font-bold flex items-center space-x-1 shadow-inner">
+                    <span className="text-[11px] bg-[#FFF515]/15 border border-[#FFF515]/35 text-[#FFF515] px-2 py-0.5 rounded-full font-bold flex items-center space-x-1 shadow-inner">
                       <span>🪙</span>
                       <span>{currentUser.tokens !== undefined ? currentUser.tokens : 0}</span>
                     </span>
@@ -242,14 +238,14 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
                 </div>
                 <button 
                   onClick={() => setShowProfile(true)}
-                  className="w-7 h-7 rounded-full overflow-hidden border border-cyan-400/50 hover:border-cyan-400 hover:shadow-[0_0_12px_rgba(0,210,255,0.5)] transition-all"
+                  className="w-7 h-7 rounded-full overflow-hidden border border-[#FFF515]/60 hover:border-[#FFF515] hover:shadow-[0_0_12px_rgba(255,245,21,0.5)] transition-all"
                 >
                   {currentUser.photoUrl ? (
                     <img src={currentUser.photoUrl} alt={currentUser.name || "Profile"} className="w-full h-full object-cover" />
                   ) : selectedProfile?.img ? (
                     <img src={selectedProfile.img} alt={selectedProfile?.name || "Profile"} className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-white font-black text-xs">
+                    <div className="w-full h-full bg-[#FFF515] flex items-center justify-center text-black font-black text-xs">
                       {currentUser.username[0].toUpperCase()}
                     </div>
                   )}
@@ -258,7 +254,7 @@ const Navbar = ({ onSearchClick, onNotificationClick, onMenuClick, currentSectio
             ) : (
               <button 
                 onClick={logout}
-                className="relative px-4 md:px-5 py-1.5 rounded-full text-xs md:text-sm font-extrabold tracking-wide text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-[0_0_20px_rgba(0,128,255,0.4)] hover:shadow-[0_0_28px_rgba(0,210,255,0.6)] hover:scale-105 active:scale-95 transition-all duration-200 border border-white/20"
+                className="relative px-4 md:px-5 py-1.5 rounded-full text-xs md:text-sm font-extrabold tracking-wide text-black bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] shadow-[0_0_20px_rgba(255,245,21,0.35)] hover:shadow-[0_0_28px_rgba(255,245,21,0.55)] hover:scale-105 active:scale-95 transition-all duration-200 border border-[#FFF515]/60"
               >
                 Sign In
               </button>
@@ -364,7 +360,7 @@ const Sidebar = ({
                         onChange={item.onChange} 
                         className="sr-only peer" 
                       />
-                      <div className="w-11 h-6 bg-[#3e3d43] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#0080ff] border border-white/5"></div>
+                      <div className="w-11 h-6 bg-[#3e3c25] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white peer-checked:after:bg-black after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#FFF515] border border-white/10"></div>
                     </label>
                   </div>
                   {item.description && (
@@ -425,7 +421,7 @@ const ChatbotDrawer = ({ onClose, movies }) => {
       } else if (query.includes('trending') || query.includes('hot') || query.includes('popular')) {
         reply = "Right now, the biographical sports drama 'Maidaan' is hot and trending! You can play it right from the top banner.";
       } else if (query.includes('jio') || query.includes('tv') || query.includes('device')) {
-        reply = "You can watch DCPLAYAR on androidtv, firetv, LG webOS, Samsung, Cloud TV, Jio Set-Top Box, or mobile devices! Click 'more' in the top right banner to see all compatible platforms.";
+        reply = "You can watch DC PLAY on androidtv, firetv, LG webOS, Samsung, Cloud TV, Jio Set-Top Box, or mobile devices! Click 'more' in the top right banner to see all compatible platforms.";
       } else if (query.includes('free') || query.includes('ad') || query.includes('token') || query.includes('register')) {
         reply = "Guests and Free Plan users watch streams with ads. Registered users get 10 tokens upon registration to watch 1 movie ad-free! Buy a subscription afterwards to watch ad-free forever.";
       } else if (query.includes('hello') || query.includes('hi') || query.includes('hey')) {
@@ -443,17 +439,17 @@ const ChatbotDrawer = ({ onClose, movies }) => {
       animate={{ x: 0 }}
       exit={{ x: '100%' }}
       transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-      className="fixed right-0 top-0 h-screen w-full max-w-[380px] bg-[#0b0a10]/95 border-l border-white/10 backdrop-blur-xl z-[999] shadow-2xl flex flex-col justify-between select-none text-white"
+      className="fixed right-0 top-0 h-screen w-full max-w-[380px] bg-gradient-to-br from-[#232008]/95 via-[#131205]/95 to-[#090803]/95 border-l border-[#FFF515]/25 backdrop-blur-xl z-[999] shadow-2xl flex flex-col justify-between select-none text-white"
     >
       <div className="p-4 border-b border-white/5 flex items-center justify-between bg-black/40">
         <div className="flex items-center space-x-2.5">
-          <div className="w-9 h-9 bg-[#0080ff] rounded-full flex items-center justify-center p-1.5 shadow-lg shadow-blue-500/20">
-            <div className="w-full h-full bg-white rounded-full flex flex-col items-center justify-center relative p-[2px]">
+          <div className="w-9 h-9 bg-[#FFF515] rounded-full flex items-center justify-center p-1.5 shadow-lg shadow-[#FFF515]/20">
+            <div className="w-full h-full bg-black rounded-full flex flex-col items-center justify-center relative p-[2px]">
               <div className="flex space-x-[2px] mt-0.5">
-                <span className="w-1 h-1 bg-[#0080ff] rounded-full" />
-                <span className="w-1 h-1 bg-[#0080ff] rounded-full" />
+                <span className="w-1 h-1 bg-[#FFF515] rounded-full" />
+                <span className="w-1 h-1 bg-[#FFF515] rounded-full" />
               </div>
-              <div className="w-2.5 h-1 border-b-[1.5px] border-[#0080ff] rounded-b-full" />
+              <div className="w-2.5 h-1 border-b-[1.5px] border-[#FFF515] rounded-b-full" />
             </div>
           </div>
           <div>
@@ -480,7 +476,7 @@ const ChatbotDrawer = ({ onClose, movies }) => {
           >
             <div className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
               msg.sender === 'user'
-                ? 'bg-[#0080ff] text-white rounded-br-none shadow-md shadow-blue-500/10'
+                ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black font-semibold rounded-br-none shadow-md shadow-[#FFF515]/15'
                 : 'bg-white/5 border border-white/5 text-gray-200 rounded-bl-none'
             }`}>
               {msg.text}
@@ -523,11 +519,11 @@ const ChatbotDrawer = ({ onClose, movies }) => {
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             placeholder="Ask me anything..."
-            className="flex-1 h-10 bg-white/5 border border-white/10 focus:border-[#0080ff] focus:outline-none rounded-xl px-3.5 text-xs text-white placeholder-gray-500 transition-colors"
+            className="flex-1 h-10 bg-white/5 border border-white/10 focus:border-[#FFF515] focus:outline-none rounded-xl px-3.5 text-xs text-white placeholder-gray-500 transition-colors"
           />
           <button 
             type="submit"
-            className="h-10 px-4 bg-[#0080ff] hover:bg-[#0066cc] text-white font-bold text-xs rounded-xl shadow-lg transition-colors"
+            className="h-10 px-4 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black text-xs rounded-xl shadow-lg transition-colors"
           >
             Send
           </button>
@@ -636,8 +632,8 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
       </div>
 
       {/* U/A 13+ Rating Badge (Top Left) */}
-      <div className="absolute top-24 left-4 md:left-16 z-20 flex items-center space-x-2 bg-black/50 backdrop-blur-xl border border-white/15 px-3.5 py-1.5 rounded-full text-white font-bold text-xs tracking-wider shadow-xl">
-        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+      <div className="absolute top-24 left-4 md:left-16 z-20 flex items-center space-x-2 bg-black/55 backdrop-blur-xl border border-[#FFF515]/25 px-3.5 py-1.5 rounded-full text-white font-bold text-xs tracking-wider shadow-xl">
+        <span className="w-2 h-2 rounded-full bg-[#FFF515] animate-pulse" />
         <span>U/A 13+</span>
         <span className="text-white/30">•</span>
         <span className="text-gray-300 font-semibold text-[11px]">4K ULTRA HD</span>
@@ -646,30 +642,30 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
       {/* Watch Devices availability chip (Top Right) */}
       <div 
         onClick={onDevicesClick}
-        className="absolute top-24 right-4 md:right-16 z-20 hidden sm:flex items-center space-x-2.5 bg-black/50 hover:bg-black/70 backdrop-blur-xl border border-white/10 hover:border-cyan-400/30 px-4 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white cursor-pointer shadow-xl transition-all duration-300 group"
+        className="absolute top-24 right-4 md:right-16 z-20 hidden sm:flex items-center space-x-2.5 bg-black/55 hover:bg-black/75 backdrop-blur-xl border border-white/10 hover:border-[#FFF515]/40 px-4 py-1.5 rounded-full text-xs font-semibold text-gray-300 hover:text-white cursor-pointer shadow-xl transition-all duration-300 group"
       >
-        <span className="text-gray-400 group-hover:text-cyan-300 transition-colors">Available on</span>
+        <span className="text-gray-400 group-hover:text-[#FFF515] transition-colors">Available on</span>
         <div className="flex items-center space-x-1.5 text-white font-bold">
           <span className="bg-white/10 px-2 py-0.5 rounded text-[10px] tracking-wide">Android TV</span>
           <span className="bg-white/10 px-2 py-0.5 rounded text-[10px] tracking-wide">Fire TV</span>
           <span className="bg-white/10 px-2 py-0.5 rounded text-[10px] tracking-wide">Samsung</span>
           <span className="bg-white/10 px-2 py-0.5 rounded text-[10px] tracking-wide">LG</span>
         </div>
-        <span className="text-cyan-400 font-extrabold text-xs group-hover:translate-x-0.5 transition-transform">+more</span>
+        <span className="text-[#FFF515] font-extrabold text-xs group-hover:translate-x-0.5 transition-transform">+more</span>
       </div>
 
       {/* AI Concierge Floating Trigger (Right Middle Border) */}
       <div className="absolute right-0 top-1/2 transform -translate-y-1/2 z-30">
         <div 
           onClick={handleMascotClick}
-          className="group flex items-center space-x-2.5 bg-gradient-to-l from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 pl-3.5 pr-2 py-2.5 rounded-l-2xl shadow-[0_4px_24px_rgba(0,140,255,0.45)] border border-r-0 border-white/20 hover:scale-105 cursor-pointer transition-all duration-300"
+          className="group flex items-center space-x-2.5 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] pl-3.5 pr-2 py-2.5 rounded-l-2xl shadow-[0_4px_24px_rgba(255,245,21,0.4)] border border-r-0 border-black/15 hover:scale-105 cursor-pointer transition-all duration-300"
           title="DC AI Concierge"
         >
           <div className="flex flex-col items-end">
-            <span className="text-[10px] font-black uppercase tracking-wider text-cyan-200">DC AI</span>
-            <span className="text-[9px] text-white/80 font-semibold -mt-0.5">Assistant</span>
+            <span className="text-[10px] font-black uppercase tracking-wider text-black">DC AI</span>
+            <span className="text-[9px] text-black/75 font-bold -mt-0.5">Assistant</span>
           </div>
-          <div className="w-8 h-8 rounded-xl bg-[#080712] border border-cyan-400/40 flex items-center justify-center text-cyan-400 shadow-inner group-hover:rotate-12 transition-transform duration-300">
+          <div className="w-8 h-8 rounded-xl bg-black border border-black/40 flex items-center justify-center text-[#FFF515] shadow-inner group-hover:rotate-12 transition-transform duration-300">
             <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
               <path d="M12 2L14.4 7.2L20 8.4L16 12.4L17 18L12 15.2L7 18L8 12.4L4 8.4L9.6 7.2L12 2Z" />
             </svg>
@@ -698,8 +694,8 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-full font-bold text-xs flex items-center space-x-1 shadow-sm">
-            <Star size={12} className="fill-amber-400 text-amber-400 inline mr-1" />
+          <span className="bg-[#FFF515]/15 text-[#FFF515] border border-[#FFF515]/35 px-2.5 py-0.5 rounded-full font-bold text-xs flex items-center space-x-1 shadow-sm">
+            <Star size={12} className="fill-[#FFF515] text-[#FFF515] inline mr-1" />
             <span>{currentMovie?.vote_average ? currentMovie.vote_average.toFixed(1) : '8.6'}</span>
           </span>
           <span className="bg-white/10 backdrop-blur-md border border-white/15 px-2.5 py-0.5 rounded-full text-xs font-medium text-gray-200">
@@ -728,10 +724,10 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Primary Play Button (High-Contrast White Pill like Netflix / Apple TV) */}
+          {/* Primary Play Button (DCPlay Brand Electric Yellow) */}
           <button 
             onClick={() => onPlayClick && onPlayClick(currentMovie)}
-            className="flex items-center space-x-3 bg-white hover:bg-white/90 text-black px-8 py-3.5 rounded-full font-black text-base shadow-[0_4px_24px_rgba(255,255,255,0.3)] hover:shadow-[0_8px_32px_rgba(255,255,255,0.45)] hover:scale-105 active:scale-95 transition-all duration-200"
+            className="flex items-center space-x-3 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black px-8 py-3.5 rounded-full font-black text-base shadow-[0_4px_24px_rgba(255,245,21,0.35)] hover:shadow-[0_8px_32px_rgba(255,245,21,0.55)] hover:scale-105 active:scale-95 transition-all duration-200"
           >
             <Play size={18} className="fill-black text-black translate-x-[0.5px]" />
             <span>Play</span>
@@ -740,7 +736,7 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
           {/* More Info Button (Frosted glass) */}
           <button 
             onClick={() => onPlayClick && onPlayClick(currentMovie)}
-            className="flex items-center space-x-2 bg-white/15 hover:bg-white/25 text-white px-7 py-3.5 rounded-full font-bold text-base backdrop-blur-xl border border-white/20 hover:border-white/40 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
+            className="flex items-center space-x-2 bg-white/15 hover:bg-white/25 text-white px-7 py-3.5 rounded-full font-bold text-base backdrop-blur-xl border border-white/20 hover:border-[#FFF515]/50 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
           >
             <Info size={18} />
             <span>More Info</span>
@@ -749,7 +745,7 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
           {/* Add to My List Button */}
           <button 
             onClick={handleAddToList}
-            className="w-12 h-12 rounded-full bg-black/40 hover:bg-white/20 border border-white/20 hover:border-white/40 backdrop-blur-xl flex items-center justify-center text-white hover:text-cyan-300 transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
+            className="w-12 h-12 rounded-full bg-black/50 hover:bg-[#FFF515]/20 border border-white/20 hover:border-[#FFF515] backdrop-blur-xl flex items-center justify-center text-white hover:text-[#FFF515] transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg"
             title="Add to My List"
             aria-label="Add to My List"
           >
@@ -759,13 +755,13 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
       </div>
 
       {/* Center Bottom Page Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex items-center space-x-2 z-20 bg-black/40 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/10 shadow-lg">
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex items-center space-x-2 z-20 bg-black/50 backdrop-blur-md px-3.5 py-2 rounded-full border border-[#FFF515]/15 shadow-lg">
         {activeMovies.map((_, idx) => (
           <div 
             key={idx}
             onClick={() => setCurrentIndex(idx)}
             className={`h-1.5 rounded-full cursor-pointer transition-all duration-300 ${
-              idx === currentIndex ? 'w-7 bg-gradient-to-r from-blue-500 to-cyan-400 shadow-[0_0_8px_rgba(0,180,255,0.6)]' : 'w-2 bg-white/30 hover:bg-white/60'
+              idx === currentIndex ? 'w-7 bg-[#FFF515] shadow-[0_0_8px_rgba(255,245,21,0.65)]' : 'w-2 bg-white/30 hover:bg-[#FFF515]/60'
             }`}
           />
         ))}
@@ -791,10 +787,10 @@ const HeroSection = ({ movies, onPlayClick, imageBaseUrl, onDevicesClick }) => {
 
         <button 
           onClick={() => onPlayClick && onPlayClick(currentMovie)}
-          className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white flex items-center justify-center shadow-[0_0_15px_rgba(0,140,255,0.4)] hover:scale-105 active:scale-95 transition-all duration-200"
+          className="w-10 h-10 rounded-full bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black flex items-center justify-center shadow-[0_0_15px_rgba(255,245,21,0.45)] hover:scale-105 active:scale-95 transition-all duration-200"
           aria-label="Play trailer"
         >
-          <Play size={15} className="fill-white text-white translate-x-[0.5px]" />
+          <Play size={15} className="fill-black text-black translate-x-[0.5px]" />
         </button>
 
         <button 
@@ -869,7 +865,7 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
       transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.4) }}
       whileHover={{ y: -6, zIndex: 10 }}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 group-hover:border-cyan-400/50 shadow-xl group-hover:shadow-[0_16px_36px_rgba(0,140,255,0.25)] transition-all duration-300">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 group-hover:border-[#FFF515]/60 shadow-xl group-hover:shadow-[0_16px_36px_rgba(255,245,21,0.18)] transition-all duration-300">
         <img
           src={posterUrl}
           alt={title}
@@ -879,7 +875,7 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
         
         {/* Hot tag overlay (Top Left) */}
         {isHot && (
-          <div className="absolute top-2.5 left-2.5 z-20 bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[9px] font-black uppercase px-2 py-0.5 rounded-full tracking-wider shadow-md backdrop-blur-md border border-rose-400/30 flex items-center space-x-1">
+          <div className="absolute top-2.5 left-2.5 z-20 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black text-[9px] font-black uppercase px-2 py-0.5 rounded-full tracking-wider shadow-md backdrop-blur-md border border-black/15 flex items-center space-x-1">
             <span>🔥</span>
             <span>HOT</span>
           </div>
@@ -894,10 +890,10 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
           }`}>
             <span className={`text-[9px] font-black uppercase px-2.5 py-0.5 rounded-full tracking-wider shadow-md backdrop-blur-md border ${
               badgeType === 'TOP 10' 
-                ? 'bg-gradient-to-r from-amber-500 to-yellow-400 text-black border-amber-300 font-black' 
+                ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black border-[#EDE200] font-black' 
                 : badgeType === 'TRENDING'
-                ? 'bg-rose-500/25 text-rose-300 border-rose-400/30'
-                : 'bg-blue-600/80 border-cyan-400/40 text-cyan-200'
+                ? 'bg-black/80 text-[#FFF515] border-[#FFF515]/50'
+                : 'bg-black/75 border-[#FFF515]/40 text-[#FFF85A]'
             }`}>
               {badgeType}
             </span>
@@ -907,7 +903,7 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
         {/* Custom badge for special categories */}
         {movie.custom_badge && (
           <div className="absolute bottom-3 left-1/2 transform -translate-x-1/2 z-20">
-            <span className="text-[9px] font-black uppercase bg-blue-600/90 text-cyan-200 px-3 py-0.5 rounded-full tracking-wider shadow-md border border-cyan-400/40 backdrop-blur-md">
+            <span className="text-[9px] font-black uppercase bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black px-3 py-0.5 rounded-full tracking-wider shadow-md border border-black/10 backdrop-blur-md">
               {movie.custom_badge}
             </span>
           </div>
@@ -924,9 +920,9 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
 
         {/* Progress Bar */}
         {showProgress && movie.watch_progress > 0 && (
-          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-gray-800">
+          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-zinc-800">
             <div 
-              className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
+              className="h-full bg-gradient-to-r from-[#B2AB0F] to-[#FFF515] transition-all duration-300"
               style={{ width: `${movie.watch_progress}%` }}
             />
           </div>
@@ -944,7 +940,7 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
               <div className="text-white">
                 {/* Circular Play Button */}
                 <div className="mb-3 flex justify-center">
-                  <div className="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center shadow-[0_4px_20px_rgba(255,255,255,0.4)] hover:scale-110 active:scale-95 transition-transform duration-200">
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black flex items-center justify-center shadow-[0_4px_20px_rgba(255,245,21,0.45)] hover:scale-110 active:scale-95 transition-transform duration-200">
                     <Play size={18} className="fill-black translate-x-[1px]" />
                   </div>
                 </div>
@@ -954,8 +950,8 @@ const MovieCard = ({ movie, onMovieClick, imageBaseUrl, index, showTrendingMeter
                 </h3>
 
                 <div className="flex items-center justify-center space-x-2.5 mb-3 text-xs">
-                  <div className="flex items-center space-x-1 bg-amber-400/15 border border-amber-400/25 px-2 py-0.5 rounded-full text-amber-300 font-bold">
-                    <Star size={11} className="fill-amber-400" />
+                  <div className="flex items-center space-x-1 bg-[#FFF515]/15 border border-[#FFF515]/30 px-2 py-0.5 rounded-full text-[#FFF515] font-bold">
+                    <Star size={11} className="fill-[#FFF515]" />
                     <span>{movie.vote_average ? movie.vote_average.toFixed(1) : '8.2'}</span>
                   </div>
                   {movie.trending_score && (
@@ -1011,8 +1007,8 @@ const ContinueWatching = ({ movies, onMovieClick, imageBaseUrl }) => {
   return (
     <div className="px-4 md:px-16 mb-12 relative group">
       <div className="flex items-center space-x-2.5 mb-4">
-        <div className="w-1 h-6 bg-gradient-to-b from-cyan-400 to-blue-600 rounded-full shadow-[0_0_10px_rgba(0,180,255,0.5)]" />
-        <Clock className="text-cyan-400" size={20} />
+        <div className="w-1 h-6 bg-gradient-to-b from-[#FFF515] to-[#B2AB0F] rounded-full shadow-[0_0_10px_rgba(255,245,21,0.45)]" />
+        <Clock className="text-[#FFF515]" size={20} />
         <h2 className="text-xl md:text-2xl font-black tracking-tight text-white font-outfit">Continue Watching</h2>
       </div>
       
@@ -1033,7 +1029,7 @@ const ContinueWatching = ({ movies, onMovieClick, imageBaseUrl }) => {
             />
             <div className="mt-2.5 px-1">
               <div className="flex items-center justify-between text-xs text-gray-400 font-medium">
-                <span className="text-cyan-400 font-bold">{movie.watch_progress}% watched</span>
+                <span className="text-[#FFF515] font-bold">{movie.watch_progress}% watched</span>
                 <span>{movie.runtime ? `${Math.round((movie.runtime * (100 - movie.watch_progress)) / 100)}m left` : '32m left'}</span>
               </div>
             </div>
@@ -1054,10 +1050,10 @@ const AIRecommendations = ({ movies, onMovieClick, imageBaseUrl }) => {
     <div className="px-4 md:px-16 mb-12 relative group">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2.5">
-          <div className="w-1 h-6 bg-gradient-to-b from-purple-400 to-indigo-600 rounded-full shadow-[0_0_10px_rgba(168,85,247,0.5)]" />
-          <Zap className="text-purple-400" size={20} />
+          <div className="w-1 h-6 bg-gradient-to-b from-[#FFF515] to-[#B2AB0F] rounded-full shadow-[0_0_10px_rgba(255,245,21,0.45)]" />
+          <Zap className="text-[#FFF515]" size={20} />
           <h2 className="text-xl md:text-2xl font-black tracking-tight text-white font-outfit">AI Picks for You</h2>
-          <span className="px-2.5 py-0.5 bg-purple-500/15 border border-purple-400/30 text-purple-300 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-md">
+          <span className="px-2.5 py-0.5 bg-[#FFF515]/15 border border-[#FFF515]/35 text-[#FFF515] rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-md">
             Personalized
           </span>
         </div>
@@ -1092,15 +1088,15 @@ const SmartCategories = ({ categories, onMovieClick, imageBaseUrl }) => {
   };
 
   const categoryGradients = {
-    'Comfort Movies': 'from-pink-400 to-rose-600',
+    'Comfort Movies': 'from-[#FFF85A] to-[#B2AB0F]',
     'Weekend Binge': 'from-emerald-400 to-teal-600',
-    'Hidden Gems': 'from-amber-400 to-orange-600'
+    'Hidden Gems': 'from-[#FFF515] to-[#7E790A]'
   };
 
   const categoryColors = {
-    'Comfort Movies': 'text-pink-400',
+    'Comfort Movies': 'text-[#FFF85A]',
     'Weekend Binge': 'text-emerald-400',
-    'Hidden Gems': 'text-amber-400'
+    'Hidden Gems': 'text-[#FFF515]'
   };
 
   return (
@@ -1109,13 +1105,13 @@ const SmartCategories = ({ categories, onMovieClick, imageBaseUrl }) => {
         if (!movies || movies.length === 0) return null;
         
         const Icon = categoryIcons[categoryName] || Star;
-        const colorClass = categoryColors[categoryName] || 'text-cyan-400';
-        const gradClass = categoryGradients[categoryName] || 'from-cyan-400 to-blue-600';
+        const colorClass = categoryColors[categoryName] || 'text-[#FFF515]';
+        const gradClass = categoryGradients[categoryName] || 'from-[#FFF515] to-[#B2AB0F]';
         
         return (
           <div key={categoryName} className="px-4 md:px-16 relative group">
             <div className="flex items-center space-x-2.5 mb-4">
-              <div className={`w-1 h-6 bg-gradient-to-b ${gradClass} rounded-full shadow-[0_0_10px_rgba(0,180,255,0.4)]`} />
+              <div className={`w-1 h-6 bg-gradient-to-b ${gradClass} rounded-full shadow-[0_0_10px_rgba(255,245,21,0.35)]`} />
               <Icon className={colorClass} size={20} />
               <h2 className="text-xl md:text-2xl font-black tracking-tight text-white font-outfit">{categoryName}</h2>
               <span className="px-2.5 py-0.5 bg-white/5 border border-white/10 text-gray-300 rounded-full text-[10px] font-black uppercase tracking-wider backdrop-blur-md">
@@ -1189,18 +1185,18 @@ const ContentRow = ({ title, movies, onMovieClick, imageBaseUrl, showTrendingMet
             onClick={() => onViewAll(title, movies)}
             className="flex items-center space-x-2.5 group/viewall text-left"
           >
-            <div className="w-1 h-6 bg-gradient-to-b from-cyan-400 to-blue-600 rounded-full shadow-[0_0_10px_rgba(0,180,255,0.5)]" />
-            <h2 className="text-xl md:text-2xl font-black tracking-tight text-white group-hover/viewall:text-cyan-300 transition-colors duration-200 font-outfit">
+            <div className="w-1 h-6 bg-gradient-to-b from-[#FFF515] to-[#B2AB0F] rounded-full shadow-[0_0_10px_rgba(255,245,21,0.45)]" />
+            <h2 className="text-xl md:text-2xl font-black tracking-tight text-white group-hover/viewall:text-[#FFF515] transition-colors duration-200 font-outfit">
               {title}
             </h2>
-            <div className="flex items-center text-cyan-400 text-xs md:text-sm font-bold pl-2 opacity-80 group-hover/viewall:opacity-100 transition-all">
+            <div className="flex items-center text-[#FFF515] text-xs md:text-sm font-bold pl-2 opacity-80 group-hover/viewall:opacity-100 transition-all">
               <span className="hidden sm:inline mr-1">Explore All</span>
               <ChevronRight size={16} className="stroke-[3] transition-transform duration-200 group-hover/viewall:translate-x-1" />
             </div>
           </button>
         ) : typeof title === 'string' ? (
           <div className="flex items-center space-x-2.5">
-            <div className="w-1 h-6 bg-gradient-to-b from-cyan-400 to-blue-600 rounded-full shadow-[0_0_10px_rgba(0,180,255,0.5)]" />
+            <div className="w-1 h-6 bg-gradient-to-b from-[#FFF515] to-[#B2AB0F] rounded-full shadow-[0_0_10px_rgba(255,245,21,0.45)]" />
             <h2 className="text-xl md:text-2xl font-black tracking-tight text-white font-outfit">{title}</h2>
           </div>
         ) : (
@@ -1516,7 +1512,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
           <div className="relative h-[280px] md:h-[420px] bg-black rounded-t-3xl overflow-hidden">
             {!watchChecked ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#0c0a12] z-20">
-                <div className="w-10 h-10 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin mb-3" />
+                <div className="w-10 h-10 border-2 border-[#FFF515] border-t-transparent rounded-full animate-spin mb-3" />
                 <p className="text-xs text-gray-400">Preparing your stream...</p>
               </div>
             ) : adPlaying ? (
@@ -1598,7 +1594,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
                   <span className="border border-white/20 bg-white/5 text-gray-300 font-bold px-2 py-0.5 rounded text-[10px]">4K ULTRA HD</span>
                   <span className="border border-white/20 bg-white/5 text-gray-300 font-bold px-2 py-0.5 rounded text-[10px]">5.1 AUDIO</span>
                   {movie.trending_score && (
-                    <div className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 font-bold text-xs">
+                    <div className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-[#FFF515]/15 border border-[#FFF515]/35 text-[#FFF515] font-bold text-xs">
                       <TrendingUp size={13} />
                       <span>{movie.trending_score}% Trending</span>
                     </div>
@@ -1609,7 +1605,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
               <div className="flex items-center space-x-3 shrink-0">
                 <button 
                   onClick={() => toast.success('Playing now!')}
-                  className="bg-white hover:bg-cyan-100 text-black px-7 py-3 rounded-full flex items-center space-x-2.5 hover:scale-105 active:scale-95 transition-all duration-200 font-black text-sm shadow-[0_0_25px_rgba(255,255,255,0.4)]"
+                  className="bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black px-7 py-3 rounded-full flex items-center space-x-2.5 hover:scale-105 active:scale-95 transition-all duration-200 font-black text-sm shadow-[0_0_25px_rgba(255,245,21,0.4)]"
                 >
                   <Play size={18} className="fill-black" />
                   <span>Play</span>
@@ -1618,7 +1614,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
                   onClick={handleAddToList}
                   className={`p-3 rounded-full backdrop-blur-xl border transition-all duration-200 hover:scale-105 active:scale-95 ${
                     isFavorite 
-                      ? 'bg-rose-500/20 border-rose-500 text-rose-400' 
+                      ? 'bg-[#FFF515]/20 border-[#FFF515] text-[#FFF515]' 
                       : 'bg-white/10 hover:bg-white/20 border-white/15 text-white'
                   }`}
                   title={isFavorite ? 'Remove from My List' : 'Add to My List'}
@@ -1651,7 +1647,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
                     onClick={() => setActiveTab(tab)}
                     className={`pb-3 px-1 border-b-2 font-bold text-sm tracking-wide transition-all capitalize ${
                       activeTab === tab
-                        ? 'border-cyan-400 text-cyan-300'
+                        ? 'border-[#FFF515] text-[#FFF515]'
                         : 'border-transparent text-gray-400 hover:text-white'
                     }`}
                   >
@@ -1673,7 +1669,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
                     <span className="text-gray-400 text-sm font-semibold">Genres:</span>
                     <div className="flex flex-wrap gap-2">
                       {movie.genres.map(genre => (
-                        <span key={genre.id || genre.name} className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-cyan-200 font-medium">
+                        <span key={genre.id || genre.name} className="px-3 py-1 bg-[#FFF515]/10 border border-[#FFF515]/25 rounded-full text-xs text-[#FFF85A] font-medium">
                           {genre.name}
                         </span>
                       ))}
@@ -1697,7 +1693,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
               <div className="space-y-6">
                 <div className="flex justify-between items-center">
                   <h3 className="text-xl font-bold font-outfit text-white">Community Reviews</h3>
-                  <button className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-lg hover:scale-105 transition-all">
+                  <button className="bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black text-xs uppercase tracking-wider px-5 py-2.5 rounded-full shadow-lg hover:scale-105 transition-all">
                     Write Review
                   </button>
                 </div>
@@ -1722,7 +1718,7 @@ const MovieModal = ({ movie, onClose, imageBaseUrl }) => {
                             </div>
                           </div>
                         </div>
-                        <button className="flex items-center space-x-1 text-sm text-gray-400 hover:text-rose-400 transition-colors">
+                        <button className="flex items-center space-x-1 text-sm text-gray-400 hover:text-[#FFF515] transition-colors">
                           <Heart size={16} />
                           <span>{review.likes}</span>
                         </button>
@@ -1853,7 +1849,7 @@ const SearchModal = ({ onClose, onSearch, searchResults, onMovieClick, imageBase
                   theme === 'dark' 
                     ? 'bg-gray-800/80 border-gray-600 text-white placeholder-gray-400' 
                     : 'bg-white/80 border-gray-300 text-gray-900 placeholder-gray-500'
-                } backdrop-blur-sm border-2 rounded-2xl focus:border-red-500 focus:outline-none text-lg transition-all`}
+                } backdrop-blur-sm border-2 rounded-2xl focus:border-[#FFF515] focus:outline-none text-lg transition-all`}
               />
             </div>
           </form>
@@ -1992,7 +1988,7 @@ const SoundtracksSection = ({ onClose, movies }) => {
             theme === 'dark' ? 'bg-gray-800/50' : 'bg-gray-100'
           } backdrop-blur-sm p-8 rounded-2xl mb-8`}>
             <div className="flex items-center space-x-6">
-              <div className="w-32 h-32 bg-gradient-to-br from-green-500 to-blue-500 rounded-2xl flex items-center justify-center">
+              <div className="w-32 h-32 bg-gradient-to-br from-[#FFF515] to-[#B2AB0F] rounded-2xl flex items-center justify-center">
                 <Music size={48} className="text-white" />
               </div>
               <div className="flex-1">
@@ -2028,7 +2024,7 @@ const SoundtracksSection = ({ onClose, movies }) => {
               >
                 <div className="flex items-center space-x-4">
                   <div className="relative">
-                    <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                    <div className="w-16 h-16 bg-gradient-to-br from-[#FFF515] to-[#B2AB0F] rounded-lg flex items-center justify-center">
                       <Music size={24} className="text-white" />
                     </div>
                     <button className="absolute inset-0 bg-black/50 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -2071,7 +2067,7 @@ const SoundtracksSection = ({ onClose, movies }) => {
             >
               <div className="flex items-center justify-between max-w-screen-xl mx-auto">
                 <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-blue-500 rounded-lg flex items-center justify-center">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#FFF515] to-[#B2AB0F] rounded-lg flex items-center justify-center">
                     <Music size={20} className="text-white" />
                   </div>
                   <div>
@@ -2141,7 +2137,7 @@ const ActorSection = ({ onClose, onMovieClick, imageBaseUrl }) => {
           {/* Header */}
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center space-x-3">
-              <Users className="text-purple-500" size={32} />
+              <Users className="text-[#FFF515]" size={32} />
               <h2 className="text-3xl font-bold">Browse by Actor</h2>
             </div>
             <button
@@ -2160,7 +2156,7 @@ const ActorSection = ({ onClose, onMovieClick, imageBaseUrl }) => {
                   <img
                     src={actor.profilePath}
                     alt={actor.name}
-                    className="w-24 h-24 rounded-full object-cover border-4 border-purple-500"
+                    className="w-24 h-24 rounded-full object-cover border-4 border-[#FFF515]"
                   />
                   <div>
                     <h3 className="text-2xl font-bold">{actor.name}</h3>
@@ -2179,7 +2175,7 @@ const ActorSection = ({ onClose, onMovieClick, imageBaseUrl }) => {
                       onClick={() => onMovieClick(movie)}
                     >
                       <div className="relative overflow-hidden rounded-xl">
-                        <div className="w-full h-[300px] bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                        <div className="w-full h-[300px] bg-gradient-to-br from-[#FFF515] to-[#B2AB0F] rounded-xl flex items-center justify-center">
                           <Film size={48} className="text-white" />
                         </div>
                         <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -2218,7 +2214,7 @@ const NotificationCenter = ({ onClose, notifications, updateUserData }) => {
 
   const getNotificationIcon = (type) => {
     switch (type) {
-      case 'new_release': return <PlayCircle className="text-blue-500" size={20} />;
+      case 'new_release': return <PlayCircle className="text-[#FFF515]" size={20} />;
       case 'recommendation': return <Star className="text-yellow-500" size={20} />;
       case 'reminder': return <Clock className="text-green-500" size={20} />;
       default: return <Bell className="text-gray-500" size={20} />;
@@ -2249,7 +2245,7 @@ const NotificationCenter = ({ onClose, notifications, updateUserData }) => {
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center space-x-3">
-                <Bell className="text-red-500" size={24} />
+                <Bell className="text-[#FFF515]" size={24} />
                 <h2 className="text-xl font-bold">Notifications</h2>
               </div>
               <button onClick={onClose} className="p-2 rounded-full hover:bg-gray-800/20">
@@ -2260,7 +2256,7 @@ const NotificationCenter = ({ onClose, notifications, updateUserData }) => {
             {/* Mark all as read */}
             <button 
               onClick={markAllAsRead}
-              className="w-full mb-4 py-2 px-4 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition-colors text-sm"
+              className="w-full mb-4 py-2 px-4 bg-[#FFF515]/15 text-[#FFF515] rounded-lg hover:bg-[#FFF515]/25 transition-colors text-sm font-semibold"
             >
               Mark all as read
             </button>
@@ -2277,7 +2273,7 @@ const NotificationCenter = ({ onClose, notifications, updateUserData }) => {
                         : 'bg-gray-50 border-gray-200'
                       : theme === 'dark'
                       ? 'bg-gray-800/60 border-gray-600'
-                      : 'bg-blue-50 border-blue-200'
+                      : 'bg-yellow-50 border-yellow-200'
                   }`}
                   onClick={() => markAsRead(notification.id)}
                   whileHover={{ scale: 1.02 }}
@@ -2294,7 +2290,7 @@ const NotificationCenter = ({ onClose, notifications, updateUserData }) => {
                           {notification.title}
                         </h4>
                         {!notification.read && (
-                          <div className="w-2 h-2 bg-red-500 rounded-full"></div>
+                          <div className="w-2 h-2 bg-[#FFF515] rounded-full"></div>
                         )}
                       </div>
                       <p className={`text-sm ${
@@ -2373,20 +2369,25 @@ const LoadingSpinner = () => {
   return (
     <div className={`min-h-screen flex items-center justify-center ${
       theme === 'dark'
-        ? 'bg-gradient-to-br from-gray-900 via-black to-gray-800'
-        : 'bg-gradient-to-br from-gray-50 via-white to-gray-100'
+        ? 'bg-dcplay-canvas'
+        : 'bg-dcplay-canvas-light'
     }`}>
       <div className="flex flex-col items-center">
-        <div className="relative">
+        <div className="relative flex items-center justify-center">
           <motion.div
-            className="w-20 h-20 border-4 border-red-500/30 border-t-red-500 rounded-full"
+            className="w-24 h-24 border-4 border-[#FFF515]/20 border-t-[#FFF515] rounded-full"
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
           />
           <motion.div
-            className="absolute inset-0 w-20 h-20 border-4 border-transparent border-r-purple-500 rounded-full"
+            className="absolute inset-0 w-24 h-24 border-4 border-transparent border-r-[#B2AB0F] rounded-full"
             animate={{ rotate: -360 }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+          />
+          <img
+            src="/streamnest-images/DCPlay Logo.png"
+            alt="DCPLAY"
+            className="w-12 h-12 rounded-xl object-cover shadow-[0_0_18px_rgba(255,245,21,0.35)] absolute"
           />
         </div>
         <motion.div
@@ -2395,10 +2396,11 @@ const LoadingSpinner = () => {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5 }}
         >
-          <h2 className="text-3xl font-extrabold bg-gradient-to-r from-rose-500 via-red-600 to-amber-500 bg-clip-text text-transparent tracking-wider font-outfit">
-            DCPLAYAR
+          <h2 className="text-4xl dcplay-wordmark">
+            <span className={theme === 'dark' ? 'text-white' : 'text-black'}>DC</span>
+            <span className={theme === 'dark' ? 'dcplay-wordmark-yellow' : 'text-[#B2AB0F]'}>PLAY</span>
           </h2>
-          <p className={`mt-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+          <p className={`mt-2 ${theme === 'dark' ? 'text-[#C9C8B8]' : 'text-[#3E3D2D]'}`}>
             Loading your entertainment...
           </p>
         </motion.div>
@@ -2564,7 +2566,7 @@ const CreatorDashboard = ({
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 pb-6 border-b border-white/10">
         <div>
-          <div className="flex items-center space-x-2 text-cyan-400 text-xs font-black uppercase tracking-wider mb-1">
+          <div className="flex items-center space-x-2 text-[#FFF515] text-xs font-black uppercase tracking-wider mb-1">
             <Film size={15} />
             <span>Creator Admin Hub</span>
           </div>
@@ -2641,7 +2643,7 @@ const CreatorDashboard = ({
         <div className="stat-card">
           <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Hosted Movies in DB</div>
           <div className="text-3xl font-extrabold font-outfit text-white mb-2">{hostedMovies.length}</div>
-          <p className="text-[10px] text-cyan-400 font-semibold flex items-center space-x-1">
+          <p className="text-[10px] text-[#FFF515] font-semibold flex items-center space-x-1">
             <span>Database synchronized</span>
           </p>
         </div>
@@ -2678,7 +2680,7 @@ const CreatorDashboard = ({
             }}
             className={`flex items-center space-x-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg ${
               canUpload 
-                ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white cursor-pointer hover:scale-105 active:scale-95 shadow-cyan-500/25'
+                ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black cursor-pointer hover:scale-105 active:scale-95 shadow-[#FFF515]/25'
                 : 'bg-gray-800 text-gray-400 cursor-not-allowed border border-white/10'
             }`}
           >
@@ -2753,7 +2755,7 @@ const CreatorDashboard = ({
       {/* Upload Modal */}
       {showUploadModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md px-4">
-          <div className="bg-white dark:bg-[#0b0a10] border border-gray-200 dark:border-white/10 rounded-3xl shadow-2xl p-6 md:p-8 w-full max-w-lg relative overflow-hidden">
+          <div className="bg-white dark:bg-gradient-to-br dark:from-[#221f07] dark:via-[#121105] dark:to-[#090803] border border-[#FFF515]/25 rounded-3xl shadow-2xl p-6 md:p-8 w-full max-w-lg relative overflow-hidden">
             <button
               onClick={() => {
                 setShowUploadModal(false);
@@ -2814,7 +2816,7 @@ const CreatorDashboard = ({
                     onClick={() => setUploadType('youtube')}
                     className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
                       uploadType === 'youtube'
-                        ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow'
+                        ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black shadow'
                         : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                     }`}
                   >
@@ -2825,7 +2827,7 @@ const CreatorDashboard = ({
                     onClick={() => setUploadType('local')}
                     className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
                       uploadType === 'local'
-                        ? 'bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow'
+                        ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black shadow'
                         : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                     }`}
                   >
@@ -2850,7 +2852,7 @@ const CreatorDashboard = ({
               ) : (
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Select Video File *</label>
-                  <div className="border-2 border-dashed border-gray-200 dark:border-white/10 rounded-2xl p-6 text-center hover:border-rose-500/50 transition-colors cursor-pointer relative bg-gray-50/50 dark:bg-white/5">
+                  <div className="border-2 border-dashed border-gray-200 dark:border-white/10 rounded-2xl p-6 text-center hover:border-[#FFF515]/50 transition-colors cursor-pointer relative bg-gray-50/50 dark:bg-white/5">
                     <input 
                       type="file" 
                       accept="video/*"
@@ -2863,7 +2865,7 @@ const CreatorDashboard = ({
                       required={uploadType === 'local'}
                     />
                     <div className="flex flex-col items-center justify-center space-y-2">
-                      <div className="p-3 bg-rose-500/10 text-rose-500 rounded-full">
+                      <div className="p-3 bg-[#FFF515]/15 text-[#FFF515] rounded-full">
                         <Upload className="h-6 w-6" />
                       </div>
                       <div className="text-sm font-semibold text-gray-700 dark:text-gray-300">
@@ -2900,7 +2902,7 @@ const CreatorDashboard = ({
                 </button>
                 <button 
                   type="submit"
-                  className="px-5 py-2.5 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white rounded-xl font-bold transition-all shadow-lg"
+                  className="px-5 py-2.5 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black rounded-xl font-black transition-all shadow-lg"
                 >
                   Submit Video
                 </button>
@@ -2913,7 +2915,7 @@ const CreatorDashboard = ({
       {/* Upgrade Subscription Modal */}
       {showUpgradeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md px-4 overflow-y-auto">
-          <div className="my-10 bg-white dark:bg-[#0b0a10] border border-gray-200 dark:border-white/10 rounded-3xl shadow-2xl p-6 md:p-8 w-full max-w-4xl relative">
+          <div className="my-10 bg-white dark:bg-gradient-to-br dark:from-[#221f07] dark:via-[#121105] dark:to-[#090803] border border-[#FFF515]/25 rounded-3xl shadow-2xl p-6 md:p-8 w-full max-w-4xl relative">
             <button
               onClick={() => setShowUpgradeModal(false)}
               className="absolute top-5 right-5 text-gray-400 hover:text-red-500 transition-colors text-2xl font-bold focus:outline-none"
@@ -2927,10 +2929,10 @@ const CreatorDashboard = ({
               {plans.map(plan => (
                 <div 
                   key={plan.name} 
-                  className={`pricing-card ${plan.name === subscription ? 'border-indigo-600/50 bg-indigo-600/5' : ''} ${plan.name === 'Creator Pro' ? 'pricing-card-featured border-rose-500/30' : ''}`}
+                  className={`pricing-card ${plan.name === subscription ? 'border-[#B2AB0F]/60 bg-[#FFF515]/5' : ''} ${plan.name === 'Creator Pro' ? 'pricing-card-featured border-[#FFF515]/50' : ''}`}
                 >
                   {plan.name === 'Creator Pro' && (
-                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-rose-500 to-orange-500 text-white text-[10px] uppercase font-bold tracking-wider px-3.5 py-1 rounded-full shadow-md">
+                    <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black text-[10px] uppercase font-black tracking-wider px-3.5 py-1 rounded-full shadow-md">
                       Best Value
                     </span>
                   )}
@@ -2944,7 +2946,7 @@ const CreatorDashboard = ({
                   <ul className="space-y-3 mb-8 flex-1">
                     {plan.features.map((feature, i) => (
                       <li key={i} className="flex items-start text-sm text-gray-600 dark:text-gray-300">
-                        <CheckCircle className="h-4.5 w-4.5 text-rose-500 shrink-0 mr-2.5 mt-0.5" />
+                        <CheckCircle className="h-4.5 w-4.5 text-[#FFF515] shrink-0 mr-2.5 mt-0.5" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -2955,7 +2957,7 @@ const CreatorDashboard = ({
                       plan.name === subscription 
                         ? 'bg-gray-200 dark:bg-white/10 text-gray-500 dark:text-gray-400 cursor-default'
                         : plan.name === 'Creator Pro'
-                          ? 'bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white shadow-lg'
+                          ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black shadow-lg'
                           : 'bg-gray-900 hover:bg-black dark:bg-white/5 dark:hover:bg-white/10 text-white border border-transparent dark:border-white/5'
                     }`}
                     disabled={plan.name === subscription}
@@ -2972,7 +2974,7 @@ const CreatorDashboard = ({
       {/* Credit Card Payment Modal */}
       {showPaymentModal && selectedPlan && (
         <div className="fixed inset-0 z-55 flex items-center justify-center bg-black/90 backdrop-blur-md px-4">
-          <div className="bg-white dark:bg-[#0b0a10] border border-gray-200 dark:border-white/10 rounded-3xl shadow-2xl p-6 md:p-8 w-full max-w-sm relative">
+          <div className="bg-white dark:bg-gradient-to-br dark:from-[#221f07] dark:via-[#121105] dark:to-[#090803] border border-[#FFF515]/25 rounded-3xl shadow-2xl p-6 md:p-8 w-full max-w-sm relative">
             <button
               onClick={() => setShowPaymentModal(false)}
               className="absolute top-5 right-5 text-gray-400 hover:text-red-500 transition-colors text-2xl font-bold focus:outline-none"
@@ -2987,7 +2989,7 @@ const CreatorDashboard = ({
               </div>
               <div className="text-right">
                 <div className="text-xs text-gray-500">Amount due</div>
-                <div className="font-extrabold text-rose-500 text-lg">{selectedPlan.price}</div>
+                <div className="font-extrabold text-[#FFF515] text-lg">{selectedPlan.price}</div>
               </div>
             </div>
             <form onSubmit={handlePaymentSubmit} className="space-y-4">
@@ -3049,7 +3051,7 @@ const CreatorDashboard = ({
               </div>
               <button 
                 type="submit"
-                className="w-full mt-6 py-3 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-bold rounded-xl text-sm transition-all shadow-lg"
+                className="w-full mt-6 py-3 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black rounded-xl text-sm transition-all shadow-lg"
               >
                 Pay & Upgrade
               </button>
@@ -3293,7 +3295,7 @@ const AdminDashboard = ({
         <div className="mt-4 md:mt-0 flex items-center space-x-3">
           <button 
             onClick={() => setCurrentSection('creator-dashboard')}
-            className="px-4 py-2 bg-blue-600/20 hover:bg-blue-600/30 border border-cyan-400/30 text-cyan-300 font-bold rounded-xl text-xs transition-all flex items-center space-x-1.5"
+            className="px-4 py-2 bg-[#FFF515]/15 hover:bg-[#FFF515]/25 border border-[#FFF515]/35 text-[#FFF515] font-bold rounded-xl text-xs transition-all flex items-center space-x-1.5"
           >
             <Film size={14} />
             <span>Upload Studio</span>
@@ -3333,7 +3335,7 @@ const AdminDashboard = ({
           }}
           className="flex items-center space-x-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white rounded-xl text-xs font-bold transition-all transform hover:scale-[1.02] shadow-sm cursor-pointer"
         >
-          <ClipboardList className="h-4 w-4 text-orange-400" />
+          <ClipboardList className="h-4 w-4 text-[#FFF515]" />
           <span>Pending Queue ({pendingMovies.length})</span>
         </button>
 
@@ -3344,7 +3346,7 @@ const AdminDashboard = ({
           }}
           className="flex items-center space-x-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white rounded-xl text-xs font-bold transition-all transform hover:scale-[1.02] shadow-sm cursor-pointer"
         >
-          <Users className="h-4 w-4 text-violet-400" />
+          <Users className="h-4 w-4 text-[#FFF85A]" />
           <span>Database Movies ({hostedMovies.length} total)</span>
         </button>
 
@@ -3366,7 +3368,7 @@ const AdminDashboard = ({
           }}
           className="flex items-center space-x-2 px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white rounded-xl text-xs font-bold transition-all transform hover:scale-[1.02] shadow-sm cursor-pointer"
         >
-          <UserCog className="h-4 w-4 text-blue-400" />
+          <UserCog className="h-4 w-4 text-[#EDE200]" />
           <span>User Management ({adminUsers.viewers?.length || 0} viewers)</span>
         </button>
 
@@ -3410,7 +3412,7 @@ const AdminDashboard = ({
             </span>
             <button
               onClick={fetchAdminData}
-              className="text-xs text-cyan-400 hover:underline flex items-center space-x-1"
+              className="text-xs text-[#FFF515] hover:underline flex items-center space-x-1"
             >
               <RefreshCw size={12} className={loadingUsers ? 'animate-spin' : ''} />
               <span>Sync</span>
@@ -3437,7 +3439,7 @@ const AdminDashboard = ({
                   <tr key={admin.username}>
                     <td>
                       <div className="flex items-center space-x-3">
-                        <div className="w-9 h-9 rounded-xl bg-blue-500/20 border border-cyan-400/30 flex items-center justify-center text-xs font-bold text-cyan-300">
+                        <div className="w-9 h-9 rounded-xl bg-[#FFF515]/15 border border-[#FFF515]/35 flex items-center justify-center text-xs font-bold text-[#FFF515]">
                           {admin.name ? admin.name[0].toUpperCase() : 'A'}
                         </div>
                         <div>
@@ -3447,7 +3449,7 @@ const AdminDashboard = ({
                       </div>
                     </td>
                     <td className="text-center">
-                      <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider px-2 py-0.5 bg-cyan-500/10 rounded-md">
+                      <span className="text-xs font-bold text-[#FFF515] uppercase tracking-wider px-2 py-0.5 bg-[#FFF515]/10 rounded-md">
                         {admin.role}
                       </span>
                     </td>
@@ -3489,7 +3491,7 @@ const AdminDashboard = ({
           <div className="stat-card">
             <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Total Viewers</div>
             <div className="text-3xl font-extrabold font-outfit text-white mb-2">{platformStats.viewerCount}</div>
-            <p className="text-[10px] text-blue-400 font-semibold">{platformStats.premiumCount} premium subscribers</p>
+            <p className="text-[10px] text-[#FFF515] font-semibold">{platformStats.premiumCount} premium subscribers</p>
           </div>
           <div className="stat-card">
             <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Free Tier Users</div>
@@ -3504,7 +3506,7 @@ const AdminDashboard = ({
           <div className="stat-card">
             <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Registered Creators</div>
             <div className="text-3xl font-extrabold font-outfit text-white mb-2">{platformStats.creatorCount}</div>
-            <p className="text-[10px] text-violet-400">Content providers</p>
+            <p className="text-[10px] text-[#FFF85A]">Content providers</p>
           </div>
         </div>
       )}
@@ -3538,7 +3540,7 @@ const AdminDashboard = ({
                         {user.photoUrl ? (
                           <img src={user.photoUrl} alt="" className="w-8 h-8 rounded-lg object-cover border border-white/10" />
                         ) : (
-                          <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-xs font-bold text-blue-400">
+                          <div className="w-8 h-8 rounded-lg bg-[#FFF515]/15 flex items-center justify-center text-xs font-bold text-[#FFF515]">
                             {user.username[0].toUpperCase()}
                           </div>
                         )}
@@ -3689,7 +3691,7 @@ const AdminDashboard = ({
             <button
               type="submit"
               disabled={uploadingAd}
-              className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-black font-black rounded-xl text-sm uppercase transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full py-2.5 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black rounded-xl text-sm uppercase transition-all disabled:opacity-50 cursor-pointer"
             >
               {uploadingAd ? 'Uploading...' : 'Publish Ad to Free Users'}
             </button>
@@ -3760,7 +3762,7 @@ const AdminDashboard = ({
         <div className="stat-card">
           <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Moderation Queue</div>
           <div className="text-3xl font-extrabold font-outfit text-white mb-2">{pendingMovies.length}</div>
-          <p className="text-[10px] text-orange-400 font-semibold">Pending video submissions</p>
+          <p className="text-[10px] text-[#FFF515] font-semibold">Pending video submissions</p>
         </div>
         <div className="stat-card">
           <div className="text-gray-400 font-semibold text-xs uppercase tracking-wider mb-2">Registered Creators</div>
@@ -3816,7 +3818,7 @@ const AdminDashboard = ({
                               href={movie.video_id} 
                               target="_blank" 
                               rel="noopener noreferrer" 
-                              className="text-xs text-rose-500 hover:underline mt-1 block"
+                              className="text-xs text-[#FFF515] hover:underline mt-1 block"
                             >
                               Preview Local Video File
                             </a>
@@ -3825,7 +3827,7 @@ const AdminDashboard = ({
                               href={`https://www.youtube.com/watch?v=${movie.video_id}`} 
                               target="_blank" 
                               rel="noopener noreferrer" 
-                              className="text-xs text-rose-500 hover:underline mt-1 block"
+                              className="text-xs text-[#FFF515] hover:underline mt-1 block"
                             >
                               Watch Video Source
                             </a>
@@ -3949,15 +3951,15 @@ const ViewAllModal = ({ category, onClose, onMovieClick, imageBaseUrl }) => {
         onClick={onClose}
       >
         <motion.div
-          className="bg-[#0c0b11] border border-white/10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-6 md:p-8 w-full max-w-7xl relative overflow-hidden text-white my-8 max-h-[90vh] flex flex-col"
+          className="bg-gradient-to-br from-[#232008] via-[#131205] to-[#090803] border border-[#FFF515]/25 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-6 md:p-8 w-full max-w-7xl relative overflow-hidden text-white my-8 max-h-[90vh] flex flex-col"
           initial={{ scale: 0.95, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Ambient Glows */}
-          <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
-          <div className="absolute -top-20 -right-20 w-64 h-64 bg-red-500/5 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-[#FFF515]/5 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute -top-20 -right-20 w-64 h-64 bg-[#B2AB0F]/10 rounded-full blur-3xl pointer-events-none"></div>
 
           {/* Header */}
           <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10 flex-shrink-0">
@@ -3997,7 +3999,7 @@ const ViewAllModal = ({ category, onClose, onMovieClick, imageBaseUrl }) => {
                   
                   {/* Badge */}
                   {movie.custom_badge && (
-                    <span className="absolute top-2.5 left-2.5 bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded uppercase tracking-wider shadow-md">
+                    <span className="absolute top-2.5 left-2.5 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black text-[9px] font-black px-2 py-0.5 rounded uppercase tracking-wider shadow-md">
                       {movie.custom_badge}
                     </span>
                   )}
@@ -4009,14 +4011,14 @@ const ViewAllModal = ({ category, onClose, onMovieClick, imageBaseUrl }) => {
 
                   {/* Play Overlay */}
                   <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="w-12 h-12 rounded-full bg-[#0080ff] flex items-center justify-center text-white shadow-xl transform scale-75 group-hover:scale-100 transition-all duration-300">
-                      <Play size={20} className="fill-white translate-x-[1.5px]" />
+                    <div className="w-12 h-12 rounded-full bg-[#FFF515] flex items-center justify-center text-black shadow-xl transform scale-75 group-hover:scale-100 transition-all duration-300">
+                      <Play size={20} className="fill-black translate-x-[1.5px]" />
                     </div>
                   </div>
                 </div>
                 
                 <div className="p-3 bg-black/40">
-                  <h4 className="font-bold text-sm truncate text-gray-100 group-hover:text-[#0080ff] transition-colors">
+                  <h4 className="font-bold text-sm truncate text-gray-100 group-hover:text-[#FFF515] transition-colors">
                     {movie.title || movie.name}
                   </h4>
                   <p className="text-[11px] text-gray-500 mt-1 font-semibold flex items-center justify-between">

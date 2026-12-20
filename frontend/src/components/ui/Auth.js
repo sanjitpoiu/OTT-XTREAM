@@ -190,7 +190,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
         if (targetRole === 'admin') {
           toast.success('Admin account created! Upload permission is pending Super Admin authorization.', { duration: 6000 });
         } else {
-          toast.success('Account created! Enjoy unlimited DCPLAYAR streaming.', { icon: '🎉' });
+          toast.success('Account created! Enjoy unlimited DC PLAY streaming.', { icon: '🎉' });
         }
       }
 
@@ -292,7 +292,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Phone login failed');
-      toast.success(`Welcome to DCPLAYAR!`);
+      toast.success(`Welcome to DC PLAY!`);
       onLoginSuccess(data);
     } catch (err) {
       toast.error(err.message);
@@ -320,7 +320,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
       <div 
         className="absolute inset-0 z-0 pointer-events-none" 
         style={{
-          background: 'radial-gradient(circle, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.88) 100%), linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.95) 100%)'
+          background: 'radial-gradient(circle, rgba(255, 245, 21, 0.14) 0%, rgba(16, 15, 4, 0.86) 62%, rgba(7, 7, 3, 0.96) 100%), linear-gradient(180deg, rgba(27, 25, 5, 0.92) 0%, rgba(15, 14, 4, 0.55) 50%, rgba(7, 7, 3, 0.97) 100%)'
         }}
       />
 
@@ -328,21 +328,19 @@ const Auth = ({ onLoginSuccess, theme }) => {
       <header className="relative z-10 w-full px-4 md:px-16 py-6 flex items-center justify-between">
         {/* Brand Logo */}
         <div className="flex items-center space-x-3 cursor-pointer" onClick={() => switchPortal(null)}>
-          <div className="relative w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 p-[1.5px] shadow-[0_0_15px_rgba(0,180,255,0.4)]">
-            <div className="w-full h-full bg-[#080712] rounded-xl flex items-center justify-center">
-              <Play className="h-4 w-4 text-cyan-400 fill-cyan-400 translate-x-[0.5px]" />
-            </div>
-          </div>
-          <div className="flex items-center space-x-1">
-            <span className="text-white text-xl font-black tracking-wider uppercase font-outfit">DC</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 text-xl font-black tracking-wider uppercase font-outfit">
-              PLAYAR
-            </span>
+          <img
+            src="/streamnest-images/DCPlay Logo.png"
+            alt="DCPLAY Logo"
+            className="w-9 h-9 rounded-xl object-cover border border-[#FFF515]/40 shadow-[0_0_16px_rgba(255,245,21,0.3)]"
+          />
+          <div className="flex items-center space-x-1 dcplay-wordmark text-2xl">
+            <span className="text-white">DC</span>
+            <span className="dcplay-wordmark-yellow">PLAY</span>
           </div>
 
           {/* Portal Pill Indicator */}
           {portalType === 'admin' && (
-            <span className="ml-3 px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-cyan-300 text-[10px] font-black uppercase tracking-wider">
+            <span className="ml-3 px-2.5 py-0.5 rounded-full bg-[#FFF515]/15 border border-[#FFF515]/35 text-[#FFF515] text-[10px] font-black uppercase tracking-wider">
               Admin Studio
             </span>
           )}
@@ -378,13 +376,13 @@ const Auth = ({ onLoginSuccess, theme }) => {
                   >
                     <button
                       onClick={() => { setLang('en'); setShowLangDropdown(false); }}
-                      className={`w-full text-left px-3 py-2 text-xs font-medium transition-colors ${lang === 'en' ? 'bg-[#e50914] text-white' : 'text-gray-300 hover:bg-white/5'}`}
+                      className={`w-full text-left px-3 py-2 text-xs font-medium transition-colors ${lang === 'en' ? 'bg-[#FFF515] text-black font-bold' : 'text-gray-300 hover:bg-white/5'}`}
                     >
                       English
                     </button>
                     <button
                       onClick={() => { setLang('hi'); setShowLangDropdown(false); }}
-                      className={`w-full text-left px-3 py-2 text-xs font-medium transition-colors ${lang === 'hi' ? 'bg-[#e50914] text-white' : 'text-gray-300 hover:bg-white/5'}`}
+                      className={`w-full text-left px-3 py-2 text-xs font-medium transition-colors ${lang === 'hi' ? 'bg-[#FFF515] text-black font-bold' : 'text-gray-300 hover:bg-white/5'}`}
                     >
                       हिन्दी
                     </button>
@@ -401,7 +399,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                 setIsLogin(true);
                 setStep('password');
               }}
-              className="px-5 py-2 bg-[#e50914] hover:bg-[#b81d24] text-white rounded text-sm font-bold transition-all shadow-md hover:scale-105 active:scale-95"
+              className="px-5 py-2 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black rounded text-sm font-black transition-all shadow-md hover:scale-105 active:scale-95"
             >
               Sign In
             </button>
@@ -461,13 +459,13 @@ const Auth = ({ onLoginSuccess, theme }) => {
                       onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s/g, ''))}
                       placeholder="Email Address"
                       required
-                      className="w-full h-14 bg-black/70 border border-white/30 focus:border-white focus:ring-2 focus:ring-[#e50914]/50 focus:outline-none rounded-md px-4 text-white text-base transition-all placeholder:text-gray-500 font-medium shadow-inner"
+                      className="w-full h-14 bg-gradient-to-br from-[#1f1d07]/90 to-[#0c0b03]/95 border border-[#FFF515]/30 focus:border-[#FFF515] focus:ring-2 focus:ring-[#FFF515]/40 focus:outline-none rounded-md px-4 text-white text-base transition-all placeholder:text-gray-400 font-medium shadow-inner"
                     />
                   </div>
                   <button 
                     type="submit"
                     disabled={checkingUsername}
-                    className="h-14 px-8 bg-[#e50914] hover:bg-[#b81d24] text-white rounded-md font-bold text-lg flex items-center justify-center space-x-2 transition-all shadow-lg active:scale-95 disabled:opacity-50 hover:shadow-[#e50914]/30 shrink-0"
+                    className="h-14 px-8 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black rounded-md font-black text-lg flex items-center justify-center space-x-2 transition-all shadow-lg active:scale-95 disabled:opacity-50 hover:shadow-[#FFF515]/30 shrink-0"
                   >
                     {checkingUsername ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
@@ -514,7 +512,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                     fillDemoAccount('user@dcplayar.in', 'User@123');
                     setStep('password');
                   }}
-                  className="text-[11px] text-gray-400 hover:text-cyan-300 transition-colors flex items-center space-x-1.5 bg-white/5 border border-white/10 px-3 py-1 rounded-full"
+                  className="text-[11px] text-gray-400 hover:text-[#FFF515] transition-colors flex items-center space-x-1.5 bg-white/5 border border-white/10 px-3 py-1 rounded-full"
                 >
                   <span>⚡ Quick Demo User Login (user@dcplayar.in)</span>
                 </button>
@@ -546,14 +544,14 @@ const Auth = ({ onLoginSuccess, theme }) => {
                       onChange={(e) => setRecoveryEmail(e.target.value)}
                       placeholder="Email Address"
                       required
-                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm"
+                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#FFF515] focus:outline-none rounded-xl px-4 text-white text-sm"
                     />
                     <User className="absolute right-3.5 top-3.5 h-5 w-5 text-gray-500" />
                   </div>
                   <button
                     type="submit"
                     disabled={resettingPassword}
-                    className="w-full h-12 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white rounded-xl font-bold text-sm transition-all shadow-lg flex items-center justify-center"
+                    className="w-full h-12 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black rounded-xl font-black text-sm transition-all shadow-lg flex items-center justify-center"
                   >
                     {resettingPassword ? <Loader2 className="h-5 w-5 animate-spin" /> : <span>Send Recovery Code</span>}
                   </button>
@@ -566,7 +564,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                     onChange={(e) => setRecoveryCode(e.target.value)}
                     placeholder="6-Digit Recovery Code"
                     required
-                    className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm"
+                    className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#FFF515] focus:outline-none rounded-xl px-4 text-white text-sm"
                   />
                   <input 
                     type="password"
@@ -574,12 +572,12 @@ const Auth = ({ onLoginSuccess, theme }) => {
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="New Password (min 6 characters)"
                     required
-                    className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm"
+                    className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#FFF515] focus:outline-none rounded-xl px-4 text-white text-sm"
                   />
                   <button
                     type="submit"
                     disabled={resettingPassword}
-                    className="w-full h-12 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white rounded-xl font-bold text-sm transition-all shadow-lg"
+                    className="w-full h-12 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black rounded-xl font-black text-sm transition-all shadow-lg"
                   >
                     {resettingPassword ? <Loader2 className="h-5 w-5 animate-spin" /> : <span>Reset Password & Sign In</span>}
                   </button>
@@ -606,10 +604,10 @@ const Auth = ({ onLoginSuccess, theme }) => {
               transition={{ duration: 0.35 }}
               className={`w-full max-w-[460px] p-8 md:p-10 rounded-3xl shadow-2xl backdrop-blur-2xl border ${
                 portalType === 'superadmin' 
-                  ? 'bg-[#0a0814]/90 border-amber-500/30 shadow-[0_0_50px_rgba(245,158,11,0.15)]' 
+                  ? 'bg-gradient-to-br from-[#262309]/95 via-[#141305]/95 to-[#090803]/95 border-[#FFF515]/40 shadow-[0_0_50px_rgba(255,245,21,0.2)]' 
                   : portalType === 'admin'
-                  ? 'bg-[#080a14]/90 border-cyan-500/30 shadow-[0_0_50px_rgba(0,180,255,0.15)]'
-                  : 'bg-black/85 border-white/15'
+                  ? 'bg-gradient-to-br from-[#262309]/95 via-[#141305]/95 to-[#090803]/95 border-[#B2AB0F]/45 shadow-[0_0_50px_rgba(178,171,15,0.22)]'
+                  : 'bg-gradient-to-br from-[#232008]/95 via-[#141305]/95 to-[#090803]/95 border-[#FFF515]/30 shadow-[0_0_50px_rgba(255,245,21,0.18)]'
               }`}
             >
               {/* Portal Header Badge & Title */}
@@ -627,7 +625,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                   </div>
                 ) : portalType === 'admin' ? (
                   <div className="space-y-2">
-                    <div className="flex items-center space-x-2 text-cyan-400 text-xs font-black uppercase tracking-wider">
+                    <div className="flex items-center space-x-2 text-[#FFF515] text-xs font-black uppercase tracking-wider">
                       <Film size={16} />
                       <span>Creator Studio Hub</span>
                     </div>
@@ -643,7 +641,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                     </h1>
                     <p className="text-xs text-gray-400">
                       {isLogin 
-                        ? 'Enter your password to access your DCPLAYAR streaming account.' 
+                        ? 'Enter your password to access your DC PLAY streaming account.' 
                         : 'Create a password to start your membership and receive 10 free tokens.'}
                     </p>
                   </div>
@@ -658,7 +656,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                     onClick={() => { setIsLogin(true); setPassword(''); setConfirmPassword(''); }}
                     className={`flex-1 pb-3 text-xs font-bold text-center border-b-2 transition-all uppercase tracking-wider ${
                       isLogin 
-                        ? (portalType === 'admin' ? 'border-cyan-400 text-cyan-300' : 'border-[#e50914] text-white')
+                        ? (portalType === 'admin' ? 'border-[#FFF515] text-[#FFF515]' : 'border-[#FFF515] text-white')
                         : 'border-transparent text-gray-500 hover:text-white'
                     }`}
                   >
@@ -669,7 +667,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                     onClick={() => { setIsLogin(false); setPassword(''); setConfirmPassword(''); }}
                     className={`flex-1 pb-3 text-xs font-bold text-center border-b-2 transition-all uppercase tracking-wider ${
                       !isLogin 
-                        ? (portalType === 'admin' ? 'border-cyan-400 text-cyan-300' : 'border-[#e50914] text-white')
+                        ? (portalType === 'admin' ? 'border-[#FFF515] text-[#FFF515]' : 'border-[#FFF515] text-white')
                         : 'border-transparent text-gray-500 hover:text-white'
                     }`}
                   >
@@ -688,7 +686,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. John Doe / Studio Productions"
-                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm"
+                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#FFF515] focus:outline-none rounded-xl px-4 text-white text-sm"
                     />
                   </div>
                 )}
@@ -702,7 +700,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                       onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/\s/g, ''))}
                       placeholder={portalType === 'superadmin' ? 'superadmin@dcplayar.in' : 'user@example.com'}
                       required
-                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
+                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#FFF515] focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
                     />
                     <User className="absolute right-3.5 top-3.5 h-5 w-5 text-gray-500" />
                   </div>
@@ -715,7 +713,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                       <button 
                         type="button"
                         onClick={() => { setStep('forgot-password'); setRecoveryEmail(username); }}
-                        className="text-[11px] text-cyan-400 hover:underline font-semibold"
+                        className="text-[11px] text-[#FFF515] hover:underline font-semibold"
                       >
                         Forgot password?
                       </button>
@@ -728,7 +726,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
                       required
-                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
+                      className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#FFF515] focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
                     />
                     <Lock className="absolute right-3.5 top-3.5 h-5 w-5 text-gray-500" />
                   </div>
@@ -744,7 +742,7 @@ const Auth = ({ onLoginSuccess, theme }) => {
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="••••••••"
                         required
-                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
+                        className="w-full h-12 bg-white/10 border border-white/20 focus:border-[#FFF515] focus:outline-none rounded-xl px-4 text-white text-sm font-medium"
                       />
                       <Lock className="absolute right-3.5 top-3.5 h-5 w-5 text-gray-500" />
                     </div>
@@ -757,10 +755,10 @@ const Auth = ({ onLoginSuccess, theme }) => {
                   disabled={loading}
                   className={`w-full h-12 rounded-xl font-black text-sm uppercase tracking-wider transition-all duration-200 shadow-xl flex items-center justify-center space-x-2 mt-6 cursor-pointer ${
                     portalType === 'superadmin'
-                      ? 'bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-black shadow-amber-500/20'
+                      ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black shadow-[#FFF515]/25'
                       : portalType === 'admin'
-                      ? 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-cyan-500/20'
-                      : 'bg-[#e50914] hover:bg-[#b81d24] text-white shadow-[#e50914]/25'
+                      ? 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black shadow-[#FFF515]/25'
+                      : 'bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black shadow-[#FFF515]/25'
                   }`}
                 >
                   {loading ? (
@@ -800,13 +798,13 @@ const Auth = ({ onLoginSuccess, theme }) => {
                     <button
                       type="button"
                       onClick={() => fillDemoAccount('admin@dcplayar.in', 'Admin@123')}
-                      className="w-full p-2 bg-blue-500/10 hover:bg-blue-500/20 border border-cyan-400/30 rounded-xl text-left flex items-center justify-between text-xs transition-colors"
+                      className="w-full p-2 bg-[#FFF515]/10 hover:bg-[#FFF515]/20 border border-[#FFF515]/30 rounded-xl text-left flex items-center justify-between text-xs transition-colors"
                     >
                       <div>
-                        <div className="font-bold text-cyan-300">Approved Admin (Upload Allowed)</div>
+                        <div className="font-bold text-[#FFF515]">Approved Admin (Upload Allowed)</div>
                         <div className="text-[10px] text-gray-400">admin@dcplayar.in (Pass: Admin@123)</div>
                       </div>
-                      <span className="text-[10px] bg-cyan-400 text-black px-2 py-0.5 rounded font-black">Fill</span>
+                      <span className="text-[10px] bg-[#FFF515] text-black px-2 py-0.5 rounded font-black">Fill</span>
                     </button>
                     <button
                       type="button"
@@ -852,9 +850,9 @@ const Auth = ({ onLoginSuccess, theme }) => {
       </main>
 
       {/* Landing Footer & Dedicated Security Portal Switchers */}
-      <footer className="relative z-10 w-full py-6 text-xs text-gray-500 border-t border-white/5 bg-black/60 backdrop-blur-md">
+      <footer className="relative z-10 w-full py-6 text-xs text-gray-400 border-t border-[#FFF515]/15 bg-gradient-to-t from-[#161404]/95 to-[#0a0903]/85 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>© 2026 DCPLAYAR. All rights reserved.</div>
+          <div>© 2026 DC PLAY. All rights reserved.</div>
 
           {/* Dedicated Portal Links for Admin and Super Admin */}
           <div className="flex flex-wrap items-center gap-3">
@@ -873,8 +871,8 @@ const Auth = ({ onLoginSuccess, theme }) => {
               onClick={() => switchPortal('admin')}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border flex items-center space-x-1 ${
                 portalType === 'admin' 
-                  ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40' 
-                  : 'bg-transparent text-gray-400 border-white/10 hover:text-cyan-300'
+                  ? 'bg-[#FFF515]/20 text-[#FFF515] border-[#FFF515]/40' 
+                  : 'bg-transparent text-gray-400 border-white/10 hover:text-[#FFF515]'
               }`}
             >
               <Film size={12} />

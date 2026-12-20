@@ -9,7 +9,7 @@ const FALLBACK_ADS = [
 export default function AdPlayer({ onComplete, onUpgrade, skippableAfter = 5, label = "Advertisement", adType = "preroll" }) {
   const videoRef = useRef(null);
   const [adUrl, setAdUrl] = useState(null);
-  const [adTitle, setAdTitle] = useState("DCPLAYAR Premium");
+  const [adTitle, setAdTitle] = useState("DC PLAY Premium");
   const [loading, setLoading] = useState(true);
   const [skipIn, setSkipIn] = useState(skippableAfter);
   const [canSkip, setCanSkip] = useState(false);
@@ -55,7 +55,7 @@ export default function AdPlayer({ onComplete, onUpgrade, skippableAfter = 5, la
   if (loading || !adUrl) {
     return (
       <div className="absolute inset-0 bg-black z-30 flex flex-col items-center justify-center">
-        <div className="w-10 h-10 border-2 border-amber-500 border-t-transparent rounded-full animate-spin mb-3" />
+        <div className="w-10 h-10 border-2 border-[#FFF515] border-t-transparent rounded-full animate-spin mb-3" />
         <p className="text-xs text-gray-400">Loading advertisement...</p>
       </div>
     );
@@ -63,7 +63,7 @@ export default function AdPlayer({ onComplete, onUpgrade, skippableAfter = 5, la
 
   return (
     <div className="absolute inset-0 bg-black z-30 flex flex-col">
-      <div className="absolute top-4 left-4 z-40 bg-amber-500 text-black text-[10px] font-black uppercase px-2.5 py-1 rounded tracking-widest shadow-md">
+      <div className="absolute top-4 left-4 z-40 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black text-[10px] font-black uppercase px-2.5 py-1 rounded tracking-widest shadow-md">
         {label}
       </div>
 
@@ -71,13 +71,13 @@ export default function AdPlayer({ onComplete, onUpgrade, skippableAfter = 5, la
         {canSkip ? (
           <button
             onClick={finish}
-            className="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-white/20 transition-all"
+            className="bg-white/20 hover:bg-[#FFF515] hover:text-black backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-white/20 transition-all"
           >
             Skip Ad →
           </button>
         ) : (
           <span className="text-xs font-semibold text-gray-400 bg-black/50 px-3 py-1.5 rounded-lg">
-            Skip in <span className="text-[#0080ff] font-bold">{skipIn}s</span>
+            Skip in <span className="text-[#FFF515] font-bold">{skipIn}s</span>
           </span>
         )}
       </div>
@@ -99,7 +99,7 @@ export default function AdPlayer({ onComplete, onUpgrade, skippableAfter = 5, la
         </div>
         <button
           onClick={onUpgrade}
-          className="px-4 py-2 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-black font-black text-[10px] uppercase rounded-full shadow-lg transition-all shrink-0"
+          className="px-4 py-2 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black text-[10px] uppercase rounded-full shadow-lg transition-all shrink-0"
         >
           Go Ad-Free · ₹149/mo
         </button>

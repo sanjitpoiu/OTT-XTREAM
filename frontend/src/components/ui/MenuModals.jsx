@@ -19,7 +19,7 @@ const ModalBackdrop = ({ children, onClose }) => (
 // Common Modal Container
 const ModalContainer = ({ children, maxWidth = "max-w-2xl" }) => (
   <motion.div
-    className={`bg-[#0c0b11] border border-white/10 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-6 md:p-8 w-full ${maxWidth} relative overflow-hidden text-white my-8`}
+    className={`bg-gradient-to-br from-[#232008] via-[#131205] to-[#090803] border border-[#FFF515]/25 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-6 md:p-8 w-full ${maxWidth} relative overflow-hidden text-white my-8`}
     initial={{ scale: 0.9, opacity: 0, y: 20 }}
     animate={{ scale: 1, opacity: 1, y: 0 }}
     exit={{ scale: 0.9, opacity: 0, y: 20 }}
@@ -27,8 +27,8 @@ const ModalContainer = ({ children, maxWidth = "max-w-2xl" }) => (
     onClick={(e) => e.stopPropagation()}
   >
     {/* Ambient Glows */}
-    <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-    <div className="absolute -top-20 -right-20 w-44 h-44 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="absolute -bottom-20 -left-20 w-44 h-44 bg-[#FFF515]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div className="absolute -top-20 -right-20 w-44 h-44 bg-[#B2AB0F]/10 rounded-full blur-3xl pointer-events-none"></div>
     {children}
   </motion.div>
 );
@@ -43,7 +43,7 @@ export function MyListModal({ open, onClose, favorites = [], onMovieClick }) {
         <ModalContainer maxWidth="max-w-3xl">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
             <h2 className="text-2xl font-black font-outfit flex items-center gap-2.5">
-              <Plus className="text-[#0080ff] w-6 h-6 stroke-[3]" />
+              <Plus className="text-[#FFF515] w-6 h-6 stroke-[3]" />
               My List
             </h2>
             <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors">
@@ -85,8 +85,8 @@ export function MyListModal({ open, onClose, favorites = [], onMovieClick }) {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="w-10 h-10 rounded-full bg-[#0080ff] flex items-center justify-center text-white shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
-                        <Play size={18} className="fill-white translate-x-[1px]" />
+                      <div className="w-10 h-10 rounded-full bg-[#FFF515] flex items-center justify-center text-black shadow-lg transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                        <Play size={18} className="fill-black translate-x-[1px]" />
                       </div>
                     </div>
                   </div>
@@ -150,7 +150,7 @@ export function LanguagePreferencesModal({ open, onClose, preferredLanguages = [
         <ModalContainer maxWidth="max-w-md">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
             <h2 className="text-2xl font-black font-outfit flex items-center gap-2.5">
-              <Globe className="text-[#0080ff] w-6 h-6" />
+              <Globe className="text-[#FFF515] w-6 h-6" />
               Content Language
             </h2>
             <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors">
@@ -167,7 +167,7 @@ export function LanguagePreferencesModal({ open, onClose, preferredLanguages = [
                   onClick={() => toggleLanguage(lang)}
                   className={`flex items-center justify-between p-3.5 rounded-xl border text-sm font-semibold transition-all duration-200 ${
                     selected
-                      ? "bg-[#0080ff]/10 border-[#0080ff] text-white"
+                      ? "bg-[#FFF515]/10 border-[#FFF515] text-white"
                       : "bg-white/5 border-white/5 hover:border-white/10 text-gray-400 hover:text-white"
                   }`}
                 >
@@ -175,7 +175,7 @@ export function LanguagePreferencesModal({ open, onClose, preferredLanguages = [
                   <div
                     className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
                       selected
-                        ? "bg-[#0080ff] border-[#0080ff] text-white"
+                        ? "bg-[#FFF515] border-[#FFF515] text-black"
                         : "border-gray-600 bg-black/20"
                     }`}
                   >
@@ -188,7 +188,7 @@ export function LanguagePreferencesModal({ open, onClose, preferredLanguages = [
 
           <button
             onClick={handleSave}
-            className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-[#0080ff] hover:from-blue-600 hover:to-[#0066cc] text-white font-bold rounded-xl text-sm transition-all shadow-md transform hover:scale-[1.01]"
+            className="w-full py-3.5 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] hover:from-[#FFF515] hover:via-[#EDE200] hover:to-[#B2AB0F] text-black font-black rounded-xl text-sm transition-all shadow-md transform hover:scale-[1.01]"
           >
             Save Preferences
           </button>
@@ -208,7 +208,7 @@ export function WatchHistoryModal({ open, onClose, watchHistory = [], onMovieCli
         <ModalContainer maxWidth="max-w-2xl">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
             <h2 className="text-2xl font-black font-outfit flex items-center gap-2.5">
-              <History className="text-[#0080ff] w-6 h-6" />
+              <History className="text-[#FFF515] w-6 h-6" />
               Watch History
             </h2>
             <div className="flex items-center gap-3">
@@ -281,7 +281,7 @@ export function WatchHistoryModal({ open, onClose, watchHistory = [], onMovieCli
                         onMovieClick(movie);
                         onClose();
                       }}
-                      className="p-2 bg-white/5 hover:bg-[#0080ff]/20 text-[#0080ff] hover:text-[#0080ff] rounded-lg transition-colors"
+                      className="p-2 bg-white/5 hover:bg-[#FFF515]/20 text-[#FFF515] hover:text-[#FFF515] rounded-lg transition-colors"
                       title="Play movie"
                     >
                       <Play size={16} className="fill-current" />
@@ -331,7 +331,7 @@ export function ActivateTvModal({ open, onClose }) {
         <ModalContainer maxWidth="max-w-md">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
             <h2 className="text-2xl font-black font-outfit flex items-center gap-2.5">
-              <Tv className="text-[#0080ff] w-6 h-6" />
+              <Tv className="text-[#FFF515] w-6 h-6" />
               Activate TV
             </h2>
             <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors">
@@ -340,8 +340,8 @@ export function ActivateTvModal({ open, onClose }) {
           </div>
 
           <div className="flex flex-col items-center py-6 text-center">
-            <div className="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-6 animate-pulse">
-              <Tv className="text-[#0080ff] w-8 h-8" />
+            <div className="w-16 h-16 bg-[#FFF515]/15 rounded-full flex items-center justify-center mb-6 animate-pulse">
+              <Tv className="text-[#FFF515] w-8 h-8" />
             </div>
 
             <p className="text-sm text-gray-400 mb-6 max-w-xs leading-relaxed">
@@ -350,11 +350,11 @@ export function ActivateTvModal({ open, onClose }) {
 
             <div className="bg-white/5 border border-white/10 rounded-2xl px-8 py-5 mb-6 relative">
               {loading ? (
-                <div className="text-2xl font-black tracking-[0.25em] text-[#0080ff] animate-pulse">
+                <div className="text-2xl font-black tracking-[0.25em] text-[#FFF515] animate-pulse">
                   ----
                 </div>
               ) : (
-                <div className="text-4xl font-extrabold tracking-[0.25em] text-[#0080ff] font-mono select-all">
+                <div className="text-4xl font-extrabold tracking-[0.25em] text-[#FFF515] font-mono select-all">
                   {code}
                 </div>
               )}
@@ -362,15 +362,15 @@ export function ActivateTvModal({ open, onClose }) {
 
             <div className="w-full text-left bg-white/5 border border-white/5 p-5 rounded-2xl space-y-3 mb-6">
               <div className="flex gap-3 text-xs leading-relaxed text-gray-300">
-                <span className="w-5 h-5 bg-[#0080ff]/20 text-[#0080ff] rounded-full flex items-center justify-center font-bold flex-shrink-0">1</span>
+                <span className="w-5 h-5 bg-[#FFF515]/20 text-[#FFF515] rounded-full flex items-center justify-center font-bold flex-shrink-0">1</span>
                 <span>Open the STREAMFIX app on your Smart TV, Android TV, or Apple TV.</span>
               </div>
               <div className="flex gap-3 text-xs leading-relaxed text-gray-300">
-                <span className="w-5 h-5 bg-[#0080ff]/20 text-[#0080ff] rounded-full flex items-center justify-center font-bold flex-shrink-0">2</span>
+                <span className="w-5 h-5 bg-[#FFF515]/20 text-[#FFF515] rounded-full flex items-center justify-center font-bold flex-shrink-0">2</span>
                 <span>Navigate to Settings / Profile and select <strong>Login with Code</strong>.</span>
               </div>
               <div className="flex gap-3 text-xs leading-relaxed text-gray-300">
-                <span className="w-5 h-5 bg-[#0080ff]/20 text-[#0080ff] rounded-full flex items-center justify-center font-bold flex-shrink-0">3</span>
+                <span className="w-5 h-5 bg-[#FFF515]/20 text-[#FFF515] rounded-full flex items-center justify-center font-bold flex-shrink-0">3</span>
                 <span>Enter the 4-digit code shown above to connect your account.</span>
               </div>
             </div>
@@ -399,7 +399,7 @@ export function DownloadAppModal({ open, onClose }) {
         <ModalContainer maxWidth="max-w-md">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
             <h2 className="text-2xl font-black font-outfit flex items-center gap-2.5">
-              <Smartphone className="text-[#0080ff] w-6 h-6" />
+              <Smartphone className="text-[#FFF515] w-6 h-6" />
               Download Mobile App
             </h2>
             <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors">
@@ -408,8 +408,8 @@ export function DownloadAppModal({ open, onClose }) {
           </div>
 
           <div className="flex flex-col items-center py-4 text-center">
-            <div className="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mb-6">
-              <Smartphone className="text-[#0080ff] w-8 h-8" />
+            <div className="w-16 h-16 bg-[#FFF515]/15 rounded-full flex items-center justify-center mb-6">
+              <Smartphone className="text-[#FFF515] w-8 h-8" />
             </div>
 
             <p className="text-sm text-gray-400 mb-8 max-w-xs leading-relaxed">
@@ -493,7 +493,7 @@ export function DownloadAppModal({ open, onClose }) {
                   href="https://play.google.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-1.5 bg-[#0080ff]/10 hover:bg-[#0080ff]/20 border border-[#0080ff]/10 rounded-lg text-xs font-bold text-[#0080ff] transition-all w-full text-center"
+                  className="px-4 py-1.5 bg-[#FFF515]/10 hover:bg-[#FFF515]/20 border border-[#FFF515]/10 rounded-lg text-xs font-bold text-[#FFF515] transition-all w-full text-center"
                 >
                   Play Store
                 </a>
@@ -556,7 +556,7 @@ export function HelpCenterModal({ open, onClose }) {
         <ModalContainer maxWidth="max-w-xl">
           <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
             <h2 className="text-2xl font-black font-outfit flex items-center gap-2.5">
-              <HelpCircle className="text-[#0080ff] w-6 h-6" />
+              <HelpCircle className="text-[#FFF515] w-6 h-6" />
               Help Center
             </h2>
             <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-full transition-colors">
@@ -571,7 +571,7 @@ export function HelpCenterModal({ open, onClose }) {
               placeholder="Search help topics..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#0080ff] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#FFF515] transition-colors"
             />
           </div>
 

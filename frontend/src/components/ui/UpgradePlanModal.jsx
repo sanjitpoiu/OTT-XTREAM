@@ -42,7 +42,7 @@ export default function UpgradePlanModal({ open, onClose, currentUser, setCurren
       price: "₹149",
       period: "/mo",
       icon: Crown,
-      color: "from-yellow-500 to-amber-600",
+      color: "from-[#FFF515] to-[#B2AB0F]",
       features: ["Ad-free streaming", "4K Ultra HD", "Download offline", "Watch on 4 devices"],
       recommended: true,
     },
@@ -52,7 +52,7 @@ export default function UpgradePlanModal({ open, onClose, currentUser, setCurren
       price: "₹299",
       period: "/mo",
       icon: Zap,
-      color: "from-violet-500 to-purple-600",
+      color: "from-[#FFF85A] to-[#7E790A]",
       features: ["Everything in Studio", "Upload 15 videos", "Creator analytics", "Priority support"],
       recommended: false,
     },
@@ -60,7 +60,7 @@ export default function UpgradePlanModal({ open, onClose, currentUser, setCurren
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 backdrop-blur-md px-3">
-      <div className="bg-[#0b0a10] border border-white/10 rounded-2xl shadow-2xl p-5 w-full max-w-[420px] relative text-white max-h-[90vh] overflow-y-auto">
+      <div className="bg-gradient-to-br from-[#232008] via-[#131205] to-[#090803] border border-[#FFF515]/30 rounded-2xl shadow-2xl p-5 w-full max-w-[420px] relative text-white max-h-[90vh] overflow-y-auto">
         <button
           onClick={() => onClose(false)}
           className="absolute top-3 right-3 text-gray-400 hover:text-white transition-colors"
@@ -69,8 +69,8 @@ export default function UpgradePlanModal({ open, onClose, currentUser, setCurren
         </button>
 
         <div className="text-center mb-5">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-500/20 to-amber-600/20 border border-yellow-500/30 flex items-center justify-center mx-auto mb-3">
-            <Sparkles size={22} className="text-yellow-500" />
+          <div className="w-12 h-12 rounded-full bg-[#FFF515]/15 border border-[#FFF515]/35 flex items-center justify-center mx-auto mb-3">
+            <Sparkles size={22} className="text-[#FFF515]" />
           </div>
           <h2 className="text-lg font-black font-outfit mb-1">Upgrade Your Plan</h2>
           <p className="text-[11px] text-gray-400 leading-relaxed px-2">
@@ -85,18 +85,18 @@ export default function UpgradePlanModal({ open, onClose, currentUser, setCurren
               <div
                 key={plan.id}
                 className={`relative border rounded-xl p-3.5 ${
-                  plan.recommended ? "border-yellow-500/40 bg-yellow-500/5" : "border-white/10 bg-white/5"
+                  plan.recommended ? "border-[#FFF515]/50 bg-[#FFF515]/5" : "border-white/10 bg-white/5"
                 }`}
               >
                 {plan.recommended && (
-                  <span className="absolute -top-2 left-3 bg-yellow-500 text-black text-[8px] font-black uppercase px-2 py-0.5 rounded-full">
+                  <span className="absolute -top-2 left-3 bg-gradient-to-r from-[#FFF85A] via-[#FFF515] to-[#C7B900] text-black text-[8px] font-black uppercase px-2 py-0.5 rounded-full">
                     Best Value
                   </span>
                 )}
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center space-x-2">
                     <div className={`w-8 h-8 rounded-lg bg-gradient-to-r ${plan.color} flex items-center justify-center`}>
-                      <Icon size={14} className="text-white" />
+                      <Icon size={14} className="text-black" />
                     </div>
                     <div>
                       <div className="text-sm font-bold">{plan.name}</div>
@@ -108,7 +108,7 @@ export default function UpgradePlanModal({ open, onClose, currentUser, setCurren
                   <button
                     onClick={() => handleUpgrade(plan.id)}
                     disabled={upgrading}
-                    className={`px-3 py-1.5 bg-gradient-to-r ${plan.color} text-white font-black text-[10px] uppercase rounded-lg transition-all hover:scale-105 disabled:opacity-50`}
+                    className={`px-3 py-1.5 bg-gradient-to-r ${plan.color} text-black font-black text-[10px] uppercase rounded-lg transition-all hover:scale-105 disabled:opacity-50`}
                   >
                     {upgrading ? "..." : "Upgrade"}
                   </button>
