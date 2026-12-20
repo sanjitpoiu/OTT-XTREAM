@@ -95,6 +95,46 @@
         }
       ],
       "createdAt": "2026-10-17T11:56:48.494Z"
+    },
+    {
+      "username": "sanjitkumarsharma727@gmail.com",
+      "name": "sanjeet kumar sharma",
+      "password": "Sanjit@123",
+      "role": "viewer",
+      "canUpload": false,
+      "subscription": "Free Plan",
+      "tokens": 10,
+      "freeViewsUsed": 0,
+      "watchHistory": [],
+      "favorites": [],
+      "reviews": [],
+      "kidsMode": false,
+      "preferredLanguages": [
+        "English",
+        "Hindi"
+      ],
+      "preferences": {
+        "genres": [
+          "Action",
+          "Comedy",
+          "Drama"
+        ],
+        "actors": [
+          "Ryan Reynolds",
+          "Emma Stone"
+        ]
+      },
+      "notifications": [
+        {
+          "id": 1797759131499,
+          "type": "new_release",
+          "title": "Welcome to DCPLAYAR",
+          "message": "Welcome sanjitkumarsharma727@gmail.com! You have 10 coins for 1 ad-free view.",
+          "time": "Just now",
+          "read": false
+        }
+      ],
+      "createdAt": "2026-12-20T09:32:11.499Z"
     }
   ],
   "movies": [
